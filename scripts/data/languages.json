@@ -1,10 +1,33 @@
 {
   "fetched": "2026-11-27",
   "repos": {
-    "coolevolve": {"TypeScript": 190617, "CSS": 16535, "JavaScript": 465},
-    "handover-demo": {"TypeScript": 194566, "CSS": 8587, "JavaScript": 570},
-    "job-hunt-copilot": {"Python": 329485, "PowerShell": 8230, "Jinja": 3876},
-    "oleacarb-project": {"Astro": 165078, "TypeScript": 114147, "Svelte": 48789, "CSS": 14963, "JavaScript": 6815},
-    "portfolio": {"TypeScript": 483217, "HTML": 94105, "CSS": 55104, "JavaScript": 4988}
+    "coolevolve": {
+      "TypeScript": 190617,
+      "CSS": 16535,
+      "JavaScript": 465
+    },
+    "handover-demo": {
+      "TypeScript": 194566,
+      "CSS": 8587,
+      "JavaScript": 570
+    },
+    "job-hunt-copilot": {
+      "Python": 329485,
+      "PowerShell": 8230,
+      "Jinja": 3876
+    },
+    "oleacarb-project": {
+      "Astro": 165078,
+      "TypeScript": 114147,
+      "Svelte": 48789,
+      "CSS": 14963,
+      "JavaScript": 6815
+    },
+    "portfolio": {
+      "TypeScript": 483217,
+      "HTML": 94105,
+      "CSS": 55104,
+      "JavaScript": 4988
+    }
   }
 }
