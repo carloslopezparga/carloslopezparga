@@ -9,12 +9,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 
-from cards import feature, footer, hero, now, stack  # noqa: E402
+from cards import footer  # noqa: E402
 
 OUT = Path(__file__).resolve().parent.parent / "assets"
-# The hero, the project cards, the motion lab and the footer are animated WebP rendered in 3D
-# (scripts/motion.py); hero.py and footer.py still draw their static SVG twins.
-MODULES = {"hero": hero, "now": now, "feature": feature, "stack": stack, "footer": footer}
+# Every card of the page is now a 3D loop (scripts/motion.py, rendered with Motion Forge);
+# what is still drawn here are the section headings, one per GitHub theme.
+MODULES = {"headings": footer}
 
 
 def main(only=None):
@@ -23,7 +23,7 @@ def main(only=None):
     for key, mod in MODULES.items():
         if only and key not in only:
             continue
-        res = mod.build(today) if mod is not hero else {"hero": mod.build()}
+        res = mod.build(today)
         for name, svg in res.items():
             path = OUT / f"{name}.svg"
             svg.save(path)

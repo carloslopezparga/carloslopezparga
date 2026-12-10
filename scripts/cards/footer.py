@@ -44,17 +44,17 @@ def heading(text: str, note: str, theme: str) -> SVG:
     H = 72
     s = SVG(W, H, text)
     s.add(f'<rect x="4" y="27" width="12" height="12" fill="{ORANGE}"/>')
-    w = s.text(text, 30, 46, "display6", 34, ink)
+    w = s.text(text.upper(), 30, 46, "display6", 32, ink, tracking=1.5)
     s.add(f'<path d="M{f(48 + w)} 34H{f(W - 24 - FONTS["mono"].width(note, 15) - 20)}" stroke="{line}"/>')
     s.text(note, W - 4, 40, "mono", 15, dim, anchor="end")
     return s
 
 
 def build(today=None):
-    # The footer itself is now an animated card (scripts/motion.py); the SVG stays as its static twin.
-    out = {"footer": footer()}
+    # The footer is an animated card now (scripts/motion.py): only the headings are drawn here.
+    out = {}
     for key, text, note in [("now", "Right now", "01"), ("work", "Selected work", "02"),
                             ("motion", "Motion lab", "03"), ("stack", "Stack", "04")]:
         for theme in ("dark", "light"):
-            out[f"h-{key}-{theme}"] = heading(text, note, theme)
+            out[f"section-{key}-{theme}"] = heading(text, note, theme)
     return out
