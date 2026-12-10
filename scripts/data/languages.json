@@ -1,5 +1,5 @@
 {
-  "fetched": "2026-12-07",
+  "fetched": "2026-12-10",
   "repos": {
     "coolevolve": {
       "TypeScript": 190617,
@@ -17,17 +17,22 @@
       "Jinja": 3876
     },
     "oleacarb-project": {
-      "Astro": 165078,
-      "TypeScript": 114147,
-      "Svelte": 48789,
+      "Astro": 166844,
+      "TypeScript": 123118,
+      "Svelte": 49083,
       "CSS": 14963,
-      "JavaScript": 6815
+      "JavaScript": 7332
     },
     "portfolio": {
       "TypeScript": 483217,
       "HTML": 94105,
       "CSS": 55104,
       "JavaScript": 4988
+    },
+    "quant-vol-stack": {
+      "Python": 243109,
+      "HTML": 230449,
+      "Batchfile": 1095
     }
   }
 }
