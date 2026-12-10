@@ -9,11 +9,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 
-from cards import feature, footer, hero, now, projects, stack  # noqa: E402
+from cards import feature, footer, hero, now, stack  # noqa: E402
 
 OUT = Path(__file__).resolve().parent.parent / "assets"
-MODULES = {"hero": hero, "now": now, "projects": projects, "feature": feature,
-           "stack": stack, "footer": footer}
+# The hero, the project cards, the motion lab and the footer are animated WebP rendered in 3D
+# (scripts/motion.py); hero.py and footer.py still draw their static SVG twins.
+MODULES = {"hero": hero, "now": now, "feature": feature, "stack": stack, "footer": footer}
 
 
 def main(only=None):

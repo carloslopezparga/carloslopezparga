@@ -9,17 +9,19 @@ W, H = 1200, 664
 DATA = Path(__file__).resolve().parent.parent / "data" / "languages.json"
 
 LEFT = ["Python", "TypeScript", "SQL", "LLMs · Claude", "n8n"]
-HUBS = ["job-hunt-copilot", "CoolEvolve", "OLEACARB", "handover-demo", "portfolio", "automations", "this profile"]
-RIGHT = ["Next.js", "Astro", "Svelte", "Tailwind CSS", "three.js", "d3", "SQLite", "Jinja2", "pytest",
-         "Playwright", "Telegram bots", "Vercel", "GitHub Actions"]
+HUBS = ["Job Hunt Copilot", "Cool Evolve", "Quant Vol Stack", "Oleacarb", "Motion Forge", "Portfolio",
+        "Automations", "This Profile"]
+RIGHT = ["Next.js", "Astro", "Svelte", "Tailwind CSS", "three.js", "GSAP", "Remotion", "d3", "SQLite", "Jinja2",
+         "pytest", "Playwright", "Telegram bots", "Vercel", "GitHub Actions"]
 USES = {
-    "job-hunt-copilot": (["Python", "SQL", "LLMs · Claude"], ["SQLite", "Jinja2", "pytest", "Telegram bots"]),
-    "CoolEvolve": (["Python", "LLMs · Claude", "TypeScript"], []),
-    "OLEACARB": (["TypeScript"], ["Astro", "Svelte", "d3", "three.js", "Playwright", "Vercel"]),
-    "handover-demo": (["TypeScript"], ["Next.js", "Tailwind CSS"]),
-    "portfolio": (["TypeScript", "LLMs · Claude"], ["Next.js", "Tailwind CSS", "three.js", "Vercel"]),
-    "automations": (["n8n", "LLMs · Claude"], []),
-    "this profile": (["Python"], ["GitHub Actions"]),
+    "Job Hunt Copilot": (["Python", "SQL", "LLMs · Claude"], ["SQLite", "Jinja2", "pytest", "Telegram bots"]),
+    "Cool Evolve": (["Python", "LLMs · Claude", "TypeScript"], []),
+    "Quant Vol Stack": (["Python"], ["pytest"]),
+    "Oleacarb": (["TypeScript"], ["Astro", "Svelte", "d3", "three.js", "Playwright", "Vercel"]),
+    "Motion Forge": (["TypeScript", "LLMs · Claude"], ["Next.js", "three.js", "GSAP", "Remotion"]),
+    "Portfolio": (["TypeScript", "LLMs · Claude"], ["Next.js", "Tailwind CSS", "three.js", "Vercel"]),
+    "Automations": (["n8n", "LLMs · Claude"], []),
+    "This Profile": (["Python"], ["Remotion", "GitHub Actions"]),
 }
 LANG_COLORS = ["#3FD0E0", "#FF6A2B", "#2A8C99", "#FFB38F", "#8FE6EF", "#B54A22", "#3A4A5C"]
 
@@ -43,7 +45,7 @@ def build(today=None) -> dict[str, SVG]:
     langs, nrepos, fetched = _languages()
     alt = ", ".join(f"{k} {p * 100:.0f}%" for k, p in langs)
     s = SVG(W, H, "Stack: Python, TypeScript, SQL, LLMs and n8n, wired to the projects that use them "
-                  "(job-hunt-copilot, CoolEvolve, OLEACARB, handover-demo, portfolio, automations, this profile) "
+                  "(Job Hunt Copilot, Cool Evolve, Quant Vol Stack, Oleacarb, Motion Forge, Portfolio, Automations, This Profile) "
                   "and to the frameworks and tools behind each one. "
                   f"Public code by language: {alt}.")
     tile_frame(s, "stack", "tools wired to the projects that use them", accent=CYAN)
@@ -92,7 +94,7 @@ def build(today=None) -> dict[str, SVG]:
     for h, y in hy.items():
         w = hub_w[h]
         s.add(f'<rect x="{f(xh - w / 2)}" y="{f(y - 16)}" width="{f(w)}" height="32" rx="16" fill="{PANEL}" '
-              f'stroke="{CYAN if h != "this profile" else ORANGE}" stroke-opacity=".7"/>')
+              f'stroke="{CYAN if h != "This Profile" else ORANGE}" stroke-opacity=".7"/>')
         s.text(h, xh, y + 5, "mono5", 15, INK, anchor="middle")
 
     # ── code by language ──

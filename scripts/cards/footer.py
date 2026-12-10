@@ -51,8 +51,10 @@ def heading(text: str, note: str, theme: str) -> SVG:
 
 
 def build(today=None):
+    # The footer itself is now an animated card (scripts/motion.py); the SVG stays as its static twin.
     out = {"footer": footer()}
-    for key, text, note in [("now", "Right now", "01"), ("work", "Selected work", "02"), ("stack", "Stack", "03")]:
+    for key, text, note in [("now", "Right now", "01"), ("work", "Selected work", "02"),
+                            ("motion", "Motion lab", "03"), ("stack", "Stack", "04")]:
         for theme in ("dark", "light"):
             out[f"h-{key}-{theme}"] = heading(text, note, theme)
     return out

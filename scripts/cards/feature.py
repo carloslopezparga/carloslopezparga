@@ -1,4 +1,4 @@
-"""Feature card for CoolEvolve: the evolutionary loop and the roadmap with a live 'today' marker."""
+"""Feature card for Cool Evolve: the evolutionary loop and the roadmap with a live 'today' marker."""
 import math
 import random
 from datetime import date
@@ -27,14 +27,14 @@ STATIONS = [
 def build(today: date) -> dict[str, SVG]:
     cur = next((p for p in PHASES if p[2] <= today < p[3]), None)
     phase = f"phase {cur[0]}" if cur else "in progress"
-    s = SVG(W, H, "CoolEvolve, final-year thesis built as a startup: an AI agent that writes, simulates, "
+    s = SVG(W, H, "Cool Evolve, final-year thesis built as a startup: an AI agent that writes, simulates, "
                   "scores and evolves controller code to cut data-centre cooling energy. "
                   f"Currently {phase}, in development.",
             "Evolutionary loop: propose, simulate, score, select. Roadmap from October 2026 to June 2028.")
     tile_frame(s, "building now", "final-year thesis · ETSII-UPM", accent=ORANGE)
 
     # ── left: copy ──
-    s.text("CoolEvolve", 40, 158, "display", 74, INK)
+    s.text("Cool Evolve", 40, 158, "display", 74, INK)
     y = s.paragraph("An AI agent that discovers industrial control algorithms.", 42, 210, 500,
                     "sans5", 27, 1.3, INK)
     y = s.paragraph("First mission: cooling the infrastructure of AI. The output is readable, auditable "
