@@ -43,15 +43,6 @@
 
 <a href="https://github.com/carloslopezparga/coolevolve">
 <picture>
-  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/3d/coolevolve-dark-still.webp" />
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/3d/coolevolve-light-still.webp" />
-  <source media="(prefers-color-scheme: dark)" srcset="assets/3d/coolevolve-dark.webp" />
-  <img src="assets/3d/coolevolve-light.webp" width="100%" alt="Cool Evolve's first mission, rendered in 3D: a data hall where cold air rises from the aisle tiles, runs through two rows of racks and leaves hot at their backs." />
-</picture>
-</a>
-
-<a href="https://github.com/carloslopezparga/coolevolve">
-<picture>
   <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/3d/coolcard-dark-still.webp" />
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/3d/coolcard-light-still.webp" />
   <source media="(prefers-color-scheme: dark)" srcset="assets/3d/coolcard-dark.webp" />
@@ -141,6 +132,6 @@
 </picture>
 </a>
 
-<sub>Every card is a 3D loop in a dark and a light version (GitHub shows the one that matches your theme, and a still frame if you prefer reduced motion), finished by <a href="scripts/motion.py"><code>scripts/motion.py</code></a>.</sub>
+<sub>Every card is a 3D loop in a dark and a light version (GitHub shows the one that matches your theme, and a still frame if you prefer reduced motion), rendered with Motion Forge, a private project of mine, and finished by <a href="scripts/motion.py"><code>scripts/motion.py</code></a>.</sub>
 
 </div>
