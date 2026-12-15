@@ -72,7 +72,7 @@
     <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/3d/jobhunt-dark-still.webp" />
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/3d/jobhunt-light-still.webp" />
     <source media="(prefers-color-scheme: dark)" srcset="assets/3d/jobhunt-dark.webp" />
-    <img src="assets/3d/jobhunt-light.webp" width="400" alt="Job Hunt Copilot: a Python CLI and Telegram bot. In 3D, postings leave a rack of three job boards (Greenhouse, Lever, Ashby), fly through a scanning ring that scores them, and one in four lands on the drafts pile for the Telegram bot. It never applies on its own." />
+    <img src="assets/3d/jobhunt-light.webp" width="400" alt="Job Hunt Copilot: a Python CLI and Telegram bot. In 3D, postings leave a rack of three job boards (Greenhouse, Lever, Ashby), fly through a scanning ring that scores them, and the ones that score well land on the drafts pile for the Telegram bot. It never applies on its own." />
   </picture>
   </a>
 <a href="https://oleacarb.vercel.app">
@@ -101,23 +101,22 @@
   </a>
 </p>
 
+</div>
+
+**Public repositories**
+
+| Repository | What it is | Live |
+| --- | --- | --- |
+| [coolevolve](https://github.com/carloslopezparga/coolevolve) | Final-year project at ETSII-UPM, in development: an AI agent where an LLM proposes controllers as readable code, Sinergym + EnergyPlus simulate and score them, and the best survive. First mission: data-centre cooling. | — |
+| [job-hunt-copilot](https://github.com/carloslopezparga/job-hunt-copilot) | Python CLI and Telegram bot that finds internships on public job boards (Greenhouse, Lever, Ashby), scores them against your profile and drafts the application. It never applies on its own. | — |
+| [quant-vol-stack](https://github.com/carloslopezparga/quant-vol-stack) | HAR volatility and Student-t pricing for Polymarket's 5- and 15-minute Bitcoin Up/Down markets, with a paper-trading simulator: real market data, fake money, no live orders. | — |
+| [oleacarb-project](https://github.com/carloslopezparga/oleacarb-project) | Team university project: the site for a plant that turns olive pits into hard carbon for sodium-ion battery anodes, with a live process diagram, a 3D plant and Monte Carlo economics. | [oleacarb.vercel.app](https://oleacarb.vercel.app) |
+| [portfolio](https://github.com/carloslopezparga/portfolio) | Bilingual (EN/ES) personal site in Next.js and three.js, with a Claude-powered agent that answers questions about my work. | [site](https://portfolio-hazel-sigma-49.vercel.app) |
+| [handover-demo](https://github.com/carloslopezparga/handover-demo) | Next.js prototype of a single property record for a real-estate supply team: required fields per stage block signing while critical data is missing, and signing generates the handover to renovations. | [demo](https://handover-demo.vercel.app) |
+
+<div align="center">
+
 <br/>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/section-motion-dark.svg" />
-  <img src="assets/section-motion-light.svg" width="100%" alt="MOTION LAB" />
-</picture>
-
-<a href="https://github.com/carloslopezparga/motionforge">
-<picture>
-  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/3d/motionforge-dark-still.webp" />
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/3d/motionforge-light-still.webp" />
-  <source media="(prefers-color-scheme: dark)" srcset="assets/3d/motionforge-dark.webp" />
-  <img src="assets/3d/motionforge-light.webp" width="100%" alt="Motion Forge, an open-source template for 3D motion graphics that run on the web and render to video from one GSAP timeline per scene. In 3D, a wall of six screens showing its formats — reveal, product, data city, exploded view, sketch to object and miniature — each coming forward in turn. Every animated card on this page was rendered with it." />
-</picture>
-</a>
-
-<br/><br/>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/section-stack-dark.svg" />
@@ -142,6 +141,6 @@
 </picture>
 </a>
 
-<sub>Every card is a 3D loop rendered with <a href="https://github.com/carloslopezparga/motionforge">Motion Forge</a> in a dark and a light version (GitHub shows the one that matches your theme) and finished by <a href="scripts/motion.py"><code>scripts/motion.py</code></a>.</sub>
+<sub>Every card is a 3D loop in a dark and a light version (GitHub shows the one that matches your theme, and a still frame if you prefer reduced motion), finished by <a href="scripts/motion.py"><code>scripts/motion.py</code></a>.</sub>
 
 </div>

@@ -1,6 +1,6 @@
 """Turn the 3D loops rendered by Motion Forge into the animated cards of this page.
 
-Motion Forge (github.com/carloslopezparga/motionforge, `npm run perfil`) renders
+Motion Forge (a separate, local checkout; `npm run perfil`) renders
 every loop twice, for GitHub's dark and light themes, as PNG sequences: the 3D
 scene and the labels pinned to it. This script lays the card's own typography
 on top (drawn with svgkit, so it matches the rest of the page), rounds the

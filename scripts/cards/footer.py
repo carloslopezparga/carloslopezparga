@@ -53,8 +53,9 @@ def heading(text: str, note: str, theme: str) -> SVG:
 def build(today=None):
     # The footer is an animated card now (scripts/motion.py): only the headings are drawn here.
     out = {}
+    # "Motion lab" is out of the page for now; its heading files stay in assets/.
     for key, text, note in [("now", "Right now", "01"), ("work", "Selected work", "02"),
-                            ("motion", "Motion lab", "03"), ("stack", "Stack", "04")]:
+                            ("stack", "Stack", "03")]:
         for theme in ("dark", "light"):
             out[f"section-{key}-{theme}"] = heading(text, note, theme)
     return out
