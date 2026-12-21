@@ -100,6 +100,7 @@
 | --- | --- | --- |
 | [coolevolve](https://github.com/carloslopezparga/coolevolve) | Final-year project at ETSII-UPM, in development: an AI agent where an LLM proposes controllers as readable code, Sinergym + EnergyPlus simulate and score them, and the best survive. First mission: data-centre cooling. | — |
 | [job-hunt-copilot](https://github.com/carloslopezparga/job-hunt-copilot) | Python CLI and Telegram bot that finds internships on public job boards (Greenhouse, Lever, Ashby), scores them against your profile and drafts the application. It never applies on its own. | — |
+| [motionforge](https://github.com/carloslopezparga/motionforge) | Open-source template for 3D motion graphics: each scene is React Three Fiber plus one GSAP timeline that Next.js plays live and Remotion renders frame by frame into reels and 16:9 videos. The cards on this profile are made with it. | [site](https://motionforge-gamma.vercel.app) |
 | [quant-vol-stack](https://github.com/carloslopezparga/quant-vol-stack) | HAR volatility and Student-t pricing for Polymarket's 5- and 15-minute Bitcoin Up/Down markets, with a paper-trading simulator: real market data, fake money, no live orders. | — |
 | [oleacarb-project](https://github.com/carloslopezparga/oleacarb-project) | Team university project: the site for a plant that turns olive pits into hard carbon for sodium-ion battery anodes, with a live process diagram, a 3D plant and Monte Carlo economics. | [oleacarb.vercel.app](https://oleacarb.vercel.app) |
 | [portfolio](https://github.com/carloslopezparga/portfolio) | Bilingual (EN/ES) personal site in Next.js and three.js, with a Claude-powered agent that answers questions about my work. | [site](https://portfolio-hazel-sigma-49.vercel.app) |
@@ -132,6 +133,6 @@
 </picture>
 </a>
 
-<sub>Every card is a 3D loop in a dark and a light version (GitHub shows the one that matches your theme, and a still frame if you prefer reduced motion), rendered with Motion Forge, a private project of mine, and finished by <a href="scripts/motion.py"><code>scripts/motion.py</code></a>.</sub>
+<sub>Every card is a 3D loop in a dark and a light version (GitHub shows the one that matches your theme, and a still frame if you prefer reduced motion), rendered with <a href="https://github.com/carloslopezparga/motionforge">Motion Forge</a>, my open-source template, and finished by <a href="scripts/motion.py"><code>scripts/motion.py</code></a>.</sub>
 
 </div>
