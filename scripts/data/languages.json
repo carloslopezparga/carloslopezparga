@@ -1,38 +1,46 @@
 {
-  "fetched": "2026-12-15",
+  "fetched": "2026-12-21",
   "repos": {
     "coolevolve": {
-      "TypeScript": 190617,
-      "CSS": 16535,
-      "JavaScript": 465
+      "TypeScript": 190834,
+      "CSS": 16360,
+      "JavaScript": 4492
     },
     "handover-demo": {
-      "TypeScript": 194566,
-      "CSS": 8587,
+      "TypeScript": 194624,
+      "CSS": 10512,
       "JavaScript": 570
     },
     "job-hunt-copilot": {
-      "Python": 329485,
+      "Python": 338035,
       "PowerShell": 8230,
       "Jinja": 3876
     },
+    "motionforge": {
+      "TypeScript": 957376,
+      "JavaScript": 156118,
+      "CSS": 8763,
+      "Python": 8734,
+      "PowerShell": 977
+    },
     "oleacarb-project": {
-      "Astro": 167441,
+      "Astro": 162528,
       "TypeScript": 123375,
-      "Svelte": 49083,
-      "CSS": 14963,
-      "JavaScript": 7332
+      "Svelte": 49482,
+      "CSS": 16657,
+      "JavaScript": 7332,
+      "Python": 5295
     },
     "portfolio": {
-      "TypeScript": 483217,
+      "TypeScript": 637954,
+      "JavaScript": 116958,
       "HTML": 94105,
-      "CSS": 55104,
-      "JavaScript": 4988
+      "CSS": 67801
     },
     "quant-vol-stack": {
-      "Python": 243109,
-      "HTML": 230449,
-      "Batchfile": 1095
+      "Python": 250736,
+      "HTML": 231028,
+      "Batchfile": 1187
     }
   }
 }
