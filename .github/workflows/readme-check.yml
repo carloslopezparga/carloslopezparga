@@ -40,3 +40,25 @@ jobs:
         with:
           python-version: "3.13"
       - run: python scripts/check_readme.py "other/${{ matrix.repo }}"
+
+  dependencies:
+    name: critical advisories (${{ matrix.repo }})
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { repo: coolevolve, folder: web }
+          - { repo: handover-demo, folder: . }
+          - { repo: motionforge, folder: . }
+          - { repo: oleacarb-project, folder: . }
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          repository: carloslopezparga/${{ matrix.repo }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm audit --package-lock-only --omit=dev --audit-level=critical
+        working-directory: ${{ matrix.folder }}

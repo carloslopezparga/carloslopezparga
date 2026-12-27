@@ -1,0 +1,30 @@
+name: On GitHub
+
+# What the seven READMEs look like inside GitHub, on a phone and on a computer: see scripts/github_view.mjs
+on:
+  pull_request:
+    paths: ["scripts/github_view.mjs", ".github/workflows/github-view.yml"]
+  schedule:
+    - cron: "23 5 2 * *"      # once a month: GitHub changes its page on its own
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: |
+          npm i --no-save --prefix scripts playwright-core@1
+          node scripts/github_view.mjs profile coolevolve coolevolve:README.es.md handover-demo handover-demo:README.es.md job-hunt-copilot motionforge oleacarb-project quant-vol-stack
+      - if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: screenshots
+          path: out-github

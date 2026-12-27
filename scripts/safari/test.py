@@ -3,7 +3,7 @@
     python scripts/safari/test.py iphone
     python scripts/safari/test.py mac
 
-It needs a Mac with Xcode; `.github/workflows/safari.yml` runs it on GitHub's. It opens every loop in the real
+Clones of other repositories in `other/` are tested too: every `other/<repo>/docs/readme/*.avif`. It needs a Mac with Xcode; `.github/workflows/safari.yml` runs it on GitHub's. It opens every loop in the real
 Safari, takes screenshots for a few seconds and compares them. Two controls say whether the test can be trusted:
 a GIF that has to move and a photo that must not. If a control fails the result is "inconclusive", never "it works".
 
@@ -26,8 +26,10 @@ from PIL import Image, ImageChops, ImageDraw
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "out-safari"
 PORT = 8123
+OWNER = "https://github.com/carloslopezparga"
 SCENES = sorted({p.name.rsplit("-", 1)[0] for p in (ROOT / "assets/taller").glob("*.avif")})
 ROW, TOP = 64, 8                    # page.html
+BATCH = 14                          # files that fit at once on the screen of a small iPhone, next to the controls
 MOVES = 0.0008                      # share of the cell's pixels that differ between two screenshots
 
 
@@ -54,6 +56,12 @@ class Quiet(SimpleHTTPRequestHandler):
 
     def log_message(self, *_):
         pass
+
+    def copyfile(self, source, outputfile):
+        try:
+            super().copyfile(source, outputfile)
+        except (BrokenPipeError, ConnectionResetError):     # Safari changed its mind and left
+            pass
 
 
 class IPhone:
@@ -109,13 +117,27 @@ class IPhone:
 
 class Mac:
     def __init__(self):
+        self.d, version = None, sh("defaults", "read", "/Applications/Safari.app/Contents/Info", "CFBundleShortVersionString")
+        self.name = f"Safari {version.strip()}, macOS {sh('sw_vers', '-productVersion').strip()}"
+        sh("open", "-a", "Safari")          # the first launch can take longer than the driver is willing to wait
+        time.sleep(45)
         from selenium import webdriver
-        self.d = webdriver.Safari()
-        self.d.set_window_rect(0, 0, 500, 900)
-        self.name = f"Safari {self.d.capabilities['browserVersion']}, macOS {sh('sw_vers', '-productVersion').strip()}"
+        from selenium.common.exceptions import WebDriverException
+        for _ in range(2):
+            try:
+                self.d = webdriver.Safari()
+                self.d.set_window_rect(0, 0, 500, 900)
+                return
+            except WebDriverException as e:
+                print("No session with Safari:", str(e)[:200], flush=True)
+                time.sleep(20)
+        print("Going on without the driver: opening the pages as a person would", flush=True)
 
     def open(self, url: str):
-        self.d.get(url)
+        if self.d:
+            self.d.get(url)
+        else:
+            sh("open", "-a", "Safari", url)
 
     def shot(self, to: Path):
         sh("screencapture", "-x", str(to))
@@ -171,7 +193,7 @@ def motion(browser, names: list[str], url: str, tag: str, wait: float = 9) -> di
 
 
 def github(browser, url: str, tag: str) -> float:
-    """The README as GitHub serves it: the only thing that can move in that page is the hero."""
+    """A README as GitHub serves it: the only thing that can move in that page is a loop."""
     frames = shots(browser, url, tag, 25)
     w, h = frames[0].size
     return change([f.crop((0, round(h * 0.06), w, round(h * 0.86))) for f in frames])     # without clock or toolbar
@@ -205,8 +227,22 @@ def main() -> int:
         browser.look(dark=False)
         browser.open(page)          # the first launch of Safari is slow and not worth measuring
         time.sleep(40)
-    names = ctl + loops
-    judge(motion(browser, names, f"{page}?files={','.join(names)}", "loops"), True)
+    others = [str(f.relative_to(ROOT)) for f in sorted(ROOT.glob("other/*/docs/readme/*.avif"))]
+    batches = [loops] + [others[i:i + BATCH] for i in range(0, len(others), BATCH)]
+    for k, batch in enumerate(batches):
+        names = ctl + batch
+        judge(motion(browser, names, f"{page}?files={','.join(names)}", f"loops-{k}"), True)
+
+    if where == "iphone" and others:
+        for theme in ("dark", "light"):
+            browser.look(theme == "dark")
+            for repo, part, should_move in (("motionforge", "what-comes-out-of-it", True), ("motionforge", "how-it-works", False),
+                                            ("job-hunt-copilot", "architecture", False)):
+                share = github(browser, f"{OWNER}/{repo}#{part}", f"github-{repo}-{part}-{theme}")
+                ok = (share > MOVES) == should_move
+                lines.append(f"| **github.com: {repo}, {part} ({theme})** | {share:.2%} | "
+                             f"{'moves' if share > MOVES else 'still'}{'' if ok else ' ✗'} |")
+                code = max(code, 0 if ok else 1)
 
     if where == "iphone":
         scenes = [f"assets/taller/{s}" for s in SCENES]

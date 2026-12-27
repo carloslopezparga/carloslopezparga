@@ -26,6 +26,12 @@ Antes de la segunda ronda de mejoras se guardó otra copia, con la primera ronda
 | [oleacarb-project](https://github.com/carloslopezparga/oleacarb-project/tree/respaldo/2026-12-27-ronda-2) | `7ae92c3` |
 | [quant-vol-stack](https://github.com/carloslopezparga/quant-vol-stack/tree/respaldo/2026-12-27-ronda-2) | `0240d5b` |
 
+## Tercera ronda, el mismo día
+
+Copia de antes de la tercera ronda, en la rama **`respaldo/2026-12-27-ronda-3`** de cada repositorio: carloslopezparga `d9e553b`, coolevolve `3a582f9`, handover-demo `cfbd393`, job-hunt-copilot `e9afb2d`, motionforge `9938ef0`, oleacarb-project `73f622f` y quant-vol-stack `05d9a1c`.
+
+> En handover-demo, esa copia y las anteriores llevan una versión de Next.js con fallos de seguridad conocidos. Si vuelves a ella, actualiza después `next` a 16.4.6 o posterior.
+
 ## Deshacer un cambio, desde la web
 
 Abre la PR ya fusionada y pulsa **Revert**, abajo. GitHub prepara otra PR que deja el repositorio como estaba antes de esa; fusiónala.
@@ -38,7 +44,7 @@ Con la terminal, dentro del repositorio:
 git fetch origin && git switch main && git pull && git restore --source=origin/respaldo/2026-12-27 --staged --worktree . && git commit -m "Vuelve a la versión del 27-12-2026" && git push
 ```
 
-Para volver solo al principio de la segunda ronda, cambia el nombre de la rama por `respaldo/2026-12-27-ronda-2`.
+Para volver solo al principio de la segunda o de la tercera ronda, cambia el nombre de la rama por `respaldo/2026-12-27-ronda-2` o `respaldo/2026-12-27-ronda-3`.
 
 No borra nada del historial: añade un commit con el contenido de antes, así que también se puede deshacer.
 
