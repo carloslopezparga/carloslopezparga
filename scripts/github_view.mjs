@@ -44,6 +44,8 @@ async function look(spec, theme, phone) {
     deviceScaleFactor: phone ? 2 : 1, isMobile: phone, hasTouch: phone, colorScheme: theme,
   });
   const page = await context.newPage();
+  const refused = new Map(); // picture -> the answer GitHub gave instead of it
+  page.on("response", (a) => a.status() >= 400 && refused.set(a.url().split("/").pop().split("?")[0], a.status()));
   const problems = [];
   try {
     for (let attempt = 1; ; attempt++) {
@@ -75,13 +77,31 @@ async function look(spec, theme, phone) {
     }
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.waitForTimeout(500);
-    const m = await page.evaluate(measure);
-    if (m.broken.length) problems.push(`pictures that do not load: ${m.broken.join(", ")}`);
+    let m = await page.evaluate(measure);
+    // GitHub refuses (429) whoever asks for many pictures in a row, like this script: wait and ask again for those.
+    for (let attempt = 1; m.broken.length && attempt <= 5; attempt++) {
+      await page.waitForTimeout(12_000 * attempt);
+      await page.evaluate(async () => {
+        for (const img of document.querySelectorAll("article.markdown-body img")) {
+          if (img.naturalWidth) continue;
+          const picture = img.closest("picture");
+          const copy = (picture ?? img).cloneNode(true);
+          (picture ?? img).replaceWith(copy);
+          await new Promise((done) => setTimeout(done, 1500));
+        }
+      });
+      await page.waitForTimeout(3000);
+      m = await page.evaluate(measure);
+    }
+    if (m.broken.length) {
+      const answers = m.broken.map((src) => src.split("/").pop()).map((f) => `${f} (${refused.get(f) ?? [...refused.values()].at(-1) ?? "no answer"})`);
+      problems.push(`pictures that do not load: ${answers.join(", ")}`);
+    }
     if (phone && m.wide.length) problems.push(`tables wider than the phone: ${m.wide.join(", ")}`);
     if (m.sideways > 1) problems.push(`the page scrolls ${m.sideways} px sideways`);
     if (phone && letters.some((l) => l < SMALLEST_LETTER)) problems.push("a diagram with letters too small for a phone");
     await page.screenshot({ path: `${OUT}/${name()}.jpg`, type: "jpeg", quality: 80, fullPage: true });
-    return { m, letters, problems };
+    return { m, letters, problems, refused: [...new Set(refused.values())] };
   } catch (error) {
     return { problems: [error.message.split("\n")[0]] };
   } finally {
@@ -98,10 +118,10 @@ let failed = 0;
 for (const spec of process.argv.slice(2)) {
   for (const phone of [true, false]) {
     for (const theme of ["light", "dark"]) {
-      const { m, letters = [], problems } = await look(spec, theme, phone);
+      const { m, letters = [], problems, refused = [] } = await look(spec, theme, phone);
       failed += problems.length;
       lines.push(`| ${spec} | ${phone ? "phone" : "computer"}, ${theme} | ${m?.images ?? "?"} | ${m?.tables ?? "?"} | ${letters.map((l) => `${l.toFixed(1)} px`).join(", ") || "—"} | ${problems.join("; ") || "✓"} |`);
-      console.log(lines.at(-1));
+      console.log(lines.at(-1), refused.length ? `(first answers: ${refused.join(", ")})` : "");
     }
   }
 }
