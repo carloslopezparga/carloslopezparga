@@ -68,6 +68,18 @@ class Studio:
         self._mats: dict = {}
         self._meshes: dict = {}
         self._fonts: dict = {}
+        self._keyspace = ""
+        self.island = None      # set by `place`: everything built hangs from it, and light and camera are ignored
+
+    def place(self, module, loc, scale: float, turn: float = 0.0):
+        """Build another scene as a small island of this one. Returns its pose."""
+        self.island = None
+        self.island = self.empty(loc, (0, 0, math.radians(turn)))
+        self.island.scale = (scale,) * 3
+        self._keyspace = module.__name__
+        pose = module.build(self)
+        self.island, self._keyspace = None, ""
+        return pose
 
     # ── materials ────────────────────────────────────────────────────────────
     def mat(self, name: str):
@@ -87,7 +99,7 @@ class Studio:
 
     def glow(self, color: str, strength: float = 3.0, key: str | None = None):
         """An emissive material; pass a `key` to get one of its own to animate."""
-        k = ("glow", color, strength, key)
+        k = ("glow", color, strength, key and f"{self._keyspace}{key}")
         if k not in self._mats:
             m = bpy.data.materials.new(f"glow-{key or color}")
             m["orange"] = color == ORANGE
@@ -109,7 +121,7 @@ class Studio:
 
     def acrylic(self, color: str, alpha: float = 0.35, rough: float = 0.12, glow: float = 0.0, key: str = ""):
         """Tinted sheet: see-through without the cost (and the noise) of real refraction."""
-        k = ("acrylic", color, alpha, rough, glow, key)
+        k = ("acrylic", color, alpha, rough, glow, f"{self._keyspace}{key}")
         if k not in self._mats:
             m = bpy.data.materials.new("acrylic")
             m.use_nodes = True
@@ -129,6 +141,7 @@ class Studio:
         o = bpy.data.objects.new(name, mesh)
         self.root.objects.link(o)
         o.location, o.rotation_euler, o.scale = loc, rot, scale
+        parent = parent or self.island
         if parent:
             o.parent = parent
         if material is not None:
@@ -143,6 +156,7 @@ class Studio:
         o = bpy.data.objects.new("empty", None)
         self.root.objects.link(o)
         o.location, o.rotation_euler = loc, rot
+        parent = parent or self.island
         if parent:
             o.parent = parent
         return o
@@ -319,6 +333,7 @@ class Studio:
         o = bpy.data.objects.new(cu.name, cu)
         self.root.objects.link(o)
         o.location, o.rotation_euler = loc, rot
+        parent = parent or self.island
         if parent:
             o.parent = parent
         return o
@@ -358,6 +373,8 @@ class Studio:
     def rig(self, radius: float = 6.0, target=(0, 0, 0.6), floor: float | None = 0.0, power: float = 1.0):
         """Big warm key from the upper left, a cool edge from behind, a quiet fill. Scales with the set.
         `floor` is the height of the invisible ground that only catches the shadow."""
+        if self.island:
+            return
         k = radius ** 2 * power
         x, y, z = target
         light = self.theme == "light"
@@ -366,7 +383,7 @@ class Studio:
         self.area((x + radius * 1.0, y + radius * 1.1, z + radius * 0.8), target, radius * 0.8,
                   (9 if light else 15) * k, "#BFE4FF")
         self.area((x - radius * 1.2, y + radius * 0.9, z + radius * 0.5), target, radius * 0.6,
-                  (3 if light else 7) * k, "#FFC9A8")
+                  (3 if light else 5) * k, "#E9DDD6")
         w = bpy.data.worlds.new("world")
         self.scene.world = w
         w.use_nodes = True
@@ -382,6 +399,8 @@ class Studio:
     def camera(self, target=(0, 0, 0.6), azimuth=0.0, elevation=24.0, distance=16.0, lens=70.0, fstop=None,
                shift=(0.0, 0.0), focus=None):
         """Orbit camera: degrees around Z (0 = from the front) and above the floor."""
+        if self.island:
+            return None
         az, el = math.radians(azimuth), math.radians(elevation)
         t = Vector(target)
         eye = t + distance * Vector((math.sin(az) * math.cos(el), -math.cos(az) * math.cos(el), math.sin(el)))

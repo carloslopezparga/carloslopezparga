@@ -15,11 +15,11 @@ CUBE = 0.62
 
 def build(st):
     rnd = random.Random(11)
-    st.box((17.4, 6.1, 0.3), "slab", (0, -0.35, -0.3), r=0.14, seg=6, base=True)
-    st.text("CARLOS LÓPEZ PARGA", size=2.18, depth=0.52, material="letters", loc=(-0.25, -2.3, 0.02), r=0.022,
-            tracking=1.03)
+    st.box((17.2, 6.3, 0.3), "slab", (0, -0.45, -0.3), r=0.14, seg=6, base=True)
+    st.text("CARLOS LÓPEZ PARGA", size=2.5, depth=0.56, material="letters", loc=(-0.3, -2.45, 0.02), r=0.022,
+            tracking=1.0)
     # the full stop of the brand: a small orange square
-    st.box((0.34, 0.5, 0.34), "orange", (7.72, -2.3, 0.0), r=0.03, base=True)
+    st.box((0.36, 0.54, 0.36), "orange", (7.62, -2.45, 0.0), r=0.03, base=True)
 
     # ── conveyor
     cx, L = (X0 + X1) / 2, X1 - X0
