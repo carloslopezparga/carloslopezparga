@@ -57,6 +57,12 @@ class Quiet(SimpleHTTPRequestHandler):
     def log_message(self, *_):
         pass
 
+    def copyfile(self, source, outputfile):
+        try:
+            super().copyfile(source, outputfile)
+        except (BrokenPipeError, ConnectionResetError):     # Safari changed its mind and left
+            pass
+
 
 class IPhone:
     def __init__(self):
@@ -117,7 +123,7 @@ class Mac:
         time.sleep(45)
         from selenium import webdriver
         from selenium.common.exceptions import WebDriverException
-        for _ in range(3):
+        for _ in range(2):
             try:
                 self.d = webdriver.Safari()
                 self.d.set_window_rect(0, 0, 500, 900)
