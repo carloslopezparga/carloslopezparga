@@ -28,7 +28,7 @@ function measure() {
   const wide = [...article.querySelectorAll("table")].filter((t) => t.scrollWidth > t.clientWidth + 1);
   return {
     images: images.length,
-    broken: images.filter((i) => !i.complete || !i.naturalWidth).map((i) => i.getAttribute("src")),
+    broken: images.filter((i) => !i.complete || !i.naturalWidth).map((i) => i.currentSrc || i.src),
     tables: article.querySelectorAll("table").length,
     wide: wide.map((t) => `${t.rows[0].textContent.trim().replace(/\s+/g, " ").slice(0, 40)} (+${t.scrollWidth - t.clientWidth} px)`),
     sideways: document.documentElement.scrollWidth - window.innerWidth,
@@ -44,8 +44,7 @@ async function look(spec, theme, phone) {
     deviceScaleFactor: phone ? 2 : 1, isMobile: phone, hasTouch: phone, colorScheme: theme,
   });
   const page = await context.newPage();
-  const refused = new Map(); // picture -> the error GitHub gave instead of it
-  page.on("response", (a) => a.status() >= 400 && refused.set(a.url().split("/").pop().split("?")[0], a.status()));
+  const late = [];
   const problems = [];
   try {
     for (let attempt = 1; ; attempt++) {
@@ -78,30 +77,30 @@ async function look(spec, theme, phone) {
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.waitForTimeout(500);
     let m = await page.evaluate(measure);
-    // On GitHub's own machines some pictures arrive late, without any error: wait and ask again for those.
-    for (let attempt = 1; m.broken.length && attempt <= 5; attempt++) {
-      await page.waitForTimeout(12_000 * attempt);
-      await page.evaluate(async () => {
+    // On GitHub's own machines some pictures arrive late, without any error. Ask again once and, for those that are
+    // still missing, open the file by itself: it is broken only if the browser cannot show it there either.
+    if (m.broken.length) {
+      await page.evaluate(() => {
         for (const img of document.querySelectorAll("article.markdown-body img")) {
-          if (img.naturalWidth) continue;
-          const picture = img.closest("picture");
-          const copy = (picture ?? img).cloneNode(true);
-          (picture ?? img).replaceWith(copy);
-          await new Promise((done) => setTimeout(done, 1500));
+          if (!img.naturalWidth) (img.closest("picture") ?? img).replaceWith((img.closest("picture") ?? img).cloneNode(true));
         }
       });
-      await page.waitForTimeout(3000);
+      await page.waitForTimeout(15_000);
       m = await page.evaluate(measure);
     }
-    if (m.broken.length) {
-      const answers = m.broken.map((src) => src.split("/").pop()).map((f) => `${f} (${refused.get(f) ?? [...refused.values()].at(-1) ?? "no answer"})`);
-      problems.push(`pictures that do not load: ${answers.join(", ")}`);
+    for (const src of m.broken) {
+      const alone = await context.newPage();
+      const answer = await alone.goto(new URL(src, "https://github.com").href, { timeout: 60_000 }).catch(() => null);
+      const shown = await alone.evaluate(() => document.images[0]?.decode().then(() => true, () => false)).catch(() => false);
+      await alone.close();
+      if (shown) late.push(src.split("/").pop());
+      else problems.push(`picture that does not load: ${src.split("/").pop()} (${answer?.status() ?? "no answer"})`);
     }
     if (phone && m.wide.length) problems.push(`tables wider than the phone: ${m.wide.join(", ")}`);
     if (m.sideways > 1) problems.push(`the page scrolls ${m.sideways} px sideways`);
     if (phone && letters.some((l) => l < SMALLEST_LETTER)) problems.push("a diagram with letters too small for a phone");
     await page.screenshot({ path: `${OUT}/${name()}.jpg`, type: "jpeg", quality: 80, fullPage: true });
-    return { m, letters, problems, refused: [...new Set(refused.values())] };
+    return { m, letters, problems, late };
   } catch (error) {
     return { problems: [error.message.split("\n")[0]] };
   } finally {
@@ -118,10 +117,10 @@ let failed = 0;
 for (const spec of process.argv.slice(2)) {
   for (const phone of [true, false]) {
     for (const theme of ["light", "dark"]) {
-      const { m, letters = [], problems, refused = [] } = await look(spec, theme, phone);
+      const { m, letters = [], problems, late = [] } = await look(spec, theme, phone);
       failed += problems.length;
       lines.push(`| ${spec} | ${phone ? "phone" : "computer"}, ${theme} | ${m?.images ?? "?"} | ${m?.tables ?? "?"} | ${letters.map((l) => `${l.toFixed(1)} px`).join(", ") || "—"} | ${problems.join("; ") || "✓"} |`);
-      console.log(lines.at(-1), refused.length ? `(errors on the way: ${refused.join(", ")})` : "");
+      console.log(lines.at(-1), late.length ? `(slow, but fine by themselves: ${late.join(", ")})` : "");
     }
   }
 }
