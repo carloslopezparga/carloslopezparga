@@ -90,6 +90,7 @@ class Studio:
         k = ("glow", color, strength, key)
         if k not in self._mats:
             m = bpy.data.materials.new(f"glow-{key or color}")
+            m["orange"] = color == ORANGE
             m.use_nodes = True
             b = m.node_tree.nodes["Principled BSDF"]
             b.inputs["Base Color"].default_value = srgb(color)
@@ -103,7 +104,7 @@ class Studio:
     def set_glow(self, m, strength: float) -> None:
         """Set how bright an emissive material is; the curve keeps peaks from burning to white, and on a
         white page, where everything is brighter already, lights stay lower still."""
-        strength = strength / (1 + strength / 4) * (0.5 if self.theme == "light" else 1)
+        strength = strength / (1 + strength / 4) * (0.5 if self.theme == "light" else 1) * (0.42 if m.get("orange") else 1)
         m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = strength
 
     def acrylic(self, color: str, alpha: float = 0.35, rough: float = 0.12, glow: float = 0.0, key: str = ""):
