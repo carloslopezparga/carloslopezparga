@@ -3,18 +3,28 @@ on:
   push:
     branches: ["claude/prueba-avif"]
 permissions:
-  contents: write
+  contents: read
 jobs:
   safari:
-    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-14, macos-15-intel, macos-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - run: |
+          mkdir -p shots; sw_vers
+          swiftc -O t/check.swift -o /tmp/check && /tmp/check ${{ matrix.os }} t/ctl.webp t/one.avif t/opaque.avif t/alpha12.avif t/new-dark.avif t/new-light.avif
+      - if: always()
+        run: |
           sudo safaridriver --enable
-          pip3 install --break-system-packages selenium || pip3 install selenium
+          pip3 install -q --break-system-packages selenium || pip3 install -q selenium
           python3 -m http.server 8123 >/dev/null 2>&1 &
           sleep 2
-          python3 t/run.py
-      - run: |
-          git config user.name bot; git config user.email bot@users.noreply.github.com
-          git add shots; git commit -qm "shots [skip ci]"; git push
+          python3 t/run.py ${{ matrix.os }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shots-${{ matrix.os }}
+          path: shots
