@@ -39,9 +39,11 @@ SECTIONS = [
     ("oleacarb-project", "qu%C3%A9-es", True, ()),
     ("motionforge", "how-it-works", False, (ORANGE, CYAN)),
     ("job-hunt-copilot", "architecture", False, (ORANGE, CYAN)),
-    ("handover-demo", "the-problem-it-solves", False, (ORANGE,)),      # the diagram starts half way down the screen
-    ("handover-demo", "docs/readme/flow-tall-{theme}.svg", False, (ORANGE, CYAN)),      # and this is all of it
+    ("handover-demo", "the-problem-it-solves", False, (ORANGE,)),      # only its first box: it starts low on the screen
     ("quant-vol-stack", "out-of-sample-check-of-the-trading-rules", False, (CYAN,)),
+    ("handover-demo", "docs/readme/flow-tall-{theme}.svg", False, (ORANGE, CYAN)),
+    ("quant-vol-stack", "docs/assets/backtest-tall-{theme}.svg", False, (ORANGE, CYAN)),
+    ("quant-vol-stack", "docs/assets/holdout-tall-{theme}.svg", False, (CYAN,)),
 ]
 
 
@@ -80,7 +82,9 @@ class IPhone:
     def __init__(self):
         found = json.loads(sh("xcrun", "simctl", "list", "devices", "available", "-j"))["devices"]
         phones = [(rt, d) for rt, ds in found.items() if "iOS" in rt for d in ds if d["name"].startswith("iPhone")]
-        runtime, phone = max(phones, key=lambda p: ([int(n) for n in p[0].split("iOS-")[1].split("-")], p[1]["name"]))
+        # the newest system, and a tall screen: on an iPhone SE some diagrams start below what a screenshot sees
+        runtime, phone = max(phones, key=lambda p: ([int(n) for n in p[0].split("iOS-")[1].split("-")],
+                                                    p[1]["name"].endswith("Pro Max"), p[1]["name"]))
         self.id = phone["udid"]
         self.name = f"{phone['name']}, iOS {runtime.split('iOS-')[1].replace('-', '.')}"
         if phone["state"] != "Booted":
@@ -223,10 +227,14 @@ def shows(shot: Image.Image, hue: tuple[int, int]) -> float:
 
 
 def section(browser, repo: str, part: str, should_move: bool, hues, tag: str) -> tuple[bool, str]:
-    """One section of a README on github.com, or one file of its clone. The page is opened twice: the first time it is
-    still loading when it should jump to the section, and it stays at the top."""
+    """One section of a README on github.com, or one drawing of its clone, whole and as wide as the screen. The page of
+    GitHub is opened twice: the first time it is still loading when it should jump to the section, and it stays at the top."""
     if part.endswith(".svg"):
-        url = f"http://localhost:{PORT}/other/{repo}/{part}"
+        back = "#0d1117" if "dark" in part else "#fff"
+        (OUT / f"{tag}.html").write_text(
+            f'<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><body style="margin:90px 16px;'
+            f'background:{back}"><img src="/other/{repo}/{part}" style="width:100%" alt="">', encoding="utf-8")
+        url = f"http://localhost:{PORT}/out-safari/{tag}.html"
     else:
         url = f"{OWNER}/{repo}/blob/main/README.md#{part}"
         browser.open(url)
