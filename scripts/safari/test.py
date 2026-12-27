@@ -111,13 +111,27 @@ class IPhone:
 
 class Mac:
     def __init__(self):
+        self.d, version = None, sh("defaults", "read", "/Applications/Safari.app/Contents/Info", "CFBundleShortVersionString")
+        self.name = f"Safari {version.strip()}, macOS {sh('sw_vers', '-productVersion').strip()}"
+        sh("open", "-a", "Safari")          # the first launch can take longer than the driver is willing to wait
+        time.sleep(45)
         from selenium import webdriver
-        self.d = webdriver.Safari()
-        self.d.set_window_rect(0, 0, 500, 900)
-        self.name = f"Safari {self.d.capabilities['browserVersion']}, macOS {sh('sw_vers', '-productVersion').strip()}"
+        from selenium.common.exceptions import WebDriverException
+        for _ in range(3):
+            try:
+                self.d = webdriver.Safari()
+                self.d.set_window_rect(0, 0, 500, 900)
+                return
+            except WebDriverException as e:
+                print("No session with Safari:", str(e)[:200], flush=True)
+                time.sleep(20)
+        print("Going on without the driver: opening the pages as a person would", flush=True)
 
     def open(self, url: str):
-        self.d.get(url)
+        if self.d:
+            self.d.get(url)
+        else:
+            sh("open", "-a", "Safari", url)
 
     def shot(self, to: Path):
         sh("screencapture", "-x", str(to))
