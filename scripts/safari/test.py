@@ -31,6 +31,20 @@ SCENES = sorted({p.name.rsplit("-", 1)[0] for p in (ROOT / "assets/taller").glob
 ROW, TOP = 64, 8                    # page.html
 BATCH = 14                          # files that fit at once on the screen of a small iPhone, next to the controls
 MOVES = 0.0008                      # share of the cell's pixels that differ between two screenshots
+# Sections of the other READMEs, on github.com. For the still ones: the hues that prove that the picture is there,
+# since a page that has not scrolled to it, or an SVG that Safari does not draw, would be just as still.
+ORANGE, CYAN = (8, 28), (178, 200)
+SECTIONS = [
+    ("motionforge", "what-comes-out-of-it", True, ()),
+    ("oleacarb-project", "qu%C3%A9-es", True, ()),
+    ("motionforge", "how-it-works", False, (ORANGE, CYAN)),
+    ("job-hunt-copilot", "architecture", False, (ORANGE, CYAN)),
+    ("handover-demo", "the-problem-it-solves", False, (ORANGE,)),      # only its first box: it starts low on the screen
+    ("quant-vol-stack", "out-of-sample-check-of-the-trading-rules", False, (CYAN,)),
+    ("handover-demo", "docs/readme/flow-tall-{theme}.svg", False, (ORANGE, CYAN)),
+    ("quant-vol-stack", "docs/assets/backtest-tall-{theme}.svg", False, (ORANGE, CYAN)),
+    ("quant-vol-stack", "docs/assets/holdout-tall-{theme}.svg", False, (CYAN,)),
+]
 
 
 def sh(*cmd: str, check: bool = True, **kw) -> str:
@@ -68,7 +82,9 @@ class IPhone:
     def __init__(self):
         found = json.loads(sh("xcrun", "simctl", "list", "devices", "available", "-j"))["devices"]
         phones = [(rt, d) for rt, ds in found.items() if "iOS" in rt for d in ds if d["name"].startswith("iPhone")]
-        runtime, phone = max(phones, key=lambda p: ([int(n) for n in p[0].split("iOS-")[1].split("-")], p[1]["name"]))
+        # the newest system, and a tall screen: on an iPhone SE some diagrams start below what a screenshot sees
+        runtime, phone = max(phones, key=lambda p: ([int(n) for n in p[0].split("iOS-")[1].split("-")],
+                                                    p[1]["name"].endswith("Pro Max"), p[1]["name"]))
         self.id = phone["udid"]
         self.name = f"{phone['name']}, iOS {runtime.split('iOS-')[1].replace('-', '.')}"
         if phone["state"] != "Booted":
@@ -199,6 +215,41 @@ def github(browser, url: str, tag: str) -> float:
     return change([f.crop((0, round(h * 0.06), w, round(h * 0.86))) for f in frames])     # without clock or toolbar
 
 
+def shows(shot: Image.Image, hue: tuple[int, int]) -> float:
+    """Share of the screen, without clock or toolbar, painted in a strong colour of that range of hues (degrees)."""
+    w, h = shot.size
+    hsv = shot.crop((0, round(h * 0.12), w, round(h * 0.86))).convert("HSV")
+    a, b = (round(v / 360 * 255) for v in hue)
+    H, S, V = (band.point(rule) for band, rule in zip(hsv.split(), (
+        lambda v: 255 * (a <= v <= b), lambda v: 255 * (v > 130), lambda v: 255 * (v > 110))))
+    both = ImageChops.multiply(ImageChops.multiply(H, S), V)
+    return both.histogram()[255] / (both.width * both.height)
+
+
+def section(browser, repo: str, part: str, should_move: bool, hues, tag: str) -> tuple[bool, str]:
+    """One section of a README on github.com, or one drawing of its clone, whole and as wide as the screen. The page of
+    GitHub is opened twice: the first time it is still loading when it should jump to the section, and it stays at the top."""
+    if part.endswith(".svg"):
+        back = "#0d1117" if "dark" in part else "#fff"
+        (OUT / f"{tag}.html").write_text(
+            f'<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><body style="margin:90px 16px;'
+            f'background:{back}"><img src="/other/{repo}/{part}" style="width:100%" alt="">', encoding="utf-8")
+        url = f"http://localhost:{PORT}/out-safari/{tag}.html"
+    else:
+        url = f"{OWNER}/{repo}/blob/main/README.md#{part}"
+        browser.open(url)
+        time.sleep(14)
+    frames = shots(browser, url, tag, 14, 8 if should_move else 4)
+    share = change([f.crop((0, round(f.height * 0.12), f.width, round(f.height * 0.86))) for f in frames])
+    if should_move:
+        return share > MOVES, f"{share:.2%} | {'moves' if share > MOVES else 'still'}"
+    if share > MOVES:           # the cover, at the top of the page, has the same colours but it moves
+        return False, f"{share:.2%} | moves: this is not the section"
+    seen = [shows(frames[-1], hue) for hue in hues]
+    ok = min(seen) > 0.0001
+    return ok, f"{', '.join(f'{v:.2%}' for v in seen)} in its colours | {'on the screen' if ok else 'not on the screen'}"
+
+
 def main() -> int:
     where = sys.argv[1]
     OUT.mkdir(exist_ok=True)
@@ -236,12 +287,10 @@ def main() -> int:
     if where == "iphone" and others:
         for theme in ("dark", "light"):
             browser.look(theme == "dark")
-            for repo, part, should_move in (("motionforge", "what-comes-out-of-it", True), ("motionforge", "how-it-works", False),
-                                            ("job-hunt-copilot", "architecture", False)):
-                share = github(browser, f"{OWNER}/{repo}#{part}", f"github-{repo}-{part}-{theme}")
-                ok = (share > MOVES) == should_move
-                lines.append(f"| **github.com: {repo}, {part} ({theme})** | {share:.2%} | "
-                             f"{'moves' if share > MOVES else 'still'}{'' if ok else ' ✗'} |")
+            for n, (repo, part, should_move, hues) in enumerate(SECTIONS):
+                part = part.format(theme=theme)
+                ok, what = section(browser, repo, part, should_move, hues, f"github-{n}-{repo}-{theme}")
+                lines.append(f"| **{repo}, {part} ({theme})** | {what}{'' if ok else ' ✗'} |")
                 code = max(code, 0 if ok else 1)
 
     if where == "iphone":
