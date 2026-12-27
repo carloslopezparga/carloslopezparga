@@ -24,6 +24,7 @@ jobs:
         include:
           # not on macos-latest: its Mac has no graphics card and Safari leaves every page blank
           - { where: iphone, os: macos-15 }
+          - { where: iphone, os: macos-15-intel }
           - { where: mac, os: macos-15-intel }
           - { where: mac, os: macos-26-intel }
     runs-on: ${{ matrix.os }}

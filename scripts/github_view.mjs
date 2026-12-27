@@ -44,7 +44,7 @@ async function look(spec, theme, phone) {
     deviceScaleFactor: phone ? 2 : 1, isMobile: phone, hasTouch: phone, colorScheme: theme,
   });
   const page = await context.newPage();
-  const refused = new Map(); // picture -> the answer GitHub gave instead of it
+  const refused = new Map(); // picture -> the error GitHub gave instead of it
   page.on("response", (a) => a.status() >= 400 && refused.set(a.url().split("/").pop().split("?")[0], a.status()));
   const problems = [];
   try {
@@ -78,7 +78,7 @@ async function look(spec, theme, phone) {
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.waitForTimeout(500);
     let m = await page.evaluate(measure);
-    // GitHub refuses (429) whoever asks for many pictures in a row, like this script: wait and ask again for those.
+    // On GitHub's own machines some pictures arrive late, without any error: wait and ask again for those.
     for (let attempt = 1; m.broken.length && attempt <= 5; attempt++) {
       await page.waitForTimeout(12_000 * attempt);
       await page.evaluate(async () => {
@@ -121,7 +121,7 @@ for (const spec of process.argv.slice(2)) {
       const { m, letters = [], problems, refused = [] } = await look(spec, theme, phone);
       failed += problems.length;
       lines.push(`| ${spec} | ${phone ? "phone" : "computer"}, ${theme} | ${m?.images ?? "?"} | ${m?.tables ?? "?"} | ${letters.map((l) => `${l.toFixed(1)} px`).join(", ") || "—"} | ${problems.join("; ") || "✓"} |`);
-      console.log(lines.at(-1), refused.length ? `(first answers: ${refused.join(", ")})` : "");
+      console.log(lines.at(-1), refused.length ? `(errors on the way: ${refused.join(", ")})` : "");
     }
   }
 }
