@@ -1,0 +1,48 @@
+# How the machines are made
+
+Each picture on the profile is a small 3D scene written in Python: no modelling by hand, no downloaded assets. Blender's Cycles path-traces it, GitHub Actions does the rendering, and the result is a loop that weighs about as much as a photo.
+
+| Piece | What it does |
+| --- | --- |
+| [`studio.py`](studio.py) | The photo studio: one palette, one light rig, one lens, and the parts everything is built from (boxes, gears, tubes, lettering). It also frames the shot by itself. |
+| [`scenes/`](scenes) | One file per machine. `build(studio)` sets it up and returns `pose(t)`, which places everything at moment `t` of the loop, from 0 to 1. |
+| [`render.py`](render.py) | Renders a scene as transparent PNG frames. |
+| [`pack.py`](pack.py) | Turns the frames into an animated AVIF and a still WebP, for GitHub's dark and light themes. |
+| [`render-3d.yml`](../../.github/workflows/render-3d.yml) | Does all of it on GitHub Actions, in 16 slices per scene. |
+
+## The rules
+
+1. **Orange goes in, cyan comes out.** The two accents of the brand always mean the same thing.
+2. **Every loop closes.** `pose(1)` is `pose(0)`. Things that travel advance a whole number of places; things that turn, a whole number of teeth.
+3. **The camera does not move, the machine does.** What stands still weighs nothing in the file.
+4. **No text inside the picture,** except the name. Words are Markdown, so they can be read on a phone, searched and translated.
+5. **If it draws data, the data is real.** The sheets of `slices.py` are the fitted densities of [quant-vol-stack](https://github.com/carloslopezparga/quant-vol-stack), with the parameters of its `models/model.json`.
+
+## Scenes
+
+| Scene | Shows | Used in |
+| --- | --- | --- |
+| `line` | Loose pieces in, equal pieces out, an arm that stacks them | This profile |
+| `racks` | The air loop of a data hall and a page of controller code | [coolevolve](https://github.com/carloslopezparga/coolevolve) |
+| `sorter` | Job postings through a scanning ring | [job-hunt-copilot](https://github.com/carloslopezparga/job-hunt-copilot) |
+| `slices` | Twelve Student-t densities, from 3 to 14 minutes | [quant-vol-stack](https://github.com/carloslopezparga/quant-vol-stack) |
+| `forge` | One object, a web page and a phone on the same timeline | [motionforge](https://github.com/carloslopezparga/motionforge) |
+| `kiln` | Olive pits, a rotary kiln, carbon and a battery | [oleacarb-project](https://github.com/carloslopezparga/oleacarb-project) |
+| `network` | A forward pass through 4, 5, 5 and 3 beads | [portfolio](https://github.com/carloslopezparga/portfolio) |
+| `record` | A property record that opens a barrier when it is complete | [handover-demo](https://github.com/carloslopezparga/handover-demo) |
+| `forward`, `campus` | Two alternative covers for the profile | `assets/alternativas/` |
+
+## Render one
+
+On GitHub, with no installation: **Actions → Render 3D → Run workflow**, write the names of the scenes and choose the branch. The new files arrive as a commit on that branch.
+
+On your computer (Python 3.13):
+
+```bash
+pip install -r scripts/blender/requirements.txt
+python scripts/blender/render.py line --preview       # three quick frames in out/
+python scripts/blender/render.py line --theme both    # the whole loop: slow without a farm
+python scripts/blender/pack.py line --frames out --dest assets/taller
+```
+
+A frame of 1600 × 800 px at 24 samples takes around half a minute on four cores.

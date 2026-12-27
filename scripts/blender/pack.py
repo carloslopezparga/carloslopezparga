@@ -65,21 +65,24 @@ def steady(frames: np.ndarray, limit: int = 6) -> np.ndarray:
 
 
 def feather(frames: np.ndarray, share: float = 0.03) -> np.ndarray:
-    """Let the shadow die before the border of the picture: no box around the set."""
+    """Let the shadow die before the border of the picture: no box around the set. Only where there is
+    nothing but shadow: the fade stops short of the first solid pixel on each side."""
     h, w = frames.shape[1:3]
-    m = max(8, round(w * share))
+    solid = frames[..., 3].max(axis=0) > 150
+    ys, xs = np.flatnonzero(solid.any(axis=1)), np.flatnonzero(solid.any(axis=0))
+    room = [ys[0], h - 1 - ys[-1], xs[0], w - 1 - xs[-1]]
+    top, bottom, left, right = (max(1, min(round(w * share), r - 2)) for r in room)
 
-    def ramp(n):
-        d = np.minimum(np.arange(n), np.arange(n)[::-1]) / m
-        d = np.clip(d, 0, 1)
+    def ramp(n, first, last):
+        d = np.minimum(np.arange(n) / first, np.arange(n)[::-1] / last).clip(0, 1)
         return d * d * (3 - 2 * d)
 
-    mask = np.minimum.outer(ramp(h), ramp(w))
+    mask = np.minimum.outer(ramp(h, top, bottom), ramp(w, left, right))
+    # the faintest tail of the shadow goes to nothing smoothly, so its limit never shows
+    a = (frames[..., 3] * mask - 5).clip(0) * (255 / 250)
     out = frames.copy()
-    a = np.rint(frames[..., 3] * mask).astype(np.uint8)
-    a[a < 3] = 0
-    out[..., 3] = a
-    out[a == 0] = 0
+    out[..., 3] = np.rint(a).astype(np.uint8)
+    out[out[..., 3] == 0] = 0
     return out
 
 
