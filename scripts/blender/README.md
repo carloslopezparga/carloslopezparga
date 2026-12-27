@@ -45,4 +45,10 @@ python scripts/blender/render.py line --theme both    # the whole loop: slow wit
 python scripts/blender/pack.py line --frames out --dest assets/taller
 ```
 
+`pack.py` reduces the projects to 960 px, twice the size they are shown at, and leaves the hero at 1600. For the banner of a
+repository, which fills the page, ask for the full size: `--width 1600 --quality 74`.
+
+Two tests look after the result: `scripts/check_readme.py` (weight, alternative text, that every loop moves and is opaque) and
+`scripts/safari/test.py` (that they move in the Safari of an iPhone and of a Mac).
+
 A frame of 1600 × 800 px at 24 samples takes around half a minute on four cores.

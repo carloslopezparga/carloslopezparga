@@ -16,10 +16,11 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
+      - run: python -m unittest discover -s tests
       - run: python scripts/check_readme.py .
 
   pinned:
@@ -30,12 +31,12 @@ jobs:
       matrix:
         repo: [coolevolve, job-hunt-copilot, quant-vol-stack, motionforge, oleacarb-project, handover-demo]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
         with:
           repository: carloslopezparga/${{ matrix.repo }}
           path: other/${{ matrix.repo }}
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
       - run: python scripts/check_readme.py "other/${{ matrix.repo }}"

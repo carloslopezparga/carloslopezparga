@@ -12,6 +12,20 @@ Antes de los cambios del 27 de diciembre de 2026 se guardó la versión que hab�
 | [oleacarb-project](https://github.com/carloslopezparga/oleacarb-project/tree/respaldo/2026-12-27) | `6957a4c` |
 | [quant-vol-stack](https://github.com/carloslopezparga/quant-vol-stack/tree/respaldo/2026-12-27) | `7b36e9a` |
 
+## Segunda ronda, el mismo día
+
+Antes de la segunda ronda de mejoras se guardó otra copia, con la primera ronda ya dentro, en la rama **`respaldo/2026-12-27-ronda-2`** de cada repositorio.
+
+| Repositorio | `main` antes de la segunda ronda |
+| --- | --- |
+| [carloslopezparga](https://github.com/carloslopezparga/carloslopezparga/tree/respaldo/2026-12-27-ronda-2) | `e06e9fe` |
+| [coolevolve](https://github.com/carloslopezparga/coolevolve/tree/respaldo/2026-12-27-ronda-2) | `84de462` |
+| [handover-demo](https://github.com/carloslopezparga/handover-demo/tree/respaldo/2026-12-27-ronda-2) | `c1baaf7` |
+| [job-hunt-copilot](https://github.com/carloslopezparga/job-hunt-copilot/tree/respaldo/2026-12-27-ronda-2) | `8026b29` |
+| [motionforge](https://github.com/carloslopezparga/motionforge/tree/respaldo/2026-12-27-ronda-2) | `3088050` |
+| [oleacarb-project](https://github.com/carloslopezparga/oleacarb-project/tree/respaldo/2026-12-27-ronda-2) | `7ae92c3` |
+| [quant-vol-stack](https://github.com/carloslopezparga/quant-vol-stack/tree/respaldo/2026-12-27-ronda-2) | `0240d5b` |
+
 ## Deshacer un cambio, desde la web
 
 Abre la PR ya fusionada y pulsa **Revert**, abajo. GitHub prepara otra PR que deja el repositorio como estaba antes de esa; fusiónala.
@@ -24,6 +38,8 @@ Con la terminal, dentro del repositorio:
 git fetch origin && git switch main && git pull && git restore --source=origin/respaldo/2026-12-27 --staged --worktree . && git commit -m "Vuelve a la versión del 27-12-2026" && git push
 ```
 
+Para volver solo al principio de la segunda ronda, cambia el nombre de la rama por `respaldo/2026-12-27-ronda-2`.
+
 No borra nada del historial: añade un commit con el contenido de antes, así que también se puede deshacer.
 
-Las ramas `respaldo/2026-12-27` no se tocan ni se borran.
+Las ramas `respaldo/…` no se tocan ni se borran.

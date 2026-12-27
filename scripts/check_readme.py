@@ -4,9 +4,14 @@
     python scripts/check_readme.py ../coolevolve
     python scripts/check_readme.py . --offline      # skip the links to other sites
 
-It fails if a local file or anchor does not exist, a link is broken, a picture has no useful alternative
-text, an animated picture has no still version for `prefers-reduced-motion`, or the images one visitor
-downloads weigh too much.
+It fails if:
+- a local file or anchor does not exist, or a link is broken;
+- a picture has no useful alternative text, or weighs too much, alone or with the rest of the page;
+- a loop has no still version for `prefers-reduced-motion`, does not move, or is transparent (Safari paints it black);
+- a heading skips a level, or a table has a column without a name;
+- something does not fit: a line of code on a computer, a table on a phone.
+
+`python -m unittest discover -s tests` checks that it really notices each of them.
 """
 from __future__ import annotations
 
@@ -19,7 +24,8 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-ONE_FILE, ONE_VISIT = 1_000_000, 5_000_000      # bytes: heaviest image, and all the images of one theme
+ONE_FILE, ONE_VISIT = 700_000, 3_000_000        # bytes: heaviest image, and all the images of one theme
+CODE_LINE, TABLE_ROW = 96, 125                  # characters: a README is 830 px wide; a wide table gets cut on a phone
 BLOCKS_BOTS = {"www.linkedin.com", "linkedin.com"}  # they answer 999 to anything that is not a browser
 
 
@@ -55,10 +61,50 @@ def alive(url: str) -> str | None:
     return error
 
 
+def loop_problem(avif: Path) -> str | None:
+    """An animated AVIF, read just enough to know that it moves and that it is opaque."""
+    data = avif.read_bytes()
+    table = data.find(b"stsz")                  # one entry per frame: version, size, count
+    frames = int.from_bytes(data[table + 12:table + 16], "big") if table > 0 else 1
+    if frames < 2:
+        return "does not move: it has one frame"
+    if b"auxiliary:alpha" in data:
+        return "is transparent: Safari shows a black box"
+    return None
+
+
+def layout(text: str) -> list[str]:
+    """What the page would look like: headings, tables and code."""
+    problems, level, code, header = [], 6, "", None      # the first heading can be of any level
+    for line in text.split("\n"):
+        if line.lstrip().startswith("```"):
+            code = "" if code else (line.strip("` ") or "text")
+            continue
+        if code:
+            if code != "mermaid" and len(line) > CODE_LINE:
+                problems.append(f"line of code of {len(line)} characters: {line[:60]}…")
+            continue
+        if m := re.match(r"(#{1,6}) ", line):
+            if len(m[1]) > level + 1:
+                problems.append(f"heading that skips a level: {line}")
+            level = len(m[1])
+        if not line.startswith("|"):
+            header = None
+            continue
+        cells = [c.strip() for c in re.split(r"(?<!\\)\|", line.strip()[1:-1])]
+        if header is None:
+            header = cells
+            problems += [f"table with a column without a name: {line[:60]}"] if "" in cells else []
+        shown = sum(len(re.sub(r"\]\([^)]*\)|<[^>]+>|[`*\[]", "", c)) for c in cells)
+        if len(cells) > 2 and shown > TABLE_ROW:
+            problems.append(f"table row too wide for a phone ({shown} characters in {len(cells)} columns): {line[:60]}…")
+    return problems
+
+
 def check(readme: Path, root: Path, offline: bool) -> list[str]:
     text = readme.read_text(encoding="utf-8")
     code_free = re.sub(r"`[^`\n]*`", "", re.sub(r"```.*?```", "", text, flags=re.S))
-    problems: list[str] = []
+    problems = layout(text)
 
     # pictures
     for tag in re.findall(r"<img\b[^>]*>", code_free):
@@ -80,6 +126,8 @@ def check(readme: Path, root: Path, offline: bool) -> list[str]:
             size = (root / f).stat().st_size if (root / f).exists() else 0
             if size > ONE_FILE:
                 problems.append(f"{f} weighs {size / 1e6:.1f} MB")
+            if size and f.endswith(".avif") and (why := loop_problem(root / f)):
+                problems.append(f"{f} {why}")
         for theme, other in (("dark", "light"), ("light", "dark")):
             mine = [f for f in files if f"-{other}." not in f]
             moving = [f for f in mine if f.endswith(".avif")] or mine
