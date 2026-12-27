@@ -20,8 +20,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # not on macos-latest (macOS 26): without a graphics card, Safari leaves every page blank there
-          # and the iPhone takes more than half an hour to start
+          # not on macos-latest (macOS 26): it has no graphics card, so the Mac's Safari leaves every page blank.
+          # The iPhone does work there, but it can take more than half an hour to start.
           - { where: iphone, os: macos-15 }
           - { where: mac, os: macos-15-intel }
     runs-on: ${{ matrix.os }}
