@@ -1,0 +1,140 @@
+"""Pack rendered frames into what a README shows.
+
+    python scripts/blender/pack.py line --frames out --dest assets/taller
+
+For each theme it writes `<scene>-<theme>.avif` (the loop) and
+`<scene>-<theme>.webp` (one frame: for `prefers-reduced-motion`, and for the few
+browsers without AVIF).
+
+Why AVIF: it stores what moves, like a video. The same loop as an animated WebP
+weighs eight to ten times more.
+
+Why the loop is not transparent: Safari and every browser on an iPhone play an
+animated AVIF but ignore its alpha channel, and would show a black box. So each
+theme's loop is laid over the colour of GitHub's page in that theme. The still
+frame is transparent.
+"""
+from __future__ import annotations
+
+import argparse
+import ast
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+
+HERE = Path(__file__).resolve().parent
+# github.com is #0D1117 and #FFFFFF; the dark one goes in one step off so that it comes out right after encoding
+PAGE = {"dark": (13, 16, 23), "light": (255, 255, 255)}
+
+
+def constants(scene: str) -> dict:
+    """The scene's constants, read without importing it (that would need Blender)."""
+    found = {}
+    for node in ast.parse((HERE / "scenes" / f"{scene}.py").read_text(encoding="utf-8")).body:
+        if isinstance(node, ast.Assign) and isinstance(node.targets[0], ast.Name):
+            try:
+                found[node.targets[0].id] = ast.literal_eval(node.value)
+            except ValueError:
+                pass
+    return found
+
+
+def load(files: list[Path], width: int | None) -> np.ndarray:
+    frames = []
+    for f in files:
+        im = Image.open(f).convert("RGBA")
+        if width and width != im.width:
+            im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
+        frames.append(np.asarray(im))
+    return np.stack(frames)
+
+
+def rows(frames: np.ndarray, pad: int = 10) -> tuple[int, int]:
+    """First and last row with something in them (a shadow fainter than 4 % does not count)."""
+    used = np.flatnonzero((frames[..., 3].max(axis=0) > 10).any(axis=1))
+    return max(0, used[0] - pad), min(frames.shape[1], used[-1] + pad)
+
+
+def steady(frames: np.ndarray, limit: int = 6) -> np.ndarray:
+    """What does not move, does not change: pixels within `limit` of the loop's median take its value."""
+    med = np.median(frames[::2], axis=0).astype(np.uint8)
+    out = np.empty_like(frames)
+    for i, a in enumerate(frames):
+        moved = (np.abs(a.astype(np.int16) - med).max(axis=-1) > limit)
+        near = moved.copy()                       # …unless something is moving right next to them
+        for dy in range(-2, 3):
+            for dx in range(-2, 3):
+                near |= np.roll(moved, (dy, dx), (0, 1))
+        out[i] = np.where(near[..., None], a, med)
+    return out
+
+
+def feather(frames: np.ndarray, share: float = 0.03) -> np.ndarray:
+    """Let the shadow die before the border of the picture: no box around the set. Only where there is
+    nothing but shadow: the fade stops short of the first solid pixel on each side."""
+    h, w = frames.shape[1:3]
+    solid = frames[..., 3].max(axis=0) > 150
+    ys, xs = np.flatnonzero(solid.any(axis=1)), np.flatnonzero(solid.any(axis=0))
+    room = [ys[0], h - 1 - ys[-1], xs[0], w - 1 - xs[-1]]
+    top, bottom, left, right = (max(1, min(round(w * share), r - 2)) for r in room)
+
+    def ramp(n, first, last):
+        d = np.minimum(np.arange(n) / first, np.arange(n)[::-1] / last).clip(0, 1)
+        return d * d * (3 - 2 * d)
+
+    mask = np.minimum.outer(ramp(h, top, bottom), ramp(w, left, right))
+    # the faintest tail of the shadow goes to nothing smoothly, so its limit never shows
+    a = (frames[..., 3] * mask - 5).clip(0) * (255 / 250)
+    out = frames.copy()
+    out[..., 3] = np.rint(a).astype(np.uint8)
+    out[out[..., 3] == 0] = 0
+    return out
+
+
+def over(frames: np.ndarray, page: tuple[int, int, int]) -> np.ndarray:
+    """Lay the frames over a page of that colour."""
+    out = np.empty((*frames.shape[:3], 3), np.uint8)
+    for i, f in enumerate(frames):
+        a = f[..., 3:].astype(np.float32) / 255
+        out[i] = np.rint(f[..., :3] * a + np.array(page, np.float32) * (1 - a))
+    return out
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("scene")
+    ap.add_argument("--frames", type=Path, required=True)
+    ap.add_argument("--dest", type=Path, required=True)
+    ap.add_argument("--width", type=int, help="reduce to this width")
+    ap.add_argument("--quality", type=int, default=74)
+    ap.add_argument("--fps", type=float)
+    ap.add_argument("--name", help="name of the files, if not the scene's")
+    a = ap.parse_args()
+
+    const = constants(a.scene)
+    fps, still, name = a.fps or const.get("FPS", 18), const.get("STILL", 0.25), a.name or a.scene
+    a.dest.mkdir(parents=True, exist_ok=True)
+    sets = {}
+    for theme in ("dark", "light"):
+        files = sorted((a.frames / f"{a.scene}-{theme}").glob("*.png"))
+        if not files:
+            continue
+        if len(files) != const["FRAMES"]:
+            raise SystemExit(f"{a.scene}-{theme}: {len(files)} frames, expected {const['FRAMES']}")
+        sets[theme] = load(files, a.width)
+    limits = [rows(f) for f in sets.values()]
+    y0, y1 = min(l[0] for l in limits), max(l[1] for l in limits)   # both themes, same shape
+    y1 -= (y1 - y0) % 2
+    for theme, frames in sets.items():
+        frames = feather(steady(frames[:, y0:y1]))
+        images = [Image.fromarray(f) for f in over(frames, PAGE[theme])]
+        loop = a.dest / f"{name}-{theme}.avif"
+        images[0].save(loop, save_all=True, append_images=images[1:], duration=round(1000 / fps),
+                       quality=a.quality, speed=4)
+        Image.fromarray(frames[round(still * len(frames)) % len(frames)]).save(a.dest / f"{name}-{theme}.webp", quality=88, method=6)
+        print(f"{loop.name}: {len(images)} frames, {images[0].width}×{images[0].height}, {loop.stat().st_size / 1e3:.0f} kB")
+
+
+if __name__ == "__main__":
+    main()

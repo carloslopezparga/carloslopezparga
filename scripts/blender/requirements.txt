@@ -1,0 +1,6 @@
+# Python 3.13 (the version Blender's module is built for)
+bpy==5.3.1
+numpy
+Pillow
+fonttools
+brotli
