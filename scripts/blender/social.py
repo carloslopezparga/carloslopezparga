@@ -22,7 +22,7 @@ CARDS = {
     "quant-vol-stack": ("slices", "Quant Vol Stack", "HAR volatility and a Student-t, tested honestly"),
     "motionforge": ("forge", "MotionForge", "Animate a 3D scene once. Get the web and the video"),
     "oleacarb-project": ("kiln", "Oleacarb", "From olive pits to sodium-ion batteries"),
-    "portfolio": ("network", "Carlos López Parga", "I turn manual operations into automated systems"),
+    "portfolio": ("network", "Portfolio", "I turn manual operations into automated systems"),
     "handover-demo": ("record", "Handover demo", "No complete record, no signature"),
 }
 
