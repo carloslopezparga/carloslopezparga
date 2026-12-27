@@ -1,0 +1,38 @@
+name: Safari
+
+# Do the 3D loops move on an iPhone and on a Mac? Real Safari, with controls: see scripts/safari/test.py
+on:
+  pull_request:
+    paths: ["assets/taller/**", "scripts/safari/**", ".github/workflows/safari.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.where }} (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # not on macos-latest (macOS 26): without a graphics card, Safari leaves every page blank there
+          # and the iPhone takes more than half an hour to start
+          - { where: iphone, os: macos-15 }
+          - { where: mac, os: macos-15-intel }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - name: Test
+        run: |
+          python3 -m venv /tmp/v && /tmp/v/bin/pip install -q pillow selenium
+          if [ "${{ matrix.where }}" = mac ]; then sudo safaridriver --enable; fi
+          /tmp/v/bin/python scripts/safari/test.py ${{ matrix.where }} "https://github.com/${{ github.repository }}/blob/${{ github.event.pull_request.head.sha || github.sha }}/README.md"
+      - if: always()
+        run: cat out-safari/report.md >> "$GITHUB_STEP_SUMMARY" || true
+      - if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: ${{ matrix.where }}-${{ matrix.os }}
+          path: out-safari

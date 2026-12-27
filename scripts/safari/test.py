@@ -1,0 +1,231 @@
+"""Do the loops of the README move in Safari? On an iPhone (simulator) and on a Mac.
+
+    python scripts/safari/test.py iphone
+    python scripts/safari/test.py mac
+
+It needs a Mac with Xcode; `.github/workflows/safari.yml` runs it on GitHub's. It opens every loop in the real
+Safari, takes screenshots for a few seconds and compares them. Two controls say whether the test can be trusted:
+a GIF that has to move and a photo that must not. If a control fails the result is "inconclusive", never "it works".
+
+Exit code: 0 everything as expected, 1 a loop does not move (or moves when it should not), 2 inconclusive.
+"""
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+import threading
+import time
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+from PIL import Image, ImageChops, ImageDraw
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "out-safari"
+PORT = 8123
+SCENES = sorted({p.name.rsplit("-", 1)[0] for p in (ROOT / "assets/taller").glob("*.avif")})
+ROW, TOP = 64, 8                    # page.html
+MOVES = 0.0008                      # share of the cell's pixels that change between two screenshots
+
+
+def sh(*cmd: str, check: bool = True, **kw) -> str:
+    r = subprocess.run(cmd, capture_output=True, text=True, **kw)
+    if check and r.returncode:
+        raise RuntimeError(f"{' '.join(cmd)}\n{r.stdout}\n{r.stderr}")
+    return r.stdout
+
+
+def controls() -> list[str]:
+    frames = []
+    for k in range(10):
+        im = Image.new("RGB", (320, 144), "white")
+        ImageDraw.Draw(im).rectangle((k * 28, 40, k * 28 + 50, 100), fill="#d00")
+        frames.append(im)
+    frames[0].save(OUT / "moves.gif", save_all=True, append_images=frames[1:], duration=120, loop=0)
+    frames[4].save(OUT / "still.png")
+    return ["out-safari/moves.gif", "out-safari/still.png"]
+
+
+class Quiet(SimpleHTTPRequestHandler):
+    extensions_map = {**SimpleHTTPRequestHandler.extensions_map, ".avif": "image/avif", ".webp": "image/webp"}
+
+    def log_message(self, *_):
+        pass
+
+
+class IPhone:
+    def __init__(self):
+        found = json.loads(sh("xcrun", "simctl", "list", "devices", "available", "-j"))["devices"]
+        phones = [(rt, d) for rt, ds in found.items() if "iOS" in rt for d in ds if d["name"].startswith("iPhone")]
+        runtime, phone = max(phones, key=lambda p: ([int(n) for n in p[0].split("iOS-")[1].split("-")], p[1]["name"]))
+        self.id = phone["udid"]
+        self.name = f"{phone['name']}, iOS {runtime.split('iOS-')[1].replace('-', '.')}"
+        if phone["state"] != "Booted":
+            sh("xcrun", "simctl", "boot", self.id)
+        print("Booting", self.name, flush=True)
+        sh("xcrun", "simctl", "bootstatus", self.id, "-b", timeout=900)
+        time.sleep(30)
+
+    def look(self, dark: bool):
+        sh("xcrun", "simctl", "ui", self.id, "appearance", "dark" if dark else "light")
+
+    def reduce_motion(self, on: bool):
+        for key in ("ReduceMotionEnabled", "ReduceMotionReduceSlideTransitionsPreference"):
+            sh("xcrun", "simctl", "spawn", self.id, "defaults", "write", "com.apple.Accessibility", key,
+               "-bool", "true" if on else "false", check=False)
+        sh("xcrun", "simctl", "spawn", self.id, "notifyutil", "-p", "com.apple.accessibility.reduce.motion.status",
+           check=False)
+        sh("xcrun", "simctl", "terminate", self.id, "com.apple.mobilesafari", check=False)
+        time.sleep(3)
+
+    def open(self, url: str):
+        error = ""
+        for _ in range(12):         # a simulator that has just started refuses for a while
+            try:
+                r = subprocess.run(["xcrun", "simctl", "openurl", self.id, url], capture_output=True, text=True,
+                                   timeout=90)
+                if not r.returncode:
+                    return
+                error = r.stderr.strip()
+            except subprocess.TimeoutExpired:
+                error = "openurl took more than 90 s"
+            print("Safari is not ready:", error[:300], flush=True)
+            time.sleep(20)
+        raise RuntimeError(f"Safari did not open: {error}")
+
+    def shot(self, to: Path):
+        sh("xcrun", "simctl", "io", self.id, "screenshot", str(to))
+
+    def film(self, to: Path, seconds: float):
+        p = subprocess.Popen(["xcrun", "simctl", "io", self.id, "recordVideo", "--codec=h264", "--force", str(to)],
+                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        time.sleep(seconds)
+        p.send_signal(2)
+        p.wait(timeout=60)
+
+
+class Mac:
+    def __init__(self):
+        from selenium import webdriver
+        self.d = webdriver.Safari()
+        self.d.set_window_rect(0, 0, 500, 900)
+        self.name = f"Safari {self.d.capabilities['browserVersion']}, macOS {sh('sw_vers', '-productVersion').strip()}"
+
+    def open(self, url: str):
+        self.d.get(url)
+
+    def shot(self, to: Path):
+        sh("screencapture", "-x", str(to))
+
+
+def cells(shot: Image.Image, n: int) -> list[tuple[int, int, int, int]]:
+    """Where each cell of page.html is, from the magenta line on top of the page."""
+    im = shot.convert("RGB")
+    w, h = im.size
+    row = lambda y: [im.getpixel((x, y)) for x in range(0, w, 4)]                               # noqa: E731
+    pink = lambda p: p[0] > 200 and p[1] < 90 and p[2] > 200                                    # noqa: E731
+    ys = [y for y in range(0, h) if sum(map(pink, row(y))) > w / 4 * 0.2]
+    if not ys:
+        raise LookupError("the test page is not on the screen")
+    y0 = ys[0]
+    scale = max(1, round(sum(1 for y in ys if y < y0 + 60) / TOP))
+    xs = [x for x in range(w) if pink(im.getpixel((x, y0 + 2 * scale)))]
+    left, half = xs[0], (xs[-1] - xs[0] + 1) // 2
+    return [(left + (i % 2) * half, y0 + (TOP + (i // 2) * ROW) * scale,
+             left + (i % 2 + 1) * half, y0 + (TOP + (i // 2 + 1) * ROW) * scale) for i in range(n)]
+
+
+def change(frames: list[Image.Image]) -> float:
+    """The largest share of the pixels that changes from one screenshot to the next."""
+    found = [0.0]
+    for a, b in zip(frames, frames[1:]):
+        diff = ImageChops.difference(a, b).convert("L").point(lambda v: 255 if v > 24 else 0)
+        found.append(diff.histogram()[255] / (diff.width * diff.height))
+    return max(found)
+
+
+def shots(browser, url: str, tag: str, wait: float, n: int = 8) -> list[Image.Image]:
+    print("Looking at", tag, flush=True)
+    browser.open(url)
+    time.sleep(wait)
+    files = [OUT / f"{tag}-{k}.png" for k in range(n)]
+    for f in files:
+        browser.shot(f)
+        time.sleep(0.25)
+    return [Image.open(f).convert("RGB") for f in files]
+
+
+def motion(browser, names: list[str], url: str, tag: str, wait: float = 9) -> dict[str, float]:
+    frames = shots(browser, url, tag, wait)
+    return {name: change([f.crop(box) for f in frames]) for name, box in zip(names, cells(frames[0], len(names)))}
+
+
+def github(browser, url: str, tag: str) -> float:
+    """The README as GitHub serves it: the only thing that can move in that page is the hero."""
+    frames = shots(browser, url, tag, 25)
+    w, h = frames[0].size
+    return change([f.crop((0, round(h * 0.06), w, round(h * 0.86))) for f in frames])     # without clock or toolbar
+
+
+def main() -> int:
+    where = sys.argv[1]
+    OUT.mkdir(exist_ok=True)
+    ctl = controls()
+    threading.Thread(target=ThreadingHTTPServer(("", PORT), partial(Quiet, directory=str(ROOT))).serve_forever,
+                     daemon=True).start()
+    page = f"http://localhost:{PORT}/scripts/safari/page.html"
+    loops = [f"assets/taller/{s}-{t}.avif" for s in SCENES for t in ("dark", "light")]
+    browser = IPhone() if where == "iphone" else Mac()
+    lines, code = [f"### {browser.name}", "", "| File | Changes on screen | Result |", "| --- | --- | --- |"], 0
+
+    def judge(got: dict[str, float], should_move) -> None:
+        nonlocal code
+        trusted = got[ctl[0]] > MOVES >= got[ctl[1]]
+        for name, share in got.items():
+            moves, want = share > MOVES, name == ctl[0] or (name != ctl[1] and should_move)
+            ok = moves == want
+            lines.append(f"| {name} | {share:.2%} | {'moves' if moves else 'still'}{'' if ok else ' ✗'} |")
+            if not ok and trusted:
+                code = max(code, 1)
+        if not trusted:
+            lines.append("| **Controls failed: inconclusive** | | |")
+            code = 2
+
+    if where == "iphone":
+        browser.look(dark=False)
+        browser.open(page)          # the first launch of Safari is slow and not worth measuring
+        time.sleep(40)
+    names = ctl + loops
+    judge(motion(browser, names, f"{page}?files={','.join(names)}", "loops"), True)
+
+    if where == "iphone":
+        scenes = [f"assets/taller/{s}" for s in SCENES]
+        query = f"{page}?files={','.join(ctl)}&picture={','.join(scenes)}"
+        for tag, dark, reduced in (("theme-dark", True, False), ("theme-light", False, False),
+                                   ("reduced-dark", True, True), ("reduced-light", False, True)):
+            browser.look(dark)
+            if reduced and tag == "reduced-dark":
+                browser.reduce_motion(True)
+            lines.append(f"| **The README's `<picture>`: {tag}** | | |")
+            judge(motion(browser, ctl + [f"{s} ({tag})" for s in scenes], query, tag, 14 if reduced else 9),
+                  not reduced)
+            if len(sys.argv) > 2:
+                share = github(browser, sys.argv[2], f"github-{tag}")
+                ok = (share > MOVES) != reduced
+                lines.append(f"| **The page on github.com ({tag})** | {share:.2%} | "
+                             f"{'moves' if share > MOVES else 'still'}{'' if ok else ' ✗'} |")
+                code = max(code, 0 if ok else 1)
+                if not reduced:
+                    browser.film(OUT / f"github-{tag}.mp4", 10)
+        browser.reduce_motion(False)
+
+    report = "\n".join(lines) + "\n"
+    print(report)
+    (OUT / "report.md").write_text(report, encoding="utf-8")
+    return code
+
+
+if __name__ == "__main__":
+    sys.exit(main())
