@@ -66,7 +66,7 @@ def build(st):
 
     # bin for the ones that do not fit: a low tray in front of the rail
     bx, by = 1.55, -1.5
-    st.box((2.5, 1.5, 0.1), "slate", (bx, by, 0), r=0.03, base=True)
+    st.box((2.42, 1.42, 0.1), "slate", (bx, by, 0.01), r=0.01, base=True)
     for dx, dy, sx, sy in ((0, 0.7, 2.5, 0.09), (0, -0.7, 2.5, 0.09), (1.2, 0, 0.09, 1.5), (-1.2, 0, 0.09, 1.5)):
         st.box((sx, sy, 0.42), "orange", (bx + dx, by + dy, 0), r=0.03, base=True)
     rnd = random.Random(8)
