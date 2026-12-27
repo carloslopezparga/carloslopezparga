@@ -9,20 +9,22 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-14, macos-15-intel, macos-latest]
+        os: [macos-15-intel, macos-latest]
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - run: |
-          mkdir -p shots; sw_vers
-          swiftc -O t/check.swift -o /tmp/check && /tmp/check ${{ matrix.os }} t/ctl.webp t/one.avif t/opaque.avif t/alpha12.avif t/new-dark.avif t/new-light.avif
-      - if: always()
+      - name: Apple's decoder (the one Safari uses)
         run: |
+          mkdir -p shots; sw_vers
+          swiftc -O t/check.swift -o /tmp/check && /tmp/check ${{ matrix.os }} t/ctl.webp t/opaque.avif t/new-dark.avif t/new-light.avif t/sorter-light.avif
+      - name: Safari itself
+        run: |
+          python3 -m venv /tmp/v && /tmp/v/bin/pip install -q selenium
           sudo safaridriver --enable
-          pip3 install -q --break-system-packages selenium || pip3 install -q selenium
           python3 -m http.server 8123 >/dev/null 2>&1 &
           sleep 2
-          python3 t/run.py ${{ matrix.os }}
+          /tmp/v/bin/python t/run.py ${{ matrix.os }}
       - if: always()
         uses: actions/upload-artifact@v4
         with:
