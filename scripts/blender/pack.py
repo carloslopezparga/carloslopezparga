@@ -25,6 +25,7 @@ from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 # github.com is #0D1117 and #FFFFFF; the dark one goes in one step off so that it comes out right after encoding
+HEROES = {"line", "forward", "campus"}      # they fill the page; the rest are shown at 440 px, so 960 is plenty
 PAGE = {"dark": (13, 16, 23), "light": (255, 255, 255)}
 
 
@@ -106,11 +107,13 @@ def main() -> None:
     ap.add_argument("scene")
     ap.add_argument("--frames", type=Path, required=True)
     ap.add_argument("--dest", type=Path, required=True)
-    ap.add_argument("--width", type=int, help="reduce to this width")
-    ap.add_argument("--quality", type=int, default=74)
+    ap.add_argument("--width", type=int, help="reduce to this width (default: 960, and 1600 for the heroes)")
+    ap.add_argument("--quality", type=int, help="default: 70, and 74 for the heroes")
     ap.add_argument("--fps", type=float)
     ap.add_argument("--name", help="name of the files, if not the scene's")
     a = ap.parse_args()
+    a.width = a.width or (1600 if a.scene in HEROES else 960)
+    a.quality = a.quality or (74 if a.scene in HEROES else 70)
 
     const = constants(a.scene)
     fps, still, name = a.fps or const.get("FPS", 18), const.get("STILL", 0.25), a.name or a.scene

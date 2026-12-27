@@ -92,7 +92,7 @@ Prices Polymarket's 5- and 15-minute Up/Down markets with HAR volatility and a S
 </picture>
 </a>
 
-### [MotionForge](https://github.com/carloslopezparga/motionforge) &nbsp;·&nbsp; [live](https://motionforge-gamma.vercel.app)
+### [MotionForge](https://github.com/carloslopezparga/motionforge) &nbsp;·&nbsp; [live gallery](https://motionforge-gamma.vercel.app)
 
 Open-source template for 3D motion graphics: animate a scene once, with one timeline, and get both the web page and the video.
 
@@ -111,7 +111,7 @@ Open-source template for 3D motion graphics: animate a scene once, with one time
 </picture>
 </a>
 
-### [Oleacarb](https://github.com/carloslopezparga/oleacarb-project) &nbsp;·&nbsp; [live](https://oleacarb.vercel.app)
+### [Oleacarb](https://github.com/carloslopezparga/oleacarb-project) &nbsp;·&nbsp; [live site](https://oleacarb.vercel.app)
 
 University team project: a plant that turns olive pits into hard carbon for sodium-ion batteries. The site has a live process diagram, a 3D plant and a Monte Carlo of its economics.
 
@@ -149,7 +149,7 @@ My bilingual site, in progress: a neural network in 3D and an AI agent that answ
 </picture>
 </a>
 
-### [Handover demo](https://github.com/carloslopezparga/handover-demo) &nbsp;·&nbsp; [live](https://handover-demo.vercel.app)
+### [Handover demo](https://github.com/carloslopezparga/handover-demo) &nbsp;·&nbsp; [live demo](https://handover-demo.vercel.app)
 
 Prototype of a property record that will not let you sign until every required field is in, and then writes the handover by itself. Fictional data.
 
