@@ -1,0 +1,108 @@
+name: Render 3D
+
+# The loops of this profile are path-traced with Blender, in slices, on GitHub's own runners.
+# From the Actions tab: "Run workflow", say which scenes, and the new files land in a commit
+# on the branch it was run from. Pushing to a `render/**` branch renders scripts/blender/queue.txt.
+on:
+  workflow_dispatch:
+    inputs:
+      scenes:
+        description: "Scenes, separated by spaces (files in scripts/blender/scenes)"
+        required: true
+      theme:
+        description: "dark, light or both"
+        default: both
+      samples:
+        description: "Samples per pixel"
+        default: "48"
+  push:
+    branches: ["render/**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: render-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      scenes: ${{ steps.plan.outputs.scenes }}
+      samples: ${{ steps.plan.outputs.samples }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        env:
+          SCENES: ${{ inputs.scenes }}
+          THEME: ${{ inputs.theme }}
+          SAMPLES: ${{ inputs.samples }}
+        run: |
+          if [ -z "$SCENES" ]; then
+            SCENES=$(sed -n 's/^scenes: *//p' scripts/blender/queue.txt)
+            THEME=$(sed -n 's/^theme: *//p' scripts/blender/queue.txt)
+            SAMPLES=$(sed -n 's/^samples: *//p' scripts/blender/queue.txt)
+          fi
+          echo "matrix=$(python3 scripts/blender/plan.py "$SCENES" "${THEME:-both}" 8)" >> "$GITHUB_OUTPUT"
+          echo "scenes=$SCENES" >> "$GITHUB_OUTPUT"
+          echo "samples=${SAMPLES:-48}" >> "$GITHUB_OUTPUT"
+
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: true
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: scripts/blender/requirements.txt
+      - run: pip install -r scripts/blender/requirements.txt
+      - name: Libraries Blender expects
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6
+      - name: Render
+        env:
+          SCENE: ${{ matrix.scene }}
+          THEME: ${{ matrix.theme }}
+          PART: ${{ matrix.part }}
+          SAMPLES: ${{ needs.plan.outputs.samples }}
+        run: python scripts/blender/render.py "$SCENE" --theme "$THEME" --part "$PART" --samples "$SAMPLES" | grep -v "^Fra:"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ matrix.scene }}-${{ matrix.theme }}-${{ matrix.slot }}
+          path: out
+          retention-days: 3
+
+  pack:
+    needs: [plan, render]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install Pillow
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frames-*
+          path: out
+          merge-multiple: true
+      - name: Pack
+        env:
+          SCENES: ${{ needs.plan.outputs.scenes }}
+        run: for s in $SCENES; do python scripts/blender/pack.py "$s" --frames out --dest assets/taller; done
+      - name: Commit the loops
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/taller
+          git diff --cached --quiet || git commit -m "render: ${{ github.run_id }}"
+          git push
