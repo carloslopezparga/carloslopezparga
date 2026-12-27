@@ -4,11 +4,15 @@
 
 For each theme it writes `<scene>-<theme>.avif` (the loop) and
 `<scene>-<theme>.webp` (one frame: for `prefers-reduced-motion`, and for the few
-browsers without AVIF). Both keep a transparent background, so the shadow falls
-on whatever page is behind: GitHub's dark, dimmed or light.
+browsers without AVIF).
 
 Why AVIF: it stores what moves, like a video. The same loop as an animated WebP
 weighs eight to ten times more.
+
+Why the loop is not transparent: Safari and every browser on an iPhone play an
+animated AVIF but ignore its alpha channel, and would show a black box. So each
+theme's loop is laid over the colour of GitHub's page in that theme. The still
+frame is transparent.
 """
 from __future__ import annotations
 
@@ -20,6 +24,8 @@ import numpy as np
 from PIL import Image
 
 HERE = Path(__file__).resolve().parent
+# github.com is #0D1117 and #FFFFFF; the dark one goes in one step off so that it comes out right after encoding
+PAGE = {"dark": (13, 16, 23), "light": (255, 255, 255)}
 
 
 def constants(scene: str) -> dict:
@@ -86,13 +92,22 @@ def feather(frames: np.ndarray, share: float = 0.03) -> np.ndarray:
     return out
 
 
+def over(frames: np.ndarray, page: tuple[int, int, int]) -> np.ndarray:
+    """Lay the frames over a page of that colour."""
+    out = np.empty((*frames.shape[:3], 3), np.uint8)
+    for i, f in enumerate(frames):
+        a = f[..., 3:].astype(np.float32) / 255
+        out[i] = np.rint(f[..., :3] * a + np.array(page, np.float32) * (1 - a))
+    return out
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("scene")
     ap.add_argument("--frames", type=Path, required=True)
     ap.add_argument("--dest", type=Path, required=True)
     ap.add_argument("--width", type=int, help="reduce to this width")
-    ap.add_argument("--quality", type=int, default=68)
+    ap.add_argument("--quality", type=int, default=74)
     ap.add_argument("--fps", type=float)
     ap.add_argument("--name", help="name of the files, if not the scene's")
     a = ap.parse_args()
@@ -113,11 +128,11 @@ def main() -> None:
     y1 -= (y1 - y0) % 2
     for theme, frames in sets.items():
         frames = feather(steady(frames[:, y0:y1]))
-        images = [Image.fromarray(f) for f in frames]
+        images = [Image.fromarray(f) for f in over(frames, PAGE[theme])]
         loop = a.dest / f"{name}-{theme}.avif"
         images[0].save(loop, save_all=True, append_images=images[1:], duration=round(1000 / fps),
                        quality=a.quality, speed=4)
-        images[round(still * len(images)) % len(images)].save(a.dest / f"{name}-{theme}.webp", quality=88, method=6)
+        Image.fromarray(frames[round(still * len(frames)) % len(frames)]).save(a.dest / f"{name}-{theme}.webp", quality=88, method=6)
         print(f"{loop.name}: {len(images)} frames, {images[0].width}×{images[0].height}, {loop.stat().st_size / 1e3:.0f} kB")
 
 

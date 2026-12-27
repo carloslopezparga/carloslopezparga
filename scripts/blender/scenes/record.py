@@ -7,6 +7,7 @@ from studio import TAU, back, bump, ease, show, span
 SIZE = (1600, 800)
 FRAMES = 72
 FIELDS = 5
+STILL = 0.62                 # the still frame: record complete, barrier open
 
 
 def house(st, loc, k=1.0, parent=None):

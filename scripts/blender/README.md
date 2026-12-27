@@ -1,6 +1,6 @@
 # How the machines are made
 
-Each picture on the profile is a small 3D scene written in Python: no modelling by hand, no downloaded assets. Blender's Cycles path-traces it, GitHub Actions does the rendering, and the result is a loop that weighs about as much as a photo.
+Each picture on the profile is a small 3D scene written in Python: no modelling by hand, no downloaded assets. Blender's Cycles path-traces it, GitHub Actions does the rendering, and the result is a loop that weighs less than most photos.
 
 | Piece | What it does |
 | --- | --- |

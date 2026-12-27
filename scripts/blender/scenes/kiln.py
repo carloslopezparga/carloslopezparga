@@ -25,10 +25,10 @@ def build(st):
         st.box((sx, sy, 0.62), "bone", (hx + dx, dy, 0), r=0.04, base=True)
     placed = []
     for layer in range(5):
-        spread = 0.6 - layer * 0.1
-        for _ in range(26 - layer * 4):
-            p = (hx + rnd.uniform(-spread, spread), rnd.uniform(-spread * 1.25, spread * 1.25), 0.26 + layer * 0.17)
-            if all(math.dist(p, q) > 0.2 for q in placed):
+        spread = 0.6 - layer * 0.1        # inside the walls, pits included
+        for _ in range(60 - layer * 8):
+            p = (hx + 0.08 + rnd.uniform(-spread * 0.68, spread * 0.8), rnd.uniform(-spread, spread), 0.3 + layer * 0.17)
+            if all(math.dist(p, q) > 0.17 for q in placed):
                 placed.append(p)
                 pit(p, (rnd.uniform(0, TAU), rnd.uniform(-0.5, 0.5), rnd.uniform(0, TAU)))
     a, b = (-3.95, 0.35), (-2.35, 2.05)                       # belt, in the vertical plane

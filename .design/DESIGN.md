@@ -29,8 +29,10 @@ No hay un color por proyecto: el significado del color es siempre el mismo.
 | Base (`slab`) | `#18222E` | `#E8ECF1` |
 | Letras (`letters`) | `#F4F6F8` | `#1B2430` |
 
-El fondo es transparente y la sombra cae sobre la página: sirve para el tema oscuro, el atenuado y el claro de GitHub sin
-marco ni caja.
+Las escenas se renderizan sin fondo y se colocan sobre el color de página de GitHub en cada tema: `#0D1117` en oscuro y
+`#FFFFFF` en claro. Así la sombra cae sobre la página, sin marco ni caja. No van transparentes porque Safari y el iPhone
+no leen la transparencia de un AVIF animado: saldría una caja negra (comprobado en macOS el 27-12-2026). En el tema
+atenuado de GitHub se nota un rectángulo algo más oscuro.
 
 ### Tokens de la marca para interfaces
 
@@ -82,7 +84,7 @@ Markdown y usa la letra de GitHub: se lee en el móvil, se busca y se traduce.
 - **Sin texto dentro de la imagen,** salvo el nombre.
 - **Si se dibujan datos, son reales.** Si es una ilustración, el texto de al lado lo dice.
 - **Movimiento reducido:** `<picture>` sirve el fotograma fijo con `prefers-reduced-motion`.
-- **Peso:** AVIF animado de 1600 px, en torno a medio mega o menos. El fotograma fijo, en WebP, hace de respaldo.
+- **Peso:** AVIF animado de 1600 px, menos de medio mega por escena. El fotograma fijo, en WebP, hace de respaldo.
 - **Texto alternativo:** cuenta lo que pasa en la escena, no solo el nombre del proyecto.
 
 ## Historial

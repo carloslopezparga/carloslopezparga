@@ -1,3 +1,3 @@
-scenes: sorter
+scenes: kiln
 theme: both
 samples: 24
