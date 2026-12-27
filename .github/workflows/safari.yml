@@ -4,6 +4,8 @@ name: Safari
 on:
   pull_request:
     paths: ["assets/taller/**", "scripts/safari/**", ".github/workflows/safari.yml"]
+  schedule:
+    - cron: "41 4 2 * *"      # once a month: Safari changes on its own
   workflow_dispatch:
 
 permissions:
@@ -20,14 +22,19 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # not on macos-latest (macOS 26): it has no graphics card, so the Mac's Safari leaves every page blank.
-          # The iPhone does work there, but it can take more than half an hour to start.
+          # not on macos-latest: its Mac has no graphics card and Safari leaves every page blank
           - { where: iphone, os: macos-15 }
           - { where: mac, os: macos-15-intel }
+          - { where: mac, os: macos-26-intel }
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
+      - name: The other repositories
+        run: |
+          for r in coolevolve handover-demo job-hunt-copilot motionforge oleacarb-project quant-vol-stack; do
+            git clone -q --depth 1 "https://github.com/${{ github.repository_owner }}/$r" "other/$r"
+          done
       - name: Test
         run: |
           python3 -m venv /tmp/v && /tmp/v/bin/pip install -q pillow selenium

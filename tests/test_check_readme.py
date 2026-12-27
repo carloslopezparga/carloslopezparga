@@ -63,7 +63,13 @@ class Checker(unittest.TestCase):
         self.assertIn("skips a level", self.problems(GOOD + "\n#### Deep\n"))
         self.assertIn("without a name", self.problems(GOOD.replace("| A | B |", "| | B |")))
         self.assertIn("line of code", self.problems(GOOD + "\n```bash\n" + "x" * 97 + "\n```\n"))
-        self.assertIn("too wide for a phone", self.problems(GOOD + "\n| A | B | C |\n| - | - | - |\n| 1 | 2 | " + "x" * 130 + " |\n"))
+
+    def test_tables_on_a_phone(self):
+        """Words can go to the next line; long names, paths and many columns cannot."""
+        table = "\n| A | B |\n| - | - |\n| 1 | {} |\n"
+        self.assertEqual(self.problems(GOOD + table.format("many short words " * 30)), "")
+        self.assertIn("too wide for a phone", self.problems(GOOD + table.format("`src/a_folder/with_a_long_name.py`")))
+        self.assertIn("too wide for a phone", self.problems(GOOD + "\n" + "| Column " * 8 + "|\n" + "| - " * 8 + "|\n"))
 
     def test_the_real_loops_are_read(self):
         """The hand-made AVIF of these tests has to match how real ones are written."""

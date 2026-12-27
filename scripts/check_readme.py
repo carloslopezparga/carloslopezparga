@@ -25,7 +25,8 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ONE_FILE, ONE_VISIT = 700_000, 3_000_000        # bytes: heaviest image, and all the images of one theme
-CODE_LINE, TABLE_ROW = 96, 125                  # characters: a README is 830 px wide; a wide table gets cut on a phone
+CODE_LINE = 96                                  # characters: a README is 830 px wide
+PHONE = 294                                     # px: what a README gets on a small phone, of 360
 BLOCKS_BOTS = {"www.linkedin.com", "linkedin.com"}  # they answer 999 to anything that is not a browser
 
 
@@ -73,10 +74,21 @@ def loop_problem(avif: Path) -> str | None:
     return None
 
 
+def cell_width(cell: str) -> float:
+    """The narrowest a cell can get on GitHub, in px: its longest piece without a place to break the line."""
+    cell = re.sub(r"\]\([^)]*\)|\[|\*", "", re.sub(r"<br\s*/?>", " ", cell).replace("\\|", "|").replace("&nbsp;", "_"))
+    pieces = [0.0]
+    for code, words in re.findall(r"(`[^`]*`)|([^`]+)", cell):
+        words = re.sub(r"<[^>]+>", "", words)
+        for piece in re.findall(r"[^\s-]+-?|-", code.strip("`") or words):
+            pieces.append(len(piece) * 8.2 + 11 if code else len(piece) * 8.4)
+    return max(pieces) + 27
+
+
 def layout(text: str) -> list[str]:
     """What the page would look like: headings, tables and code."""
-    problems, level, code, header = [], 6, "", None      # the first heading can be of any level
-    for line in text.split("\n"):
+    problems, level, code, table = [], 6, "", []      # the first heading can be of any level
+    for line in text.split("\n") + [""]:
         if line.lstrip().startswith("```"):
             code = "" if code else (line.strip("` ") or "text")
             continue
@@ -88,16 +100,16 @@ def layout(text: str) -> list[str]:
             if len(m[1]) > level + 1:
                 problems.append(f"heading that skips a level: {line}")
             level = len(m[1])
-        if not line.startswith("|"):
-            header = None
-            continue
-        cells = [c.strip() for c in re.split(r"(?<!\\)\|", line.strip()[1:-1])]
-        if header is None:
-            header = cells
-            problems += [f"table with a column without a name: {line[:60]}"] if "" in cells else []
-        shown = sum(len(re.sub(r"\]\([^)]*\)|<[^>]+>|[`*\[]", "", c)) for c in cells)
-        if len(cells) > 2 and shown > TABLE_ROW:
-            problems.append(f"table row too wide for a phone ({shown} characters in {len(cells)} columns): {line[:60]}…")
+        if line.startswith("|"):
+            table.append([c.strip() for c in re.split(r"(?<!\\)\|", line.strip()[1:-1])])
+        elif table:
+            name = " | ".join(table[0])[:60]
+            if "" in table[0]:
+                problems.append(f"table with a column without a name: {name}")
+            width = sum(max(map(cell_width, column)) for column in zip(*(table[:1] + table[2:])))
+            if width > PHONE:
+                problems.append(f"table too wide for a phone (about {width:.0f} px, there are {PHONE}): {name}")
+            table = []
     return problems
 
 
