@@ -94,13 +94,16 @@ class Studio:
             b = m.node_tree.nodes["Principled BSDF"]
             b.inputs["Base Color"].default_value = srgb(color)
             b.inputs["Roughness"].default_value = 0.4
-            b.inputs["Emission Color"].default_value = srgb(color)
-            b.inputs["Emission Strength"].default_value = strength
+            # A bright orange turns to salmon on its way to white: a redder light keeps the hue.
+            b.inputs["Emission Color"].default_value = srgb("#FF4308" if color == ORANGE else color)
             self._mats[k] = m
+            self.set_glow(m, strength)
         return self._mats[k]
 
-    @staticmethod
-    def set_glow(m, strength: float) -> None:
+    def set_glow(self, m, strength: float) -> None:
+        """Set how bright an emissive material is; the curve keeps peaks from burning to white, and on a
+        white page, where everything is brighter already, lights stay lower still."""
+        strength = strength / (1 + strength / 4) * (0.5 if self.theme == "light" else 1)
         m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = strength
 
     def acrylic(self, color: str, alpha: float = 0.35, rough: float = 0.12, glow: float = 0.0, key: str = ""):
@@ -115,7 +118,7 @@ class Studio:
             b.inputs["Alpha"].default_value = alpha
             b.inputs["Coat Weight"].default_value = 0.6
             b.inputs["Coat Roughness"].default_value = 0.05
-            b.inputs["Emission Color"].default_value = srgb(color)
+            b.inputs["Emission Color"].default_value = srgb("#FF4308" if color == ORANGE else color)
             b.inputs["Emission Strength"].default_value = glow
             self._mats[k] = m
         return self._mats[k]
@@ -393,6 +396,27 @@ class Studio:
         o.rotation_euler = (t - eye).to_track_quat("-Z", "Y").to_euler()
         self.scene.camera = o
         return o
+
+    def fit(self, pose, size, margin=0.025, at=(0.0, 0.25, 0.5, 0.75)):
+        """Zoom and shift the camera so everything that is drawn during the loop fills the frame."""
+        cam = self.scene.camera
+        u0 = v0 = 9e9
+        u1 = v1 = -9e9
+        for t in at:
+            pose(t)
+            bpy.context.view_layer.update()
+            inv = cam.matrix_world.inverted()
+            for o in self.scene.objects:
+                if o.type not in {"MESH", "CURVE", "FONT"} or o.hide_render or getattr(o, "is_shadow_catcher", False):
+                    continue
+                for corner in o.bound_box:
+                    p = inv @ (o.matrix_world @ Vector(corner))
+                    u, v = p.x / -p.z, p.y / -p.z
+                    u0, u1, v0, v1 = min(u0, u), max(u1, u), min(v0, v), max(v1, v)
+        ratio = size[1] / size[0]
+        k = min((1 - 2 * margin) / (u1 - u0), (1 - 2 * margin / ratio) * ratio / (v1 - v0))
+        cam.data.lens = k * cam.data.sensor_width
+        cam.data.shift_x, cam.data.shift_y = k * (u0 + u1) / 2, k * (v0 + v1) / 2
 
     # ── render ───────────────────────────────────────────────────────────────
     def setup_render(self, size, samples=48, scale=1.0):

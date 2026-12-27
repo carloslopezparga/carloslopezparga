@@ -49,6 +49,7 @@ def main() -> None:
     for theme in ["dark", "light"] if a.theme == "both" else [a.theme]:
         st = Studio(theme)
         pose = mod.build(st)
+        st.fit(pose, mod.SIZE, getattr(mod, "MARGIN", 0.025))
         st.setup_render(mod.SIZE, a.samples, a.scale)
         folder = a.out / f"{a.scene}-{theme}"
         folder.mkdir(parents=True, exist_ok=True)
