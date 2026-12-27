@@ -27,7 +27,7 @@ jobs:
           - { where: mac, os: macos-15-intel }
           - { where: mac, os: macos-26-intel }
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v5
       - name: The other repositories

@@ -31,6 +31,18 @@ SCENES = sorted({p.name.rsplit("-", 1)[0] for p in (ROOT / "assets/taller").glob
 ROW, TOP = 64, 8                    # page.html
 BATCH = 14                          # files that fit at once on the screen of a small iPhone, next to the controls
 MOVES = 0.0008                      # share of the cell's pixels that differ between two screenshots
+# Sections of the other READMEs, on github.com. For the still ones: the hues that prove that the picture is there,
+# since a page that has not scrolled to it, or an SVG that Safari does not draw, would be just as still.
+ORANGE, CYAN = (8, 28), (178, 200)
+SECTIONS = [
+    ("motionforge", "what-comes-out-of-it", True, ()),
+    ("oleacarb-project", "qu%C3%A9-es", True, ()),
+    ("motionforge", "how-it-works", False, (ORANGE, CYAN)),
+    ("job-hunt-copilot", "architecture", False, (ORANGE, CYAN)),
+    ("handover-demo", "the-problem-it-solves", False, (ORANGE,)),      # the diagram starts half way down the screen
+    ("handover-demo", "docs/readme/flow-tall-{theme}.svg", False, (ORANGE, CYAN)),      # and this is all of it
+    ("quant-vol-stack", "out-of-sample-check-of-the-trading-rules", False, (CYAN,)),
+]
 
 
 def sh(*cmd: str, check: bool = True, **kw) -> str:
@@ -199,6 +211,37 @@ def github(browser, url: str, tag: str) -> float:
     return change([f.crop((0, round(h * 0.06), w, round(h * 0.86))) for f in frames])     # without clock or toolbar
 
 
+def shows(shot: Image.Image, hue: tuple[int, int]) -> float:
+    """Share of the screen, without clock or toolbar, painted in a strong colour of that range of hues (degrees)."""
+    w, h = shot.size
+    hsv = shot.crop((0, round(h * 0.12), w, round(h * 0.86))).convert("HSV")
+    a, b = (round(v / 360 * 255) for v in hue)
+    H, S, V = (band.point(rule) for band, rule in zip(hsv.split(), (
+        lambda v: 255 * (a <= v <= b), lambda v: 255 * (v > 130), lambda v: 255 * (v > 110))))
+    both = ImageChops.multiply(ImageChops.multiply(H, S), V)
+    return both.histogram()[255] / (both.width * both.height)
+
+
+def section(browser, repo: str, part: str, should_move: bool, hues, tag: str) -> tuple[bool, str]:
+    """One section of a README on github.com, or one file of its clone. The page is opened twice: the first time it is
+    still loading when it should jump to the section, and it stays at the top."""
+    if part.endswith(".svg"):
+        url = f"http://localhost:{PORT}/other/{repo}/{part}"
+    else:
+        url = f"{OWNER}/{repo}/blob/main/README.md#{part}"
+        browser.open(url)
+        time.sleep(14)
+    frames = shots(browser, url, tag, 14, 8 if should_move else 4)
+    share = change([f.crop((0, round(f.height * 0.12), f.width, round(f.height * 0.86))) for f in frames])
+    if should_move:
+        return share > MOVES, f"{share:.2%} | {'moves' if share > MOVES else 'still'}"
+    if share > MOVES:           # the cover, at the top of the page, has the same colours but it moves
+        return False, f"{share:.2%} | moves: this is not the section"
+    seen = [shows(frames[-1], hue) for hue in hues]
+    ok = min(seen) > 0.0001
+    return ok, f"{', '.join(f'{v:.2%}' for v in seen)} in its colours | {'on the screen' if ok else 'not on the screen'}"
+
+
 def main() -> int:
     where = sys.argv[1]
     OUT.mkdir(exist_ok=True)
@@ -236,12 +279,10 @@ def main() -> int:
     if where == "iphone" and others:
         for theme in ("dark", "light"):
             browser.look(theme == "dark")
-            for repo, part, should_move in (("motionforge", "what-comes-out-of-it", True), ("motionforge", "how-it-works", False),
-                                            ("job-hunt-copilot", "architecture", False)):
-                share = github(browser, f"{OWNER}/{repo}#{part}", f"github-{repo}-{part}-{theme}")
-                ok = (share > MOVES) == should_move
-                lines.append(f"| **github.com: {repo}, {part} ({theme})** | {share:.2%} | "
-                             f"{'moves' if share > MOVES else 'still'}{'' if ok else ' ✗'} |")
+            for n, (repo, part, should_move, hues) in enumerate(SECTIONS):
+                part = part.format(theme=theme)
+                ok, what = section(browser, repo, part, should_move, hues, f"github-{n}-{repo}-{theme}")
+                lines.append(f"| **{repo}, {part} ({theme})** | {what}{'' if ok else ' ✗'} |")
                 code = max(code, 0 if ok else 1)
 
     if where == "iphone":
