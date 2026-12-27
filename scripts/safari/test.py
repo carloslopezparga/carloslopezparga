@@ -159,8 +159,15 @@ def shots(browser, url: str, tag: str, wait: float, n: int = 8) -> list[Image.Im
 
 
 def motion(browser, names: list[str], url: str, tag: str, wait: float = 9) -> dict[str, float]:
-    frames = shots(browser, url, tag, wait)
-    return {name: change([f.crop(box) for f in frames]) for name, box in zip(names, cells(frames[0], len(names)))}
+    for attempt in range(5):        # Safari takes its time after being closed: look again until the page is there
+        frames = shots(browser, url, tag, wait + 15 * attempt)
+        try:
+            boxes = [cells(f, len(names)) for f in (frames[0], frames[-1])]
+        except LookupError as e:
+            print(e, flush=True)
+            continue
+        return {name: change([f.crop(box) for f in frames]) for name, box in zip(names, boxes[0])}
+    raise LookupError("the test page never appeared")
 
 
 def github(browser, url: str, tag: str) -> float:
