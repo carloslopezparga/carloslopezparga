@@ -18,6 +18,7 @@ import threading
 import time
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from itertools import combinations
 from pathlib import Path
 
 from PIL import Image, ImageChops, ImageDraw
@@ -27,7 +28,7 @@ OUT = ROOT / "out-safari"
 PORT = 8123
 SCENES = sorted({p.name.rsplit("-", 1)[0] for p in (ROOT / "assets/taller").glob("*.avif")})
 ROW, TOP = 64, 8                    # page.html
-MOVES = 0.0008                      # share of the cell's pixels that change between two screenshots
+MOVES = 0.0008                      # share of the cell's pixels that differ between two screenshots
 
 
 def sh(*cmd: str, check: bool = True, **kw) -> str:
@@ -138,9 +139,9 @@ def cells(shot: Image.Image, n: int) -> list[tuple[int, int, int, int]]:
 
 
 def change(frames: list[Image.Image]) -> float:
-    """The largest share of the pixels that changes from one screenshot to the next."""
+    """The largest share of the pixels that differs between two of the screenshots."""
     found = [0.0]
-    for a, b in zip(frames, frames[1:]):
+    for a, b in combinations(frames, 2):
         diff = ImageChops.difference(a, b).convert("L").point(lambda v: 255 if v > 24 else 0)
         found.append(diff.histogram()[255] / (diff.width * diff.height))
     return max(found)
@@ -153,7 +154,7 @@ def shots(browser, url: str, tag: str, wait: float, n: int = 8) -> list[Image.Im
     files = [OUT / f"{tag}-{k}.png" for k in range(n)]
     for f in files:
         browser.shot(f)
-        time.sleep(0.25)
+        time.sleep(0.55)            # eight of them cover a loop of 4 s: the slow ones have time to move
     return [Image.open(f).convert("RGB") for f in files]
 
 
@@ -173,7 +174,7 @@ def main() -> int:
     where = sys.argv[1]
     OUT.mkdir(exist_ok=True)
     ctl = controls()
-    threading.Thread(target=ThreadingHTTPServer(("", PORT), partial(Quiet, directory=str(ROOT))).serve_forever,
+    threading.Thread(target=ThreadingHTTPServer(("127.0.0.1", PORT), partial(Quiet, directory=str(ROOT))).serve_forever,
                      daemon=True).start()
     page = f"http://localhost:{PORT}/scripts/safari/page.html"
     loops = [f"assets/taller/{s}-{t}.avif" for s in SCENES for t in ("dark", "light")]
