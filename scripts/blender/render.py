@@ -28,7 +28,7 @@ def main() -> None:
     ap.add_argument("--theme", choices=["dark", "light", "both"], default="both")
     ap.add_argument("--part", default="1/1", help="slice of the frames to render, e.g. 2/8")
     ap.add_argument("--frames", help="only these frames, e.g. 0,12,24")
-    ap.add_argument("--samples", type=int, default=48)
+    ap.add_argument("--samples", type=int, default=24)
     ap.add_argument("--scale", type=float, default=1.0)
     ap.add_argument("--preview", action="store_true", help="three frames, half size, few samples")
     ap.add_argument("--out", type=Path, default=HERE.parent.parent / "out")

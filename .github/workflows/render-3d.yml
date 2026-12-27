@@ -14,7 +14,7 @@ on:
         default: both
       samples:
         description: "Samples per pixel"
-        default: "48"
+        default: "24"
   push:
     branches: ["render/**"]
 
@@ -47,7 +47,7 @@ jobs:
           fi
           echo "matrix=$(python3 scripts/blender/plan.py "$SCENES" "${THEME:-both}" 8)" >> "$GITHUB_OUTPUT"
           echo "scenes=$SCENES" >> "$GITHUB_OUTPUT"
-          echo "samples=${SAMPLES:-48}" >> "$GITHUB_OUTPUT"
+          echo "samples=${SAMPLES:-24}" >> "$GITHUB_OUTPUT"
 
   render:
     needs: plan
