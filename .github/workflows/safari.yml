@@ -1,0 +1,33 @@
+name: Safari test
+on:
+  push:
+    branches: ["claude/prueba-avif"]
+permissions:
+  contents: write
+jobs:
+  safari:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo safaridriver --enable
+          sw_vers; defaults read /Applications/Safari.app/Contents/Info CFBundleShortVersionString
+          pip3 install --break-system-packages selenium pillow || pip3 install selenium pillow
+          python3 -m http.server 8123 &
+          sleep 2
+          cat > t/index.html <<'H'
+          <body style="margin:0;background:#fff"><div style="background:#0d1117"><picture><source type="image/avif" srcset="line-dark.avif"><img id=i src="line-dark.webp" width="1200"></picture></div>
+          <div style="background:#ffffff"><img src="line-dark.avif" width="1200"></div></body>
+          H
+          python3 - <<'P'
+          import time, os
+          from selenium import webdriver
+          d=webdriver.Safari(); d.set_window_size(1240,1100); d.get("http://localhost:8123/t/index.html"); time.sleep(3)
+          print("currentSrc", d.execute_script("return document.getElementById('i').currentSrc"), d.execute_script("return navigator.userAgent"))
+          os.makedirs("shots",exist_ok=True)
+          for i in range(6): d.save_screenshot(f"shots/{i}.png"); time.sleep(0.37)
+          d.quit()
+          P
+      - run: |
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add shots; git commit -qm "shots"; git push
