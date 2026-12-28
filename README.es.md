@@ -55,7 +55,7 @@ El código es privado, así que aquí está lo que ha cambiado con cada proyecto
 
 - **Informe semanal de proyectos.** Una persona confirma qué proyectos entran. La herramienta avisa por Slack a quien no ha puesto al día el suyo y convierte cada nota en una o dos frases. El borrador se puede corregir hasta que sale, el lunes, desde la cuenta de quien lo firma.
 - **Preparación de lanzamientos.** Cada mañana lee la base de datos y la hoja de cada equipo, cuenta lo que falta, señala lo que va tarde y compara la fecha prometida con la real. Al pasar por encima de una cifra, dice cómo se ha calculado.
-- **Cuadro de ingresos.** Lee la hoja maestra cada hora y los cobros de Finanzas cada día, y los cruza factura a factura, no por totales. El aviso se cierra solo cuando las dos coinciden.
+- **Cuadro de ingresos.** Lee la hoja maestra cada hora y los cobros de Finanzas cada día, y los cruza factura a factura, no por totales. El aviso se cierra por sí solo en cuanto las dos coinciden.
 - **Ingresos según contrato.** Cada condición es una regla que se aplica venta a venta. El resultado sale junto a las cifras de la base de datos y del equipo, y se ve de qué condición viene una diferencia.
 - **Resumen para dirección.** Compara la actualización nueva con la anterior y pone delante lo que tiene fecha cercana y dinero en juego. Una persona lo revisa en pantalla antes de que salga a ningún sitio.
 - **Embudo de captación.** Una definición por etapa, cuántos contactos hay en cada una, en total y por zonas, y un resumen de la quincena listo para pegar en un correo. No contacta con nadie.
@@ -195,7 +195,7 @@ Plantilla de código abierto para motion graphics en 3D: animas una escena una v
 
 </details>
 
-<a href="https://github.com/carloslopezparga/oleacarb-project">
+<a href="https://github.com/carloslopezparga/oleacarb-project/blob/main/README.es.md">
 <picture>
   <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/kiln-dark.webp">
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/kiln-light.webp">
@@ -206,7 +206,7 @@ Plantilla de código abierto para motion graphics en 3D: animas una escena una v
 </picture>
 </a>
 
-### [Oleacarb](https://github.com/carloslopezparga/oleacarb-project) &nbsp;·&nbsp; [web en directo](https://oleacarb.vercel.app) &nbsp;·&nbsp; [en 3D](https://motionforge-gamma.vercel.app/taller/oleacarb)
+### [Oleacarb](https://github.com/carloslopezparga/oleacarb-project/blob/main/README.es.md) &nbsp;·&nbsp; [web en directo](https://oleacarb.vercel.app) &nbsp;·&nbsp; [en 3D](https://motionforge-gamma.vercel.app/taller/oleacarb)
 
 Proyecto de universidad en equipo: una planta que convierte hueso de aceituna en hard carbon para baterías de ion-sodio. La web tiene un diagrama del proceso en marcha, la planta en 3D y un Monte Carlo de sus cuentas.
 
