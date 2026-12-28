@@ -45,6 +45,7 @@ One machine in its three states. **The mesh** is what the Python writes: boxes, 
 | `network` | A forward pass through 4, 5, 5 and 3 beads<br><sub>[portfolio](https://github.com/carloslopezparga/portfolio)</sub> |
 | `record` | A property record that opens a barrier when it is complete<br><sub>[handover-demo](https://github.com/carloslopezparga/handover-demo)</sub> |
 | `sheets` | A spreadsheet per team in, one page out, and a person for the row that does not add up<br><sub>[At PropHero](https://github.com/carloslopezparga#at-prophero), on this profile</sub> |
+| `weekly`<br>`launch`<br>`match`<br>`terms`<br>`brief`<br>`funnel` | One small machine per project: a letter that sends itself, a launch pad, two sheets that have to match, a contract applied to every sale, three lines out of a long page, and a funnel with its map<br><sub>[At PropHero](https://github.com/carloslopezparga#at-prophero), inside its fold</sub> |
 | `forward`<br>`campus` | Two alternative covers for the profile<br><sub>[Both, in their folder](../../assets/alternativas)</sub> |
 
 ## Render one
@@ -72,7 +73,7 @@ python pack.py line \
   --name stages --width 960
 ```
 
-`pack.py` reduces the projects to 960 px, twice the size they are shown at, and leaves the hero at 1600. For the banner of a
+`pack.py` reduces the projects to 960 px, twice the size they are shown at, and leaves the hero at 1600. A scene can ask for less with a `WIDTH` of its own. For the banner of a
 repository, which fills the page, ask for the full size: `--width 1600 --quality 74`.
 
 ## The same machines, live
