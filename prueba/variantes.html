@@ -1,0 +1,32 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>variantes</title>
+<style>
+  html, body { margin: 0; background: #0b0b0b }
+  #top { height: 8px; background: #f0f }
+  #grid { display: grid; grid-template-columns: 1fr 1fr }
+  #grid > div { height: 64px; position: relative; overflow: hidden; background: radial-gradient(ellipse 78% 62% at 50% 46%, #24231f 0%, #141413 52%, #0b0b0b 100%) }
+  img { width: 100%; height: 64px; object-fit: contain; display: block }
+  .blend { mix-blend-mode: lighten }
+  .mask { mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(transparent, #000 9%, #000 91%, transparent); mask-composite: intersect }
+  .abs { position: absolute; inset-inline: 0; top: 50%; transform: translateY(-50%); transition: opacity .5s; opacity: 1 }
+  .iso { isolation: isolate }
+  .will { will-change: transform }
+</style>
+<div id="top"></div><div id="grid"></div>
+<script>
+  const A = "/prueba/racks.avif", W = "/prueba/racks.webp"
+  const make = {
+    "gif control": '<img src="/out-safari/moves.gif">', "png control": '<img src="/out-safari/still.png">',
+    "plain": `<img src="${A}">`, "blend": `<img class="blend" src="${A}">`, "mask": `<img class="mask" src="${A}">`, "blend+mask": `<img class="blend mask" src="${A}">`,
+    "abs": `<img class="abs" src="${A}">`, "abs+blend+mask": `<img class="abs blend mask" src="${A}">`,
+    "late src": `<img data-late src="${W}">`, "late src, abs": `<img data-late class="abs" src="${W}">`, "late src, abs+blend+mask": `<img data-late class="abs blend mask" src="${W}">`,
+    "late node": `<i data-node></i>`, "late node, abs+blend+mask": `<i data-node="abs blend mask"></i>`,
+    "will-change": `<img class="abs blend mask will" src="${A}">`, "wrapper": `<div class="blend mask"><img src="${A}"></div>`, "blend in wrapper, abs": `<div class="abs blend mask"><img src="${A}"></div>`,
+  }
+  const grid = document.getElementById("grid")
+  for (const html of Object.values(make)) grid.insertAdjacentHTML("beforeend", `<div>${html}</div>`)
+  setTimeout(() => {
+    for (const img of document.querySelectorAll("[data-late]")) { img.classList.add("x"); img.src = A }
+    for (const i of document.querySelectorAll("[data-node]")) { const img = new Image(); img.className = i.dataset.node; img.src = A; i.replaceWith(img) }
+  }, 1500)
+</script>
