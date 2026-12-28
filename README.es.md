@@ -11,7 +11,7 @@
 
 Estudio Ingeniería Industrial en la ETSII-UPM (Madrid) y trabajo en PropHero como Tech Operations Intern. Busco el trabajo manual que hay en un proceso y lo sustituyo por código, low-code e IA.
 
-**[LinkedIn](https://www.linkedin.com/in/carloslopezparga)** &nbsp;·&nbsp; **[En PropHero](#en-prophero)** &nbsp;·&nbsp; **[Proyectos](#proyectos)** &nbsp;·&nbsp; **[In English](README.md)** &nbsp;·&nbsp; Busco prácticas para 2027: IA, automatización y datos
+**[LinkedIn](https://www.linkedin.com/in/carloslopezparga)** &nbsp;·&nbsp; **[En&nbsp;PropHero](#en-prophero)** &nbsp;·&nbsp; **[Proyectos](#proyectos)** &nbsp;·&nbsp; **[In&nbsp;English](README.md)** &nbsp;·&nbsp; Busco prácticas para 2027: IA, automatización y datos
 
 ## Ahora
 
