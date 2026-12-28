@@ -22,16 +22,16 @@ Industrial Engineering student at ETSII-UPM (Madrid) and Tech Operations Intern 
 
 ## At PropHero
 
-PropHero is a property company that runs on technology. I sit with whoever owns a process, write down what it needs and build the tool, with Claude Code on Next.js, Supabase, Airtable and Google Sheets. The code is private, so this is what changed and where each project stands, without company data.
+PropHero is a property technology company. I sit with the person who runs a process, write down what they need and build the tool, with Claude Code on Next.js, Supabase, Airtable and Google Sheets. The code is private, so this is what changed with each project and where it stands, without company data.
 
 | Project | What changed |
 | --- | --- |
-| **Weekly project report**<br>In production | *Before:* put together by hand every week.<br>*Now:* it reads the team's notes, sums them up with AI and sends itself every Monday. A person can edit it or stop it. It also lists what is still waiting for renovation, and why. |
-| **Launch readiness**<br>In production | *Before:* a spreadsheet per team.<br>*Now:* one place, updated every morning, with what each property still needs before it goes on sale and whether it will make its date. |
-| **Revenue dashboard**<br>Being validated | *Before:* two spreadsheets, side by side.<br>*Now:* the team's invoices matched one by one with Finance's records. Each difference is an alert, with someone to settle it. |
-| **Revenue by contract**<br>Being validated | *Before:* open the contract and redo the sum.<br>*Now:* the terms of each contract, written once as rules and applied to every sale, every hour. |
-| **Leadership brief**<br>Ready, not sending yet | *Before:* an email written by hand from a long sheet.<br>*Now:* rules pick what matters, AI writes it, and every figure and date is checked against the sheet. |
-| **Partner pipeline**<br>Being validated | *Before:* a sheet you had to know how to read.<br>*Now:* the funnel, the map and the last two weeks at a glance, and which contacts are missing a next step. |
+| **Weekly project report**<br>In production | *Before:* written by hand every week.<br>*Now:* it reads the team's notes, sums them up with AI and sends itself every Monday, unless a person edits or stops it. It also shows what is waiting for renovation, and why. |
+| **Launch readiness**<br>In production | *Before:* a spreadsheet per team.<br>*Now:* one place, updated every morning: what each property still needs before it goes on sale, and whether it will make its date. |
+| **Revenue dashboard**<br>Being validated | *Before:* two spreadsheets, side by side.<br>*Now:* invoices matched one by one with Finance. Each difference becomes an alert for whoever can settle it. |
+| **Revenue by contract**<br>Being validated | *Before:* open the contract and redo the sum.<br>*Now:* the terms, written once as rules, applied to every sale, every hour. |
+| **Leadership brief**<br>Ready, not sending yet | *Before:* an email written by hand from a long sheet.<br>*Now:* rules pick what matters, AI writes it, and every figure is checked against the sheet. |
+| **Partner pipeline**<br>Being validated | *Before:* a sheet you had to know how to read.<br>*Now:* the funnel, the map and the last two weeks at a glance, and who is missing a next step. |
 
 **Also in progress:** the dates of a client document, worked out from the project's own data; a launch checklist read from each project's financial model; and a split of renovation costs that Finance can invoice from.
 
