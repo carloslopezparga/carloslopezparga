@@ -22,18 +22,18 @@ Each picture on the profile is a small 3D scene written in Python: no modelling 
 
 ## Scenes
 
-| Scene | Shows | Used in |
-| --- | --- | --- |
-| `line` | Loose pieces in, equal pieces out, an arm that stacks them | This profile |
-| `racks` | The air loop of a data hall and a page of controller code | [coolevolve](https://github.com/carloslopezparga/coolevolve) |
-| `sorter` | Job postings through a scanning ring | [job-hunt-copilot](https://github.com/carloslopezparga/job-hunt-copilot) |
-| `slices` | Twelve Student-t densities, from 3 to 14 minutes | [quant-vol-stack](https://github.com/carloslopezparga/quant-vol-stack) |
-| `forge` | One object, a web page and a phone on the same timeline | [motionforge](https://github.com/carloslopezparga/motionforge) |
-| `kiln` | Olive pits, a rotary kiln, carbon and a battery | [oleacarb-project](https://github.com/carloslopezparga/oleacarb-project) |
-| `network` | A forward pass through 4, 5, 5 and 3 beads | [portfolio](https://github.com/carloslopezparga/portfolio) |
-| `record` | A property record that opens a barrier when it is complete | [handover-demo](https://github.com/carloslopezparga/handover-demo) |
-| `sheets` | A spreadsheet per team in, one page out, and a person for the row that does not add up | [At PropHero](https://github.com/carloslopezparga#at-prophero), on this profile |
-| `forward`, `campus` | Two alternative covers for the profile | `assets/alternativas/` |
+| Scene | Shows |
+| --- | --- |
+| `line` | Loose pieces in, equal pieces out, an arm that stacks them<br><sub>This profile</sub> |
+| `racks` | The air loop of a data hall and a page of controller code<br><sub>[coolevolve](https://github.com/carloslopezparga/coolevolve)</sub> |
+| `sorter` | Job postings through a scanning ring<br><sub>[job-hunt-copilot](https://github.com/carloslopezparga/job-hunt-copilot)</sub> |
+| `slices` | Twelve Student-t densities, from 3 to 14 minutes<br><sub>[quant-vol-stack](https://github.com/carloslopezparga/quant-vol-stack)</sub> |
+| `forge` | One object, a web page and a phone on the same timeline<br><sub>[motionforge](https://github.com/carloslopezparga/motionforge)</sub> |
+| `kiln` | Olive pits, a rotary kiln, carbon and a battery<br><sub>[oleacarb-project](https://github.com/carloslopezparga/oleacarb-project)</sub> |
+| `network` | A forward pass through 4, 5, 5 and 3 beads<br><sub>[portfolio](https://github.com/carloslopezparga/portfolio)</sub> |
+| `record` | A property record that opens a barrier when it is complete<br><sub>[handover-demo](https://github.com/carloslopezparga/handover-demo)</sub> |
+| `sheets` | A spreadsheet per team in, one page out, and a person for the row that does not add up<br><sub>[At PropHero](https://github.com/carloslopezparga#at-prophero), on this profile</sub> |
+| `forward`<br>`campus` | Two alternative covers for the profile<br><sub>`assets/alternativas/`</sub> |
 
 ## Render one
 
@@ -42,10 +42,13 @@ On GitHub, with no installation: **Actions → Render 3D → Run workflow**, wri
 On your computer (Python 3.13):
 
 ```bash
-pip install -r scripts/blender/requirements.txt
-python scripts/blender/render.py line --preview       # three quick frames in out/
-python scripts/blender/render.py line --theme both    # the whole loop: slow without a farm
-python scripts/blender/pack.py line --frames out --dest assets/taller
+cd scripts/blender
+pip install -r requirements.txt
+# three quick frames, in out/
+python render.py line --preview
+# the whole loop: slow
+python render.py line
+python pack.py line
 ```
 
 `pack.py` reduces the projects to 960 px, twice the size they are shown at, and leaves the hero at 1600. For the banner of a
@@ -56,7 +59,8 @@ repository, which fills the page, ask for the full size: `--width 1600 --quality
 Six of them can be opened in [the workshop](https://motionforge-gamma.vercel.app/workshop): turned around, stopped, dragged through time and clicked part by part. No render there: the browser draws them.
 
 ```bash
-python scripts/blender/web.py racks sorter slices forge kiln sheets --dest out/web
+python web.py racks sorter \
+  slices forge kiln sheets
 ```
 
 `web.py` poses the scene at every frame of its loop and writes down what changes. Whatever stays still is joined into one mesh per material, and it carries its own shade: how dark each corner is gets worked out here, once, so that a phone does not have to. The page that plays them is in [MotionForge](https://github.com/carloslopezparga/motionforge), and [its guide](https://github.com/carloslopezparga/motionforge/blob/main/docs/workshop.md) tells the rest.
@@ -68,7 +72,7 @@ GitHub has a viewer for solids, so there is no need to leave: open a file and dr
 [`line`](../../assets/solids/line.stl) · [`sheets`](../../assets/solids/sheets.stl) · [`racks`](../../assets/solids/racks.stl) · [`sorter`](../../assets/solids/sorter.stl) · [`slices`](../../assets/solids/slices.stl) · [`forge`](../../assets/solids/forge.stl) · [`kiln`](../../assets/solids/kiln.stl) · [`network`](../../assets/solids/network.stl) · [`record`](../../assets/solids/record.stl)
 
 ```bash
-python scripts/blender/solid.py line
+python solid.py line
 ```
 
 ## Tests

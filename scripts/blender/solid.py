@@ -1,6 +1,6 @@
 """Export a machine as one solid, at the moment of its still picture.
 
-    python scripts/blender/solid.py racks sorter --dest assets/solids
+    python scripts/blender/solid.py racks sorter
 
 GitHub opens any .stl in a viewer of its own, where it can be turned: the machine in 3D without leaving the repository
 and with nothing to install. The same `build(studio)` and `pose(t)` that make the pictures. A solid has one colour and
@@ -73,7 +73,7 @@ def save(faces: np.ndarray, path: Path, title: str) -> None:
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("scenes", nargs="+")
-    ap.add_argument("--dest", type=Path, default=Path("assets/solids"))
+    ap.add_argument("--dest", type=Path, default=HERE.parent.parent / "assets" / "solids")
     a = ap.parse_args()
     for scene in a.scenes:
         save(solid(scene), a.dest / f"{scene}.stl", f"{scene}, by Carlos Lopez Parga: scripts/blender/scenes/{scene}.py")

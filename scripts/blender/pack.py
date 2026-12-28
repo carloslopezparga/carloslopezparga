@@ -1,6 +1,6 @@
 """Pack rendered frames into what a README shows.
 
-    python scripts/blender/pack.py line --frames out --dest assets/taller
+    python scripts/blender/pack.py line
 
 For each theme it writes `<scene>-<theme>.avif` (the loop) and
 `<scene>-<theme>.webp` (one frame: for `prefers-reduced-motion`, and for the few
@@ -24,6 +24,7 @@ import numpy as np
 from PIL import Image
 
 HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent.parent
 # github.com is #0D1117 and #FFFFFF; the dark one goes in one step off so that it comes out right after encoding
 HEROES = {"line", "forward", "campus"}      # they fill the page; the rest are shown at 440 px, so 960 is plenty
 PAGE = {"dark": (13, 16, 23), "light": (255, 255, 255)}
@@ -105,8 +106,8 @@ def over(frames: np.ndarray, page: tuple[int, int, int]) -> np.ndarray:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("scene")
-    ap.add_argument("--frames", type=Path, required=True)
-    ap.add_argument("--dest", type=Path, required=True)
+    ap.add_argument("--frames", type=Path, default=ROOT / "out")
+    ap.add_argument("--dest", type=Path, default=ROOT / "assets" / "taller")
     ap.add_argument("--width", type=int, help="reduce to this width (default: 960, and 1600 for the heroes)")
     ap.add_argument("--quality", type=int, help="default: 70, and 74 for the heroes")
     ap.add_argument("--fps", type=float)
