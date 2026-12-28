@@ -96,7 +96,11 @@ class Checker(unittest.TestCase):
     def test_layout(self):
         self.assertIn("skips a level", self.problems(GOOD + "\n#### Deep\n"))
         self.assertIn("without a name", self.problems(GOOD.replace("| A | B |", "| | B |")))
-        self.assertIn("line of code", self.problems(GOOD + "\n```bash\n" + "x" * 97 + "\n```\n"))
+
+    def test_code_on_a_phone(self):
+        code = GOOD + "\n```bash\n{}\n```\n"
+        self.assertEqual(self.problems(code.format("# a comment on its own line\nnpm run dev -- \\\n  --open")), "")
+        self.assertIn("line of code of 40", self.problems(code.format("npm run dev      # http://localhost:3000")))
 
     def test_tables_on_a_phone(self):
         """Words can go to the next line; long names, paths and many columns cannot."""
