@@ -22,10 +22,11 @@ def skeleton(text: str) -> list[str]:
 
 
 def number(written: str, thousands: str, decimal: str) -> str:
-    """10,752 and 10.752 are the same figure, each one in its language; the 1.1 of a licence is what it is."""
+    """10,752 and 10.752 are the same figure, each one in its language. The 1.1 of a licence and the list of HAR(1,5,15) are
+    what they are."""
     if re.fullmatch(rf"\d{{1,3}}(?:{re.escape(thousands)}\d{{3}})+(?:{re.escape(decimal)}\d+)?", written):
         written = written.replace(thousands, "")
-    return written.replace(decimal, ".")
+    return written.replace(decimal, ".") if written.count(decimal) == 1 else written
 
 
 def figures(text: str, thousands: str, decimal: str) -> Counter:
