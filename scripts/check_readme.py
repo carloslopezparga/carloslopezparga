@@ -13,7 +13,7 @@ It fails if:
 - a picture has no useful alternative text, or weighs too much, alone or with the rest of the page;
 - a loop has no still version for `prefers-reduced-motion`, does not move, or is transparent (Safari paints it black);
 - a heading skips a level, or a table has a column without a name;
-- something does not fit: a line of code on a computer, a table on a phone.
+- something does not fit on a phone: a table, or a line of code (there, whoever uses the keyboard cannot scroll it).
 
 `python -m unittest discover -s tests` checks that it really notices each of them.
 """
@@ -29,8 +29,8 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ONE_FILE, ONE_VISIT = 700_000, 3_000_000        # bytes: heaviest image, and all the images of one theme
-CODE_LINE = 96                                  # characters: a README is 830 px wide
 PHONE = 294                                     # px: what a README gets on a small phone, of 360
+CODE_LINE = 32                                  # characters: a block of code has 16 px of air on each side
 BLOCKS_BOTS = {"www.linkedin.com", "linkedin.com"}  # they answer 999 to anything that is not a browser
 
 
@@ -105,7 +105,7 @@ def layout(text: str) -> list[str]:
             continue
         if code:
             if code != "mermaid" and len(line) > CODE_LINE:
-                problems.append(f"line of code of {len(line)} characters: {line[:60]}…")
+                problems.append(f"line of code of {len(line)} characters, a phone shows {CODE_LINE}: {line}")
             continue
         if m := re.match(r"(#{1,6}) ", line):
             if len(m[1]) > level + 1:
