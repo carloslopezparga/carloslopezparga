@@ -22,6 +22,10 @@ on:
         description: Command that serves the build on port 3000
         type: string
         default: npm start
+      mirror:
+        description: README.md and README.es.md have to say the same, piece by piece and figure by figure
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -60,4 +64,5 @@ jobs:
       - name: Check
         env:
           SITE: ${{ inputs.site }}
-        run: python tools/scripts/check_readme.py "repo/${{ github.event.repository.name }}" ${SITE:+--own "$SITE=http://localhost:3000"}
+          MIRROR: ${{ inputs.mirror && 'yes' || '' }}
+        run: python tools/scripts/check_readme.py "repo/${{ github.event.repository.name }}" ${SITE:+--own "$SITE=http://localhost:3000"} ${MIRROR:+--mirror}
