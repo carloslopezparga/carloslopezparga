@@ -3,8 +3,9 @@
     python scripts/safari/test.py iphone
     python scripts/safari/test.py mac
 
-Clones of other repositories in `other/` are tested too: every `other/<repo>/docs/readme/*.avif`. It needs a Mac with Xcode; `.github/workflows/safari.yml` runs it on GitHub's. It opens every loop in the real
-Safari, takes screenshots for a few seconds and compares them. Two controls say whether the test can be trusted:
+Clones of other repositories in `other/` are tested too: every `other/<repo>/docs/*/*.avif`. It needs a Mac with Xcode;
+`.github/workflows/safari.yml` runs it on GitHub's. It opens every loop in the real Safari, takes screenshots for as long
+as the longest one lasts and compares them. Two controls say whether the test can be trusted:
 a GIF that has to move and a photo that must not. If a control fails the result is "inconclusive", never "it works".
 
 Exit code: 0 everything as expected, 1 a loop does not move (or moves when it should not), 2 inconclusive.
@@ -185,23 +186,34 @@ def change(frames: list[Image.Image]) -> float:
     return max(found)
 
 
-def shots(browser, url: str, tag: str, wait: float, n: int = 8) -> list[Image.Image]:
+def lasts(file: Path) -> float:
+    """Seconds. The film of a page rests now and then so that it can be read: only the whole of it says if it moves."""
+    if file.suffix != ".avif" or not file.exists():
+        return 0
+    with Image.open(file) as im:
+        im.load()
+        return getattr(im, "n_frames", 1) * im.info.get("duration", 0) / 1000
+
+
+def shots(browser, url: str, tag: str, wait: float, n: int = 8, seconds: float = 0) -> list[Image.Image]:
+    """`n` photographs at least, and as many more as it takes to cover those seconds."""
     print("Looking at", tag, flush=True)
     browser.open(url)
     time.sleep(wait)
     files, start = [], time.monotonic()
-    for k in range(n):
-        files.append(OUT / f"{tag}-{k}.png")
+    while len(files) < n or time.monotonic() - start < seconds:
+        files.append(OUT / f"{tag}-{len(files)}.png")
         browser.shot(files[-1])
         time.sleep(0.55)            # eight of them cover a loop of 4 s: the slow ones have time to move
-        if k >= 3 and time.monotonic() - start > 20:        # a page full of loops: a minute per screenshot
+        if len(files) > 3 and time.monotonic() - start > max(20, seconds):  # a page full of loops: a minute each
             break
     return [Image.open(f).convert("RGB") for f in files]
 
 
 def motion(browser, names: list[str], url: str, tag: str, wait: float = 9) -> dict[str, float]:
+    longest = max(lasts(ROOT / name) for name in names)
     for attempt in range(5):        # Safari takes its time after being closed: look again until the page is there
-        frames = shots(browser, url, tag, wait + 15 * attempt)
+        frames = shots(browser, url, tag, wait + 15 * attempt, seconds=longest)
         try:
             boxes = [cells(f, len(names)) for f in (frames[0], frames[-1])]
         except LookupError as e:
@@ -281,11 +293,19 @@ def main() -> int:
         browser.look(dark=False)
         browser.open(page)          # the first launch of Safari is slow and not worth measuring
         time.sleep(40)
-    others = [str(f.relative_to(ROOT)) for f in sorted(ROOT.glob("other/*/docs/readme/*.avif"))]
+    others = [str(f.relative_to(ROOT)) for f in sorted(ROOT.glob("other/*/docs/*/*.avif"))]
     batches = [loops] + [others[i:i + BATCH] for i in range(0, len(others), BATCH)]
     for k, batch in enumerate(batches):
         names = ctl + batch
-        judge(motion(browser, names, f"{page}?files={','.join(names)}", f"loops-{k}"), True)
+        got = motion(browser, names, f"{page}?files={','.join(names)}", f"loops-{k}")
+        for n, name in enumerate(batch):
+            if got[name] > MOVES:
+                continue
+            # Fourteen at once are a lot for a Mac without a graphics card, and in a README there is only one or two.
+            alone = ctl + [name]
+            got[name] = motion(browser, alone, f"{page}?files={','.join(alone)}", f"alone-{k}-{n}")[name]
+            print(f"{name} was still with the others. Alone, {got[name]:.2%} changes", flush=True)
+        judge(got, True)
 
     if where == "iphone" and others:
         for theme in ("dark", "light"):
