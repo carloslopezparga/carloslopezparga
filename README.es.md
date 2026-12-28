@@ -22,6 +22,7 @@ Estudio Ingeniería Industrial en la ETSII-UPM (Madrid) y trabajo en PropHero co
 
 ## En PropHero
 
+<a href="https://motionforge-gamma.vercel.app/taller/prophero">
 <picture>
   <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/sheets-dark.webp">
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/sheets-light.webp">
@@ -30,10 +31,11 @@ Estudio Ingeniería Industrial en la ETSII-UPM (Madrid) y trabajo en PropHero co
   <source media="(prefers-color-scheme: dark)" srcset="assets/taller/sheets-dark.webp">
   <img align="right" src="assets/taller/sheets-light.webp" width="440" alt="Tres hojas de cálculo de pie a la izquierda; sus celdas naranjas vuelan de una en una a una pantalla, a la derecha, y se vuelven cian, cada una en su fila. Una fila se queda en naranja hasta que un puntero la pulsa.">
 </picture>
+</a>
 
 PropHero es una empresa de tecnología inmobiliaria. Me siento con quien lleva un proceso, apunto lo que necesita y construyo la herramienta, con Claude Code sobre Next.js, Supabase, Airtable y Google Sheets.
 
-El código es privado, así que aquí está lo que ha cambiado con cada proyecto y en qué punto está, sin datos de la empresa.
+El código es privado, así que aquí está lo que ha cambiado con cada proyecto y en qué punto está, sin datos de la empresa. [Ábrelo en 3D](https://motionforge-gamma.vercel.app/taller/prophero): cada fila de la pantalla es un proyecto.
 
 <br clear="all">
 

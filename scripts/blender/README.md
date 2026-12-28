@@ -53,10 +53,10 @@ repository, which fills the page, ask for the full size: `--width 1600 --quality
 
 ## The same machines, live
 
-Five of them can be opened in [the workshop](https://motionforge-gamma.vercel.app/workshop): turned around, stopped, dragged through time and clicked part by part. No render there: the browser draws them.
+Six of them can be opened in [the workshop](https://motionforge-gamma.vercel.app/workshop): turned around, stopped, dragged through time and clicked part by part. No render there: the browser draws them.
 
 ```bash
-python scripts/blender/web.py racks sorter slices forge kiln --dest out/web
+python scripts/blender/web.py racks sorter slices forge kiln sheets --dest out/web
 ```
 
 `web.py` poses the scene at every frame of its loop and writes down what changes. Whatever stays still is joined into one mesh per material, and it carries its own shade: how dark each corner is gets worked out here, once, so that a phone does not have to. The page that plays them is in [MotionForge](https://github.com/carloslopezparga/motionforge), and [its guide](https://github.com/carloslopezparga/motionforge/blob/main/docs/workshop.md) tells the rest.
