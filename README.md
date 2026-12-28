@@ -75,6 +75,8 @@ The code is private, so this is what changed with each project and where it stan
 
 What I build outside work, in the open. Each one is a machine that does what the project does. Orange is what goes in, cyan is what comes out. Five of them [open in 3D](https://motionforge-gamma.vercel.app/workshop): turn them, stop them and click their parts.
 
+Those five also have something to try in your browser: [evolve a controller](https://motionforge-gamma.vercel.app/workshop/coolevolve#evoluciona), [score a job posting](https://motionforge-gamma.vercel.app/workshop/job-hunt-copilot#puntua), [price a contract](https://motionforge-gamma.vercel.app/workshop/quant-vol-stack#precio), [make a video with your own title](https://motionforge-gamma.vercel.app/gallery/revelado#lo-tuyo) or [move the numbers of a plant](https://oleacarb.vercel.app/en#simulador).
+
 <a href="https://github.com/carloslopezparga/coolevolve">
 <picture>
   <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/racks-dark.webp">
@@ -100,7 +102,7 @@ An AI agent that writes, tests and evolves controllers as readable code. First m
 - **The loop.** An LLM proposes controllers as plain Python, a simulator runs the data centre with each one, and the best breed the next generation.
 - **What comes out** is a short program that an engineer can read and audit, not a network that nobody can.
 - **What could go wrong** is the score, because the agent will exploit whatever it measures. In the toy version, take the temperature limit away and the winner leaves the servers at 35 °C.
-- **Where it is.** The design is [written](https://github.com/carloslopezparga/coolevolve/blob/main/docs/PROJECT.md), with its risks and sources (in Spanish). There are no results yet.
+- **Where it is.** The design is [written](https://github.com/carloslopezparga/coolevolve/blob/main/docs/PROJECT.en.md), with its risks and sources. There are no results yet.
 
 </details>
 
@@ -128,7 +130,8 @@ Reads public job boards (Greenhouse, Lever, Ashby), scores every posting against
 
 - **Seven criteria add up to 100:** role, contract, place, skills, sector, dates, and remote or on site. The place then weighs on the total.
 - **Some facts end it.** A language you do not speak, or an internship on site in the middle of the course, and it never goes above 40.
-- **Every score says why,** in one line. The rules are tested on real postings as well as on made-up ones.
+- **Every score says why,** in one line. The rules are tested on real postings as well as on made-up ones, and you can [try them](https://motionforge-gamma.vercel.app/workshop/job-hunt-copilot#puntua) on one of yours.
+- **The hard part is reading.** *Remote* may not be remote from here, and *French* may be a plus: [what a posting says and what it means](https://github.com/carloslopezparga/job-hunt-copilot/blob/main/docs/CASE_STUDY.md).
 - **The drafts only use facts you wrote.** An LLM may rephrase them, and a guard throws away any text that adds a number, a name or a link.
 
 </details>
@@ -155,7 +158,7 @@ Prices Polymarket's 5- and 15-minute Up/Down markets with HAR volatility and a S
 <details>
 <summary>What it gets right, and what it does not</summary>
 
-- **The probabilities are good.** In 1.51 million decisions it had not seen, their log loss is 6–7% better than the naive model's, and better in [each of the 20 months](https://github.com/carloslopezparga/quant-vol-stack/blob/main/reports/backtest.md#month-by-month).
+- **The probabilities are good.** In 1.51 million decisions it had not seen, their log loss is 6–7% better than the naive model's, and better in [each of the 20 months](https://motionforge-gamma.vercel.app/workshop/quant-vol-stack#backtest), which you can go through one by one.
 - **They do not beat the market.** The best rule of a study made +10% per dollar; with nothing changed, seven new days gave zero. [How I found out](https://github.com/carloslopezparga/quant-vol-stack/blob/main/docs/CASE_STUDY.md).
 - **The simulator** trades made-up money against the live order book, fees included.
 
@@ -172,7 +175,7 @@ Prices Polymarket's 5- and 15-minute Up/Down markets with HAR volatility and a S
 </picture>
 </a>
 
-### [MotionForge](https://github.com/carloslopezparga/motionforge) &nbsp;·&nbsp; [live gallery](https://motionforge-gamma.vercel.app) &nbsp;·&nbsp; [in 3D](https://motionforge-gamma.vercel.app/workshop/motionforge)
+### [MotionForge](https://github.com/carloslopezparga/motionforge) &nbsp;·&nbsp; [live gallery](https://motionforge-gamma.vercel.app/gallery) &nbsp;·&nbsp; [in 3D](https://motionforge-gamma.vercel.app/workshop/motionforge)
 
 Open-source template for 3D motion graphics: animate a scene once, with one timeline, and get both the web page and the video.
 
@@ -184,9 +187,9 @@ Open-source template for 3D motion graphics: animate a scene once, with one time
 <summary>One timeline, two outputs: how</summary>
 
 - **A scene is drawn in its final pose** and does not move. One function puts all the motion on a GSAP timeline.
-- **The web plays that timeline.** The video asks it for every frame, one by one, so the same second is the same picture everywhere.
+- **The web plays that timeline.** The video asks it for every frame, one by one, so the same second is the same picture everywhere. [What that takes](https://github.com/carloslopezparga/motionforge/blob/main/docs/CASE_STUDY.md).
 - **Seven formats and twenty templates** to start from. In a video with a voice, every beat falls on its word.
-- **Try it:** [jump from beat to beat](https://motionforge-gamma.vercel.app/galeria/revelado) of one of them (in Spanish).
+- **Try it:** [write your own title](https://motionforge-gamma.vercel.app/gallery/revelado#lo-tuyo) and your browser makes the video for you, or [open the timeline](https://motionforge-gamma.vercel.app/gallery/datos#timeline) of one of them and drag it.
 
 </details>
 
@@ -201,7 +204,7 @@ Open-source template for 3D motion graphics: animate a scene once, with one time
 </picture>
 </a>
 
-### [Oleacarb](https://github.com/carloslopezparga/oleacarb-project) &nbsp;·&nbsp; [live site](https://oleacarb.vercel.app) &nbsp;·&nbsp; [in 3D](https://motionforge-gamma.vercel.app/workshop/oleacarb)
+### [Oleacarb](https://github.com/carloslopezparga/oleacarb-project) &nbsp;·&nbsp; [live site](https://oleacarb.vercel.app/en) &nbsp;·&nbsp; [in 3D](https://motionforge-gamma.vercel.app/workshop/oleacarb)
 
 University team project: a plant that turns olive pits into hard carbon for sodium-ion batteries. The site has a live process diagram, a 3D plant and a Monte Carlo of its economics.
 
@@ -215,7 +218,7 @@ University team project: a plant that turns olive pits into hard carbon for sodi
 - **In and out.** 24,157 tonnes of olive pits a year become 4,071 of hard carbon.
 - **The money.** €71 million to build it (±30%). It breaks even if the hard carbon sells at €6.30 a kilo.
 - **The risk.** In the Monte Carlo, 79% of the futures end with a positive net present value.
-- **Move the numbers yourself** in [the simulator](https://oleacarb.vercel.app/#simulador) (in Spanish). Its results are tested against the model of the team's report.
+- **Move the numbers yourself** in [the simulator](https://oleacarb.vercel.app/en#simulador). Its results are tested against the model of the team's report: [how, and how closely](https://github.com/carloslopezparga/oleacarb-project/blob/main/docs/CASE_STUDY.md).
 
 </details>
 
