@@ -3,6 +3,10 @@
     python scripts/check_readme.py .                # this repository
     python scripts/check_readme.py ../coolevolve
     python scripts/check_readme.py . --offline      # skip the links to other sites
+    python scripts/check_readme.py . --own https://site.example=http://localhost:3000
+
+`--own` looks for the pages of the project's own website in a copy that is running here: a change can add a page
+and link it from the README at the same time.
 
 It fails if:
 - a local file or anchor does not exist, or a link is broken;
@@ -41,6 +45,13 @@ def anchors(text: str) -> set[str]:
         seen[slug] = n + 1
         found.add(f"{slug}-{n}" if n else slug)
     return found | set(re.findall(r'(?:id|name)="([^"]+)"', text))
+
+
+def own_page(url: str, own: tuple[str, str] | None) -> str:
+    """The address to ask for: the running copy if the link goes to the project's own website."""
+    if own and (url == own[0] or url.startswith((own[0] + "/", own[0] + "#", own[0] + "?"))):
+        return own[1] + url[len(own[0]):]
+    return url
 
 
 def alive(url: str) -> str | None:
@@ -113,7 +124,7 @@ def layout(text: str) -> list[str]:
     return problems
 
 
-def check(readme: Path, root: Path, offline: bool) -> list[str]:
+def check(readme: Path, root: Path, offline: bool, own: tuple[str, str] | None = None) -> list[str]:
     text = readme.read_text(encoding="utf-8")
     code_free = re.sub(r"`[^`\n]*`", "", re.sub(r"```.*?```", "", text, flags=re.S))
     problems = layout(text)
@@ -168,7 +179,8 @@ def check(readme: Path, root: Path, offline: bool) -> list[str]:
                 problems.append(f"missing section: {link}")
     if not offline:
         with ThreadPoolExecutor(8) as pool:
-            problems += [f"broken link ({e}): {u}" for u, e in zip(web, pool.map(alive, web)) if e]
+            asked = [own_page(u, own) for u in web]
+            problems += [f"broken link ({e}): {u}" for u, e in zip(web, pool.map(alive, asked)) if e]
     print(f"{readme.relative_to(root.parent)}: {len(links)} links, "
           f"{visit['dark'] / 1e6:.2f} MB dark, {visit['light'] / 1e6:.2f} MB light, {len(problems)} problems")
     return problems
@@ -178,9 +190,11 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("repo", type=Path, nargs="?", default=Path("."))
     ap.add_argument("--offline", action="store_true")
+    ap.add_argument("--own", metavar="SITE=COPY", help="website of the project, and where a copy of it is running")
     a = ap.parse_args()
     root = a.repo.resolve()
-    problems = [p for f in sorted(root.glob("README*.md")) for p in check(f, root, a.offline)]
+    own = tuple(part.rstrip("/") for part in a.own.split("=", 1)) if a.own else None
+    problems = [p for f in sorted(root.glob("README*.md")) for p in check(f, root, a.offline, own)]
     for p in problems:
         print("  ✗", p)
     return 1 if problems else 0

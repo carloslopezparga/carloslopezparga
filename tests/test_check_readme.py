@@ -1,8 +1,11 @@
 """The checker has to notice what it says it notices.   python -m unittest discover -s tests"""
 import contextlib
+import functools
+import http.server
 import io
 import sys
 import tempfile
+import threading
 import unittest
 from pathlib import Path
 
@@ -45,6 +48,27 @@ class Checker(unittest.TestCase):
         self.assertIn("missing file: other.md", self.problems(GOOD + "[x](other.md)"))
         self.assertIn("missing section: #nowhere", self.problems(GOOD + "[x](#nowhere)"))
         self.assertIn("missing section: notes.md#nowhere", self.problems(GOOD + "[x](notes.md#nowhere)"))
+
+    def test_the_pages_of_the_project_are_looked_for_in_the_copy(self):
+        """A page that this change adds is not published yet: it has to be in the copy that is running here."""
+        from check_readme import own_page
+        own = ("https://site.example", "http://localhost:3000")
+        self.assertEqual(own_page("https://site.example/en#top", own), "http://localhost:3000/en#top")
+        self.assertEqual(own_page("https://site.example", own), "http://localhost:3000")
+        self.assertEqual(own_page("https://site.example.org/en", own), "https://site.example.org/en")
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d) / "repo"
+            (root / "web").mkdir(parents=True)
+            (root / "web" / "new.html").write_text("new")
+            (root / "README.md").write_text("# T\n\n[a](https://site.example/new.html#x) [b](https://site.example/gone.html)\n")
+            handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(root / "web"))
+            handler.log_message = handler.func.log_message = lambda *_: None
+            with http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
+                threading.Thread(target=server.serve_forever, daemon=True).start()
+                with contextlib.redirect_stdout(io.StringIO()):
+                    found = check(root / "README.md", root, False, (own[0], f"http://127.0.0.1:{server.server_port}"))
+                server.shutdown()
+        self.assertEqual(found, ["broken link (404): https://site.example/gone.html"])
 
     def test_alternative_text(self):
         self.assertIn("useful alt", self.problems(GOOD.replace("A machine that sorts letters", "img")))
