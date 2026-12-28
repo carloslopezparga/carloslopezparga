@@ -75,7 +75,7 @@ Reads public job boards (Greenhouse, Lever, Ashby), scores every posting against
 
 ### [Quant Vol Stack](https://github.com/carloslopezparga/quant-vol-stack) &nbsp;·&nbsp; [in 3D](https://motionforge-gamma.vercel.app/workshop/quant-vol-stack)
 
-Prices Polymarket's 5- and 15-minute Up/Down markets with HAR volatility and a Student-t. Paper trading only. The sculpture is the fitted model: one sheet per horizon, from 3 to 14 minutes. With the same formula, you can [price one yourself](https://motionforge-gamma.vercel.app/workshop/quant-vol-stack#precio).
+Prices Polymarket's 5- and 15-minute Up/Down markets with HAR volatility and a Student-t. Paper trading only. The sculpture is the fitted model: one sheet per horizon, from 3 to 14 minutes. You can [price one yourself](https://motionforge-gamma.vercel.app/workshop/quant-vol-stack#precio) with the same formula, or [open the dashboard](https://motionforge-gamma.vercel.app/demo/quant/panel.html) with made-up data.
 
 <sub>Python · HAR · Student-t · WebSockets</sub>
 

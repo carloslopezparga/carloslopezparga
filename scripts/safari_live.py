@@ -34,6 +34,7 @@ PAGES = [
     f"{FORGE}/taller/quant-vol-stack#precio",
     f"{FORGE}/workshop/coolevolve#evoluciona",
     f"{FORGE}/demo/job-hunt/report.html",
+    f"{FORGE}/demo/quant/panel.html",
     f"{FORGE}/workshop",
     f"{FORGE}/",
     f"{FORGE}/galeria",
