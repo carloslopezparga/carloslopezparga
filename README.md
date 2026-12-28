@@ -11,18 +11,44 @@
 
 Industrial Engineering student at ETSII-UPM (Madrid) and Tech Operations Intern at PropHero. I look for the manual work in a process and replace it with code, low-code and AI.
 
-**[LinkedIn](https://www.linkedin.com/in/carloslopezparga)** &nbsp;·&nbsp; **[Projects](#projects)** &nbsp;·&nbsp; Open to internships in 2027: AI, automation and data
+**[LinkedIn](https://www.linkedin.com/in/carloslopezparga)** &nbsp;·&nbsp; **[At PropHero](#at-prophero)** &nbsp;·&nbsp; **[Projects](#projects)** &nbsp;·&nbsp; Open to internships in 2027: AI, automation and data
 
 ## Right now
 
-- **Work.** Tech Operations Intern at PropHero since November 2026: the link between Operations and Tech.
+- **Work.** Tech Operations Intern at PropHero since November 2026: the link between Operations and Tech. [Six projects so far](#at-prophero), two of them in production.
 - **Building.** [CoolEvolve](https://github.com/carloslopezparga/coolevolve), my final-year project: an agent that evolves control code for data-centre cooling.
 - **Degree.** Industrial Technologies Engineering, Intelligent Systems and Structures track, graduating in June 2028. *Matrícula de Honor*, the top grade, in Statistics and in Design of Experiments and Regression.
 - **Learning.** Harvard's CS50 courses in Python, SQL and AI.
 
+## At PropHero
+
+PropHero is a property technology company. I sit with the person who runs a process, write down what they need and build the tool, with Claude Code on Next.js, Supabase, Airtable and Google Sheets. The code is private, so this is what changed with each project and where it stands, without company data.
+
+| Project | What changed |
+| --- | --- |
+| **Weekly project report**<br>In production | *Before:* written by hand every week.<br>*Now:* it reads the team's notes, sums them up with AI and sends itself every Monday, unless a person edits or stops it. It also shows what is waiting for renovation, and why. |
+| **Launch readiness**<br>In production | *Before:* a spreadsheet per team.<br>*Now:* one place, updated every morning: what each property still needs before it goes on sale, and whether it will make its date. |
+| **Revenue dashboard**<br>Being validated | *Before:* two spreadsheets, side by side.<br>*Now:* invoices matched one by one with Finance. Each difference becomes an alert for whoever can settle it. |
+| **Revenue by contract**<br>Being validated | *Before:* open the contract and redo the sum.<br>*Now:* the terms, written once as rules, applied to every sale, every hour. |
+| **Leadership brief**<br>Ready, not sending yet | *Before:* an email written by hand from a long sheet.<br>*Now:* rules pick what matters, AI writes it, and every figure is checked against the sheet. |
+| **Partner pipeline**<br>Being validated | *Before:* a sheet you had to know how to read.<br>*Now:* the funnel, the map and the last two weeks at a glance, and who is missing a next step. |
+
+**Also in progress:** the dates of a client document, worked out from the project's own data; a launch checklist read from each project's financial model; and a split of renovation costs that Finance can invoice from.
+
+<details>
+<summary>The decisions behind them</summary>
+
+- **The report does not depend on the AI.** If the model fails, or someone changes a note after it was summed up, the original note goes out.
+- **The tools read; people decide.** They never write in a team's spreadsheet, and what a person sets by hand wins.
+- **When two sources disagree, the tool says so.** It does not pick one: it shows the difference and drafts the question for whoever can answer it.
+- **A gap is a gap.** What nobody has estimated yet is reported as missing. Counting it as zero would give a neat total, and a false one.
+- **Tested like a product.** Launch readiness alone runs over 600 automated tests, and over 100 more in a real browser, before every change.
+
+</details>
+
 ## Projects
 
-Each one is a machine that does what the project does. Orange is what goes in, cyan is what comes out. Five of them [open in 3D](https://motionforge-gamma.vercel.app/workshop): turn them, stop them and click their parts.
+What I build outside work, in the open. Each one is a machine that does what the project does. Orange is what goes in, cyan is what comes out. Five of them [open in 3D](https://motionforge-gamma.vercel.app/workshop): turn them, stop them and click their parts.
 
 <a href="https://github.com/carloslopezparga/coolevolve">
 <picture>
@@ -210,8 +236,8 @@ Prototype of a property record that will not let you sign until every required f
 ## Stack
 
 - **Languages.** Python, TypeScript, SQL
-- **AI and automation.** Claude API, Claude Code, LLM agents, n8n, Telegram bots, GitHub Actions
-- **Web.** Next.js, Astro, Svelte, Tailwind CSS, d3, Vercel
+- **AI and automation.** Claude API, Claude Code, LLM agents, n8n, Airtable, Telegram bots, GitHub Actions
+- **Web.** Next.js, Astro, Svelte, Tailwind CSS, d3, Supabase, Vercel
 - **3D and motion.** three.js, React Three Fiber, GSAP, Remotion, Blender
 - **Data and testing.** SQLite, HAR and Student-t models, pytest, Playwright
 
