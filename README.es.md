@@ -79,6 +79,8 @@ Lo que construyo fuera del trabajo, en abierto. Cada uno es una máquina que hac
 
 Esos cinco tienen además algo que probar en el navegador: [evolucionar un controlador](https://motionforge-gamma.vercel.app/taller/coolevolve#evoluciona), [puntuar una oferta](https://motionforge-gamma.vercel.app/taller/job-hunt-copilot#puntua), [poner precio a un contrato](https://motionforge-gamma.vercel.app/taller/quant-vol-stack#precio), [hacer un vídeo con tu título](https://motionforge-gamma.vercel.app/galeria/revelado#lo-tuyo) o [mover los números de una planta](https://oleacarb.vercel.app/#simulador).
 
+Y cuatro tienen una historia de pocos minutos, en inglés: [una ventaja del +10 % que no existía](https://github.com/carloslopezparga/quant-vol-stack/blob/main/docs/CASE_STUDY.md), [lo que dice una oferta y lo que quiere decir](https://github.com/carloslopezparga/job-hunt-copilot/blob/main/docs/CASE_STUDY.md), [el mismo segundo en todas partes](https://github.com/carloslopezparga/motionforge/blob/main/docs/CASE_STUDY.md) y [una web que dice lo mismo que su memoria](https://github.com/carloslopezparga/oleacarb-project/blob/main/docs/CASE_STUDY.md).
+
 <a href="https://github.com/carloslopezparga/coolevolve/blob/main/README.es.md">
 <picture>
   <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/racks-dark.webp">
