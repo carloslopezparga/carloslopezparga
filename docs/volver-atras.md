@@ -36,6 +36,10 @@ Copia de antes de la tercera ronda, en la rama **`respaldo/2026-12-27-ronda-3`**
 
 Copia de antes de la cuarta ronda, en la rama **`respaldo/2026-12-27-ronda-4`** de cada repositorio: carloslopezparga `52210a6`, coolevolve `76171db`, handover-demo `1d67d49`, job-hunt-copilot `c0e5bfe`, motionforge `b726084`, oleacarb-project `5e1148a` y quant-vol-stack `a839aaa`.
 
+## Quinta ronda, 28-12-2026
+
+Copia de antes de la quinta ronda, en la rama **`respaldo/2026-12-28-ronda-5`** de cada repositorio: carloslopezparga `4bde0a8`, coolevolve `76171db`, handover-demo `1d67d49`, job-hunt-copilot `50a58d2`, motionforge `35fa525`, oleacarb-project `2b630e2` y quant-vol-stack `d4c4af8`.
+
 ## Deshacer un cambio, desde la web
 
 Abre la PR ya fusionada y pulsa **Revert**, abajo. GitHub prepara otra PR que deja el repositorio como estaba antes de esa; fusiónala.
@@ -48,7 +52,7 @@ Con la terminal, dentro del repositorio:
 git fetch origin && git switch main && git pull && git restore --source=origin/respaldo/2026-12-27 --staged --worktree . && git commit -m "Vuelve a la versión del 27-12-2026" && git push
 ```
 
-Para volver solo al principio de la segunda, la tercera o la cuarta ronda, cambia el nombre de la rama por `respaldo/2026-12-27-ronda-2`, `-ronda-3` o `-ronda-4`.
+Para volver solo al principio de una ronda posterior, cambia el nombre de la rama por `respaldo/2026-12-27-ronda-2`, `respaldo/2026-12-27-ronda-3`, `respaldo/2026-12-27-ronda-4` o `respaldo/2026-12-28-ronda-5`.
 
 No borra nada del historial: añade un commit con el contenido de antes, así que también se puede deshacer.
 
