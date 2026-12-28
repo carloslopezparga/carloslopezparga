@@ -51,7 +51,7 @@ The code is private, so this is what changed with each project and where it stan
 **Also in progress:** the dates of a client document, worked out from the project's own data; a launch checklist read from each project's financial model; and a split of renovation costs that Finance can invoice from.
 
 <details>
-<summary>How each one works</summary>
+<summary>How each one works, with a machine for each</summary>
 
 <a href="https://motionforge-gamma.vercel.app/workshop/prophero#2">
 <picture>

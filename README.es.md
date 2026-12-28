@@ -51,7 +51,7 @@ El código es privado, así que aquí está lo que ha cambiado con cada proyecto
 **También en marcha:** las fechas de un documento para clientes, calculadas con los datos del propio proyecto; una lista de comprobación de lanzamiento que se lee del modelo financiero de cada proyecto; y un reparto de los costes de reforma con el que Finanzas puede facturar.
 
 <details>
-<summary>Cómo funciona cada uno</summary>
+<summary>Cómo funciona cada uno, con una máquina para cada uno</summary>
 
 <a href="https://motionforge-gamma.vercel.app/taller/prophero#2">
 <picture>
