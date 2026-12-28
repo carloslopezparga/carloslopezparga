@@ -20,6 +20,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
+      - run: pip install -q numpy pillow       # for the packing of the pictures
       - run: python -m unittest discover -s tests
       - run: python scripts/check_readme.py .
 

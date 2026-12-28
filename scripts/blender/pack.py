@@ -72,25 +72,31 @@ def steady(frames: np.ndarray, limit: int = 6) -> np.ndarray:
     return out
 
 
-def feather(frames: np.ndarray, share: float = 0.03) -> np.ndarray:
-    """Let the shadow die before the border of the picture: no box around the set. Only where there is
-    nothing but shadow: the fade stops short of the first solid pixel on each side."""
+def feather(frames: np.ndarray, share: float = 0.03, shadow: float = 0.14) -> np.ndarray:
+    """Let the shadow die before the border of the picture: no box around the set. Where there is nothing but
+    shadow it has a long way to do it; the solid parts keep whole, and their own fade stops short of them."""
     h, w = frames.shape[1:3]
     solid = frames[..., 3].max(axis=0) > 150
     ys, xs = np.flatnonzero(solid.any(axis=1)), np.flatnonzero(solid.any(axis=0))
     room = [ys[0], h - 1 - ys[-1], xs[0], w - 1 - xs[-1]]
-    top, bottom, left, right = (max(1, min(round(w * share), r - 2)) for r in room)
 
     def ramp(n, first, last):
         d = np.minimum(np.arange(n) / first, np.arange(n)[::-1] / last).clip(0, 1)
         return d * d * (3 - 2 * d)
 
-    mask = np.minimum.outer(ramp(h, top, bottom), ramp(w, left, right))
-    # the faintest tail of the shadow goes to nothing smoothly, so its limit never shows
-    a = (frames[..., 3] * mask - 5).clip(0) * (255 / 250)
+    def mask(sides):
+        top, bottom, left, right = (max(1, side) for side in sides)
+        return np.minimum.outer(ramp(h, top, bottom), ramp(w, left, right)).astype(np.float32)
+
+    near = mask([min(round(w * share), r - 2) for r in room])
+    far = mask([round(w * shadow)] * 4)
     out = frames.copy()
-    out[..., 3] = np.rint(a).astype(np.uint8)
-    out[out[..., 3] == 0] = 0
+    for frame in out:                                           # one by one: all together they do not fit in memory
+        alpha = frame[..., 3].astype(np.float32)
+        body = ((alpha - 130) / 90).clip(0, 1)                  # 0 is shadow, 1 is a thing
+        # the faintest tail of the shadow goes to nothing smoothly, so its limit never shows
+        frame[..., 3] = np.rint((alpha * (far + (near - far) * body) - 5).clip(0) * (255 / 250)).astype(np.uint8)
+        frame[frame[..., 3] == 0] = 0
     return out
 
 
