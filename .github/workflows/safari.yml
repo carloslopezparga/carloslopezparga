@@ -1,32 +1,50 @@
-name: Safari test
+name: Safari
+
+# Do the 3D loops move on an iPhone and on a Mac? Real Safari, with controls: see scripts/safari/test.py
 on:
-  push:
-    branches: ["claude/prueba-avif"]
+  pull_request:
+    paths: ["assets/taller/**", "scripts/safari/**", ".github/workflows/safari.yml"]
+  schedule:
+    - cron: "41 4 2 * *"      # once a month: Safari changes on its own
+  workflow_dispatch:
+
 permissions:
   contents: read
+
+concurrency:
+  group: safari-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  safari:
+  test:
+    name: ${{ matrix.where }} (${{ matrix.os }})
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-15-intel, macos-latest]
+        include:
+          # not on macos-latest: its Mac has no graphics card and Safari leaves every page blank
+          - { where: iphone, os: macos-15-intel }
+          - { where: mac, os: macos-15-intel }
+          - { where: mac, os: macos-26-intel }
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 15
+    timeout-minutes: 120
     steps:
-      - uses: actions/checkout@v4
-      - name: Apple's decoder (the one Safari uses)
+      - uses: actions/checkout@v5
+      # A change here cannot stop the loops of the other repositories: they are looked at once a month, and by hand.
+      # With them the iPhone takes an hour and a half; without them, about half an hour.
+      - name: The other repositories
+        if: github.event_name != 'pull_request'
         run: |
-          mkdir -p shots; sw_vers
-          swiftc -O t/check.swift -o /tmp/check && /tmp/check ${{ matrix.os }} t/ctl.webp t/opaque.avif t/new-dark.avif t/new-light.avif t/sorter-light.avif
-      - name: Safari itself
+          git clone -q --depth 1 -b claude/ronda-7-loops "https://github.com/${{ github.repository_owner }}/quant-vol-stack" other/quant-vol-stack
+      - name: Test
         run: |
-          python3 -m venv /tmp/v && /tmp/v/bin/pip install -q selenium
-          sudo safaridriver --enable
-          python3 -m http.server 8123 >/dev/null 2>&1 &
-          sleep 2
-          /tmp/v/bin/python t/run.py ${{ matrix.os }}
+          python3 -m venv /tmp/v && /tmp/v/bin/pip install -q pillow selenium
+          if [ "${{ matrix.where }}" = mac ]; then sudo safaridriver --enable; fi
+          /tmp/v/bin/python scripts/safari/test.py ${{ matrix.where }} "https://github.com/${{ github.repository }}/blob/${{ github.event.pull_request.head.sha || github.sha }}/README.md"
       - if: always()
-        uses: actions/upload-artifact@v4
+        run: cat out-safari/report.md >> "$GITHUB_STEP_SUMMARY" || true
+      - if: always()
+        uses: actions/upload-artifact@v6
         with:
-          name: shots-${{ matrix.os }}
-          path: shots
+          name: ${{ matrix.where }}-${{ matrix.os }}
+          path: out-safari

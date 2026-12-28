@@ -1,0 +1,50 @@
+name: Safari, live sites
+
+# Do the sites open, draw and move on an iPhone and on a Mac? Real Safari: see scripts/safari_live.py
+on:
+  pull_request:
+    paths: ["scripts/safari_live.py", "scripts/safari/read.swift", ".github/workflows/safari-live.yml"]
+  schedule:
+    - cron: "23 5 3 * *"      # once a month: Safari changes on its own
+  workflow_dispatch:
+    inputs:
+      pages:
+        description: Addresses to open instead of the usual ones, separated by spaces
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: safari-live-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  live:
+    name: ${{ matrix.where }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { where: iphone, os: macos-15 }
+          - { where: mac, os: macos-15-intel }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - name: Test
+        env:
+          PAGES: ${{ inputs.pages }}
+        run: |
+          python3 -m venv /tmp/v && /tmp/v/bin/pip install -q pillow selenium
+          if [ "${{ matrix.where }}" = mac ]; then sudo safaridriver --enable; fi
+          /tmp/v/bin/python scripts/safari_live.py ${{ matrix.where }} $PAGES
+      - if: always()
+        run: cat out-safari/report.md >> "$GITHUB_STEP_SUMMARY" || true
+      - if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: live-${{ matrix.where }}
+          path: |
+            out-safari/*.png
+            out-safari/report.md

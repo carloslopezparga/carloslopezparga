@@ -1,8 +1,291 @@
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="t/line-dark-still.webp">
-  <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="t/line-dark.avif">
-  <source type="image/avif" srcset="t/line-dark.avif">
-  <img src="t/line-dark.webp" width="100%" alt="prueba">
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/line-dark.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/line-light.webp">
+  <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/line-dark.avif">
+  <source type="image/avif" srcset="assets/taller/line-light.avif">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/taller/line-dark.webp">
+  <img src="assets/taller/line-light.webp" width="100%" alt="Carlos López Parga, in 3D letters, in front of a small production line: loose orange pieces go into a machine, equal cyan cubes come out, and a robot arm stacks them.">
 </picture>
 
-plain avif: <img src="t/line-dark.avif" width="400">
+### I turn manual operations into automated systems.
+
+Industrial Engineering student at ETSII-UPM (Madrid) and Tech Operations Intern at PropHero. I look for the manual work in a process and replace it with code, low-code and AI.
+
+**[LinkedIn](https://www.linkedin.com/in/carloslopezparga)** &nbsp;·&nbsp; **[At PropHero](#at-prophero)** &nbsp;·&nbsp; **[Projects](#projects)** &nbsp;·&nbsp; **[En español](README.es.md)** &nbsp;·&nbsp; Open to internships in 2027: AI, automation and data
+
+## Right now
+
+- **Work.** Tech Operations Intern at PropHero since November 2026: the link between Operations and Tech. [Six projects so far](#at-prophero), two of them in production.
+- **Building.** [CoolEvolve](https://github.com/carloslopezparga/coolevolve), my final-year project: an agent that evolves control code for data-centre cooling.
+- **Degree.** Industrial Technologies Engineering, Intelligent Systems and Structures track, graduating in June 2028. *Matrícula de Honor*, the top grade, in Statistics and in Design of Experiments and Regression.
+- **Learning.** Harvard's CS50 courses in Python, SQL and AI.
+
+## At PropHero
+
+<a href="https://motionforge-gamma.vercel.app/workshop/prophero">
+<picture>
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/sheets-dark.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/sheets-light.webp">
+  <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/sheets-dark.avif">
+  <source type="image/avif" srcset="assets/taller/sheets-light.avif">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/taller/sheets-dark.webp">
+  <img align="right" src="assets/taller/sheets-light.webp" width="440" alt="Three spreadsheets stand on the left; one by one, their orange cells fly to a screen on the right and turn cyan, each in its row. One row stays orange until a pointer clicks on it.">
+</picture>
+</a>
+
+PropHero is a property technology company. I sit with the person who runs a process, write down what they need and build the tool, with Claude Code on Next.js, Supabase, Airtable and Google Sheets.
+
+The code is private, so this is what changed with each project and where it stands, without company data. [Open it in 3D](https://motionforge-gamma.vercel.app/workshop/prophero): each row of the screen is a project.
+
+<br clear="all">
+
+| Project | What changed |
+| --- | --- |
+| **Weekly project report**<br>In production | *Before:* written by hand every week.<br>*Now:* it reads the team's notes, sums them up with AI and sends itself every Monday. A person can edit it or stop it first. It also shows what is waiting for renovation, and why. |
+| **Launch readiness**<br>In production | *Before:* a spreadsheet per team.<br>*Now:* one place, updated every morning: what each property still needs before it goes on sale, and whether it will make its date. |
+| **Revenue dashboard**<br>Being validated | *Before:* two spreadsheets, side by side.<br>*Now:* invoices matched one by one with Finance. Each difference becomes an alert for whoever can settle it. |
+| **Revenue by contract**<br>Being validated | *Before:* open the contract and redo the sum.<br>*Now:* the terms, written once as rules, applied to every sale, every hour. |
+| **Leadership brief**<br>Ready, not sending yet | *Before:* an email written by hand from a long sheet.<br>*Now:* rules pick what matters, AI writes it, and every figure is checked against the sheet. |
+| **Partner pipeline**<br>Being validated | *Before:* a sheet you had to know how to read.<br>*Now:* the funnel, the map and the last two weeks at a glance, and which contacts have no next step. |
+
+**Also in progress:** the dates of a client document, worked out from the project's own data; a launch checklist read from each project's financial model; and a split of renovation costs that Finance can invoice from.
+
+<details>
+<summary>How each one works</summary>
+
+- **Weekly project report.** A person confirms which projects are in. The tool reminds on Slack whoever has not updated theirs and turns each note into one or two sentences. The draft can be edited until it leaves, on Monday, from the account of whoever signs it.
+- **Launch readiness.** Every morning it reads the database and each team's sheet, counts what is left, flags what is running late and compares the promised date with the real one. Hover over a figure and it says how it was worked out.
+- **Revenue dashboard.** It reads the master sheet every hour and Finance's collections every day, and matches them invoice by invoice, not by totals. An alert closes itself once both agree.
+- **Revenue by contract.** Each term is a rule, applied sale by sale. The result sits next to the figures of the database and of the team, and you see which term a difference comes from.
+- **Leadership brief.** It compares the new update with the last one and puts first what has a close date and money at stake. A person reviews it on screen before it goes anywhere.
+- **Partner pipeline.** One definition for each stage, how many contacts are in it, overall and by area, and a summary of the fortnight ready to paste into an email. It contacts nobody.
+
+</details>
+
+<details>
+<summary>The decisions behind them</summary>
+
+- **The report does not depend on the AI.** If the model fails, or someone changes a note after it was summed up, the original note goes out.
+- **The tools read; people decide.** They never write in a team's spreadsheet, and what a person sets by hand wins.
+- **When two sources disagree, the tool says so.** It does not pick one: it shows the difference and drafts the question for whoever can answer it.
+- **A gap is a gap.** What nobody has estimated yet is reported as missing. Counting it as zero would give a neat total, and a false one.
+- **Tested like a product.** Launch readiness alone runs over 600 automated tests, and over 100 more in a real browser, before every change.
+
+</details>
+
+## Projects
+
+What I build outside work, in the open. Each one is a machine that does what the project does. Orange is what goes in, cyan is what comes out. Five of them [open in 3D](https://motionforge-gamma.vercel.app/workshop): turn them, stop them and click their parts.
+
+Those five also have something to try in your browser: [evolve a controller](https://motionforge-gamma.vercel.app/workshop/coolevolve#evoluciona), [score a job posting](https://motionforge-gamma.vercel.app/workshop/job-hunt-copilot#puntua), [price a contract](https://motionforge-gamma.vercel.app/workshop/quant-vol-stack#precio), [make a video with your own title](https://motionforge-gamma.vercel.app/gallery/revelado#lo-tuyo) or [move the numbers of a plant](https://oleacarb.vercel.app/en#simulador).
+
+And four have a story of a few minutes: [an edge of +10% that was not there](https://github.com/carloslopezparga/quant-vol-stack/blob/main/docs/CASE_STUDY.md), [what a job posting says and what it means](https://github.com/carloslopezparga/job-hunt-copilot/blob/main/docs/CASE_STUDY.md), [the same second, everywhere](https://github.com/carloslopezparga/motionforge/blob/main/docs/CASE_STUDY.md) and [a website that agrees with its report](https://github.com/carloslopezparga/oleacarb-project/blob/main/docs/CASE_STUDY.md).
+
+<a href="https://github.com/carloslopezparga/coolevolve">
+<picture>
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/racks-dark.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/racks-light.webp">
+  <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/racks-dark.avif">
+  <source type="image/avif" srcset="assets/taller/racks-light.avif">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/taller/racks-dark.webp">
+  <img align="right" src="assets/taller/racks-light.webp" width="440" alt="A small data hall: cyan beads of cold air run along the floor into the server racks and come out orange, up to the fans of the cooling unit; in front, a page of controller code.">
+</picture>
+</a>
+
+### [CoolEvolve](https://github.com/carloslopezparga/coolevolve) &nbsp;·&nbsp; [in 3D](https://motionforge-gamma.vercel.app/workshop/coolevolve)
+
+An AI agent that writes, tests and evolves controllers as readable code. First mission: cooling data centres. Final-year project, in phase F0: the design and the site are done, the engine is next. Until then, [evolve a toy one](https://motionforge-gamma.vercel.app/workshop/coolevolve#evoluciona) in your browser.
+
+<sub>Python · LLMs · Sinergym + EnergyPlus</sub>
+
+<br clear="all">
+
+<details>
+<summary>How it works, and what could go wrong</summary>
+
+- **The loop.** An LLM proposes controllers as plain Python, a simulator runs the data centre with each one, and the best breed the next generation.
+- **What comes out** is a short program that an engineer can read and audit, not a network that nobody can.
+- **What could go wrong** is the score, because the agent will exploit whatever it measures. In the toy version, take the temperature limit away and the winner leaves the servers at 35 °C.
+- **Where it is.** The design is [written](https://github.com/carloslopezparga/coolevolve/blob/main/docs/PROJECT.en.md), with its risks and sources. There are no results yet.
+
+</details>
+
+<a href="https://github.com/carloslopezparga/job-hunt-copilot">
+<picture>
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/sorter-dark.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/sorter-light.webp">
+  <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/sorter-dark.avif">
+  <source type="image/avif" srcset="assets/taller/sorter-light.avif">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/taller/sorter-dark.webp">
+  <img align="left" src="assets/taller/sorter-light.webp" width="440" alt="Job postings leave a cabinet with three drawers, ride a rail through a scanning ring, and only the good match reaches the drafts tray; the others drop into an orange bin.">
+</picture>
+</a>
+
+### [Job Hunt Copilot](https://github.com/carloslopezparga/job-hunt-copilot) &nbsp;·&nbsp; [in 3D](https://motionforge-gamma.vercel.app/workshop/job-hunt-copilot)
+
+Reads public job boards (Greenhouse, Lever, Ashby), scores every posting against your profile and drafts the application. It never applies on its own. This is [a report it writes](https://motionforge-gamma.vercel.app/demo/job-hunt/report.html).
+
+<sub>Python · SQLite · Telegram bot · pytest</sub>
+
+<br clear="all">
+
+<details>
+<summary>How a posting gets its score</summary>
+
+- **Seven criteria add up to 100:** role, contract, place, skills, sector, dates, and remote or on site. The place then weighs on the total.
+- **Some facts end it.** A language you do not speak, or an internship on site in the middle of the course, and it never goes above 40.
+- **Every score says why,** in one line. The rules are tested on real postings as well as on made-up ones, and you can [try them](https://motionforge-gamma.vercel.app/workshop/job-hunt-copilot#puntua) on one of yours.
+- **The hard part is reading.** *Remote* may not be remote from here, and *French* may be a plus: [what a posting says and what it means](https://github.com/carloslopezparga/job-hunt-copilot/blob/main/docs/CASE_STUDY.md).
+- **The drafts only use facts you wrote.** An LLM may rephrase them, and a guard throws away any text that adds a number, a name or a link.
+
+</details>
+
+<a href="https://github.com/carloslopezparga/quant-vol-stack">
+<picture>
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/slices-dark.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/slices-light.webp">
+  <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/slices-dark.avif">
+  <source type="image/avif" srcset="assets/taller/slices-light.avif">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/taller/slices-dark.webp">
+  <img align="right" src="assets/taller/slices-light.webp" width="440" alt="Twelve translucent sheets in a row, each one a Student-t density: tall and narrow at 3 minutes, low and wide at 14, split at the price to beat into a cyan half (Up) and an orange half (Down).">
+</picture>
+</a>
+
+### [Quant Vol Stack](https://github.com/carloslopezparga/quant-vol-stack) &nbsp;·&nbsp; [in 3D](https://motionforge-gamma.vercel.app/workshop/quant-vol-stack)
+
+Prices Polymarket's 5- and 15-minute Up/Down markets with HAR volatility and a Student-t. Paper trading only. The sculpture is the fitted model: one sheet per horizon, from 3 to 14 minutes. You can [price one yourself](https://motionforge-gamma.vercel.app/workshop/quant-vol-stack#precio) with the same formula, or [open the dashboard](https://motionforge-gamma.vercel.app/demo/quant/panel.html) with made-up data.
+
+<sub>Python · HAR · Student-t · WebSockets</sub>
+
+<br clear="all">
+
+<details>
+<summary>What it gets right, and what it does not</summary>
+
+- **The probabilities are good.** In 1.51 million decisions it had not seen, their log loss is 6–7% better than the naive model's, and better in [each of the 20 months](https://motionforge-gamma.vercel.app/workshop/quant-vol-stack#backtest), which you can go through one by one.
+- **They do not beat the market.** The best rule of a study made +10% per dollar; with nothing changed, seven new days gave zero. [How I found out](https://github.com/carloslopezparga/quant-vol-stack/blob/main/docs/CASE_STUDY.md).
+- **The simulator** trades made-up money against the live order book, fees included.
+
+</details>
+
+<a href="https://github.com/carloslopezparga/motionforge">
+<picture>
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/forge-dark.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/forge-light.webp">
+  <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/forge-dark.avif">
+  <source type="image/avif" srcset="assets/taller/forge-light.avif">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/taller/forge-dark.webp">
+  <img align="left" src="assets/taller/forge-light.webp" width="440" alt="A faceted orange core turns inside two rings; a browser window and a phone show the same object at the same instant, driven by one playhead on a timeline.">
+</picture>
+</a>
+
+### [MotionForge](https://github.com/carloslopezparga/motionforge) &nbsp;·&nbsp; [live gallery](https://motionforge-gamma.vercel.app/gallery) &nbsp;·&nbsp; [in 3D](https://motionforge-gamma.vercel.app/workshop/motionforge)
+
+Open-source template for 3D motion graphics: animate a scene once, with one timeline, and get both the web page and the video.
+
+<sub>TypeScript · React Three Fiber · GSAP · Remotion</sub>
+
+<br clear="all">
+
+<details>
+<summary>One timeline, two outputs: how</summary>
+
+- **A scene is drawn in its final pose** and does not move. One function puts all the motion on a GSAP timeline.
+- **The web plays that timeline.** The video asks it for every frame, one by one, so the same second is the same picture everywhere. [What that takes](https://github.com/carloslopezparga/motionforge/blob/main/docs/CASE_STUDY.md).
+- **Seven formats and twenty templates** to start from. In a video with a voice, every beat falls on its word.
+- **Try it:** [write your own title](https://motionforge-gamma.vercel.app/gallery/revelado#lo-tuyo) and your browser makes the video for you, or [open the timeline](https://motionforge-gamma.vercel.app/gallery/datos#timeline) of one of them and drag it.
+
+</details>
+
+<a href="https://github.com/carloslopezparga/oleacarb-project">
+<picture>
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/kiln-dark.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/kiln-light.webp">
+  <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/kiln-dark.avif">
+  <source type="image/avif" srcset="assets/taller/kiln-light.avif">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/taller/kiln-dark.webp">
+  <img align="right" src="assets/taller/kiln-light.webp" width="440" alt="Olive pits climb a belt into a rotary kiln with glowing orange bands, black carbon falls into a tray, and next to it a battery charges in cyan.">
+</picture>
+</a>
+
+### [Oleacarb](https://github.com/carloslopezparga/oleacarb-project) &nbsp;·&nbsp; [live site](https://oleacarb.vercel.app/en) &nbsp;·&nbsp; [in 3D](https://motionforge-gamma.vercel.app/workshop/oleacarb)
+
+University team project: a plant that turns olive pits into hard carbon for sodium-ion batteries. The site has a live process diagram, a 3D plant and a Monte Carlo of its economics.
+
+<sub>Astro · Svelte · d3 · three.js</sub>
+
+<br clear="all">
+
+<details>
+<summary>The plant in numbers</summary>
+
+- **In and out.** 24,157 tonnes of olive pits a year become 4,071 of hard carbon.
+- **The money.** €71 million to build it (±30%). It breaks even if the hard carbon sells at €6.30 a kilo.
+- **The risk.** In the Monte Carlo, 79% of the futures end with a positive net present value.
+- **Move the numbers yourself** in [the simulator](https://oleacarb.vercel.app/en#simulador). Its results are tested against the model of the team's report: [how, and how closely](https://github.com/carloslopezparga/oleacarb-project/blob/main/docs/CASE_STUDY.md).
+
+</details>
+
+<a href="https://github.com/carloslopezparga/portfolio">
+<picture>
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/network-dark.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/network-light.webp">
+  <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/network-dark.avif">
+  <source type="image/avif" srcset="assets/taller/network-light.avif">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/taller/network-dark.webp">
+  <img align="left" src="assets/taller/network-light.webp" width="440" alt="A neural network built as a desk instrument: pulses of light cross four layers of beads, from cyan to orange.">
+</picture>
+</a>
+
+### [Portfolio](https://github.com/carloslopezparga/portfolio)
+
+My bilingual site, in progress: a neural network in 3D and an AI agent that answers questions about my work.
+
+<sub>Next.js · three.js · Claude API</sub>
+
+<br clear="all">
+
+<a href="https://github.com/carloslopezparga/handover-demo">
+<picture>
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/record-dark.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/record-light.webp">
+  <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/record-dark.avif">
+  <source type="image/avif" srcset="assets/taller/record-light.avif">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/taller/record-dark.webp">
+  <img align="right" src="assets/taller/record-light.webp" width="440" alt="A house, a board where five fields fill in one by one, and a barrier that only opens for the folder when all five are there.">
+</picture>
+</a>
+
+### [Handover demo](https://github.com/carloslopezparga/handover-demo) &nbsp;·&nbsp; [live demo](https://handover-demo.vercel.app)
+
+Prototype of a property record that will not let you sign until every required field is in, and then writes the handover by itself. Fictional data.
+
+<sub>Next.js · TypeScript · Tailwind CSS</sub>
+
+<br clear="all">
+
+<details>
+<summary>Six more, without a public repository</summary>
+
+| Project | What it does |
+| --- | --- |
+| **Event payouts**<br>Classy Night Society | An Excel and VBA system that settles what each artist, venue and staff member is owed, on their own terms. The payment cycle became 80% shorter. |
+| **3D office**<br>Half built | A miniature office where each desk is a project and each character a coding agent, live. The one waiting for an answer stands out. |
+| **Email summary**<br>First version | My first n8n workflow: it collects the day's email, hands it to Claude and leaves one summary in the inbox. It never replies for me. |
+| **Arbitrage detector**<br>Prototype | Reads live odds on several platforms and sends a Telegram alert when the right split would win whatever the result. |
+| **CS50 AI**<br>Course finished | Harvard's projects: a network that reads traffic signs, a Nim player that learns against itself, Bayesian networks, search, and a look at what BERT pays attention to. |
+| **A part in 316L steel**<br>ETSII-UPM | The full process to machine it, in four phases, with drawings and a workbook that works out times and cost. |
+
+</details>
+
+## Stack
+
+- **Languages.** Python, TypeScript, SQL
+- **AI and automation.** Claude API, Claude Code, LLM agents, n8n, Airtable, Telegram bots, GitHub Actions
+- **Web.** Next.js, Astro, Svelte, Tailwind CSS, d3, Supabase, Vercel
+- **3D and motion.** three.js, React Three Fiber, GSAP, Remotion, Blender
+- **Data and testing.** SQLite, HAR and Student-t models, pytest, Playwright
+
+---
+
+<sub>The machines are 3D scenes written in Python and path-traced with Blender on GitHub Actions: [how they are made](scripts/blender/README.md), or [step by step](https://motionforge-gamma.vercel.app/workshop/making-of) with one in front of you. They follow your theme, and stay still if you prefer reduced motion.</sub>

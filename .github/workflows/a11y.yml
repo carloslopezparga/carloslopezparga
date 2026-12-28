@@ -1,0 +1,55 @@
+name: Accessibility (shared)
+
+# Builds a site, starts it and looks at it with scripts/a11y.mjs. In another repository:
+#   jobs:
+#     a11y:
+#       uses: carloslopezparga/carloslopezparga/.github/workflows/a11y.yml@main
+#       with:
+#         paths: / /other-page
+on:
+  workflow_call:
+    inputs:
+      paths:
+        description: Pages to look at, separated by spaces
+        type: string
+        default: /
+      folder:
+        description: Folder of the site inside the repository
+        type: string
+        default: .
+      start:
+        description: Command that serves the build on port 3000
+        type: string
+        default: npm start
+
+permissions:
+  contents: read
+
+jobs:
+  a11y:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+        with:
+          repository: carloslopezparga/carloslopezparga
+          path: .tools
+          sparse-checkout: scripts
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ${{ inputs.folder }}/package-lock.json
+      - name: Build
+        working-directory: ${{ inputs.folder }}
+        run: npm ci && npm run build
+      - name: Look at it
+        env:
+          START: ${{ inputs.start }}
+          PAGES: ${{ inputs.paths }}
+        run: |
+          (cd .tools/scripts && npm init -y >/dev/null && npm i --no-save axe-core@4 playwright-core@1 >/dev/null)
+          (cd "${{ inputs.folder }}" && bash -c "$START" >/tmp/site.log 2>&1 &)
+          for _ in $(seq 30); do curl -sf -o /dev/null http://localhost:3000/ && break; sleep 1; done
+          node .tools/scripts/a11y.mjs http://localhost:3000 $PAGES || { cat /tmp/site.log; exit 1; }

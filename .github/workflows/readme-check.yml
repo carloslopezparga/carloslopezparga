@@ -1,0 +1,64 @@
+name: README check
+
+# Files, links, weight of the images and basic accessibility, here and in the pinned repositories.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 5 1 * *"   # first day of each month: links die on their own
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: python -m unittest discover -s tests
+      - run: python scripts/check_readme.py .
+
+  pinned:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        repo: [coolevolve, job-hunt-copilot, quant-vol-stack, motionforge, oleacarb-project, handover-demo]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+        with:
+          repository: carloslopezparga/${{ matrix.repo }}
+          path: other/${{ matrix.repo }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: python scripts/check_readme.py "other/${{ matrix.repo }}"
+
+  dependencies:
+    name: critical advisories (${{ matrix.repo }})
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { repo: coolevolve, folder: web }
+          - { repo: handover-demo, folder: . }
+          - { repo: motionforge, folder: . }
+          - { repo: oleacarb-project, folder: . }
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          repository: carloslopezparga/${{ matrix.repo }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm audit --package-lock-only --omit=dev --audit-level=critical
+        working-directory: ${{ matrix.folder }}

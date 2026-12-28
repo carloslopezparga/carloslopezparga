@@ -1,0 +1,30 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>loops</title>
+<!-- A grid that measure.py can find in a screenshot: 8 px of magenta on top, then rows of 64 px, two per row. -->
+<style>
+  :root { color-scheme: light }
+  html, body { margin: 0; background: #fff }
+  #top { height: 8px; background: #f0f }
+  #grid { display: grid; grid-template-columns: 1fr 1fr }
+  #grid > * { height: 64px; display: block; overflow: hidden }
+  #grid img { width: 100%; height: 64px; object-fit: contain; display: block }
+</style>
+<div id="top"></div>
+<div id="grid"></div>
+<script>
+  // ?files=a,b,c      each file in its cell, as is
+  // ?picture=a,b,c    each scene through the same <picture> as the README, which has to obey the system
+  const q = new URLSearchParams(location.search), grid = document.getElementById("grid")
+  for (const f of (q.get("files") || "").split(",").filter(Boolean))
+    grid.insertAdjacentHTML("beforeend", `<div><img src="/${f}" alt=""></div>`)
+  for (const s of (q.get("picture") || "").split(",").filter(Boolean))
+    grid.insertAdjacentHTML("beforeend", `<picture>
+      <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="/${s}-dark.webp">
+      <source media="(prefers-reduced-motion: reduce)" srcset="/${s}-light.webp">
+      <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="/${s}-dark.avif">
+      <source type="image/avif" srcset="/${s}-light.avif">
+      <source media="(prefers-color-scheme: dark)" srcset="/${s}-dark.webp">
+      <img src="/${s}-light.webp" alt=""></picture>`)
+</script>

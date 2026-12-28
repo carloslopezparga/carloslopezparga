@@ -1,0 +1,68 @@
+name: README (shared)
+
+# The same check for every repository. In another one:
+#   jobs:
+#     readme:
+#       uses: carloslopezparga/carloslopezparga/.github/workflows/readme.yml@main
+# If the repository has a website, its own pages are looked for in a build of this very change:
+#       with:
+#         site: https://my-site.example
+on:
+  workflow_call:
+    inputs:
+      site:
+        description: Address of the project's website, without the final slash
+        type: string
+        default: ""
+      folder:
+        description: Folder of the site inside the repository
+        type: string
+        default: .
+      start:
+        description: Command that serves the build on port 3000
+        type: string
+        default: npm start
+      mirror:
+        description: README.md and README.es.md have to say the same, piece by piece and figure by figure
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  readme:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: repo/${{ github.event.repository.name }}
+      - uses: actions/checkout@v5
+        with:
+          repository: carloslopezparga/carloslopezparga
+          path: tools
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v5
+        if: inputs.site != ''
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: repo/**/package-lock.json
+      - name: Build and start the website
+        if: inputs.site != ''
+        working-directory: repo/${{ github.event.repository.name }}/${{ inputs.folder }}
+        env:
+          START: ${{ inputs.start }}
+        run: |
+          npm ci && npm run build
+          (bash -c "$START" >/tmp/site.log 2>&1 &)
+          for _ in $(seq 30); do curl -sf -o /dev/null http://localhost:3000/ && exit 0; sleep 1; done
+          cat /tmp/site.log; exit 1
+      - name: Check
+        env:
+          SITE: ${{ inputs.site }}
+          MIRROR: ${{ inputs.mirror && 'yes' || '' }}
+        run: python tools/scripts/check_readme.py "repo/${{ github.event.repository.name }}" ${SITE:+--own "$SITE=http://localhost:3000"} ${MIRROR:+--mirror}
