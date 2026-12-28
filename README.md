@@ -22,7 +22,20 @@ Industrial Engineering student at ETSII-UPM (Madrid) and Tech Operations Intern 
 
 ## At PropHero
 
-PropHero is a property technology company. I sit with the person who runs a process, write down what they need and build the tool, with Claude Code on Next.js, Supabase, Airtable and Google Sheets. The code is private, so this is what changed with each project and where it stands, without company data.
+<picture>
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/sheets-dark.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/sheets-light.webp">
+  <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/sheets-dark.avif">
+  <source type="image/avif" srcset="assets/taller/sheets-light.avif">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/taller/sheets-dark.webp">
+  <img align="right" src="assets/taller/sheets-light.webp" width="440" alt="Three spreadsheets stand on the left; one by one, their orange cells fly to a screen on the right and turn cyan, each in its row. One row stays orange until a pointer clicks on it.">
+</picture>
+
+PropHero is a property technology company. I sit with the person who runs a process, write down what they need and build the tool, with Claude Code on Next.js, Supabase, Airtable and Google Sheets.
+
+The code is private, so this is what changed with each project and where it stands, without company data.
+
+<br clear="all">
 
 | Project | What changed |
 | --- | --- |
@@ -235,6 +248,19 @@ Prototype of a property record that will not let you sign until every required f
 
 <br clear="all">
 
+<details>
+<summary>Six more, without a public repository</summary>
+
+| Project | What it does |
+| --- | --- |
+| **Event payouts**<br>Classy Night Society | An Excel and VBA system that settles what each artist, venue and staff member is owed, on their own terms. The payment cycle became 80 % shorter. |
+| **3D office**<br>Half built | A miniature office where each desk is a project and each character a coding agent, live. The one waiting for an answer stands out. |
+| **Email summary**<br>First version | My first n8n workflow: it collects the day's email, hands it to Claude and leaves one summary in the inbox. It never replies for me. |
+| **Arbitrage detector**<br>Prototype | Reads the odds of several platforms, live, and sends a Telegram alert when the best ones add up to less than 100 %. |
+| **CS50 AI**<br>Course finished | Harvard's projects: a network that reads traffic signs, a Nim player that learns against itself, Bayesian networks, search, and what BERT looks at. |
+| **A part in 316L steel**<br>ETSII-UPM | The full process to machine it, in four phases, with drawings and a workbook that works out times and cost. |
+
+</details>
 
 ## Stack
 
