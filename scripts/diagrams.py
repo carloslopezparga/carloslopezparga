@@ -114,6 +114,19 @@ SPANISH = {
         "Done": "Hecho", "no": "no", "yes": "sí", "accept": "acepta", "return": "devuelve",
         "return, with a reason": "devuelve, con el motivo",
     },
+    "job-hunt-copilot": {
+        "": "", "Job boards": "Portales", "Greenhouse, Lever, Ashby": "Greenhouse, Lever, Ashby", "Tracker": "Registro",
+        "SQLite": "SQLite", "Score": "Nota", "0 to 100, and why": "de 0 a 100, y por qué", "0 to 100": "0 a 100",
+        "Drafts": "Borradores", "CV, letter, note": "CV, carta y mensaje", "You": "Tú",
+        "review, decide, apply": "revisas y envías", "status and follow-ups": "estado y seguimientos",
+        "status": "estado",
+    },
+    "motionforge": {
+        "": "", "Scene": "Escena", "its final pose, still": "en su pose final, quieta", "Builder": "Builder",
+        "all the motion, on a timeline": "todo el movimiento, en una línea de tiempo", "Web": "Web",
+        "GSAP plays the timeline": "GSAP recorre la línea", "GSAP plays it": "GSAP la recorre", "Video": "Vídeo",
+        "Remotion asks for each frame": "Remotion pide cada fotograma", "Remotion, by frame": "Remotion, a fotogramas",
+    },
 }
 
 
