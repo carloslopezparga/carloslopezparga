@@ -87,11 +87,12 @@ And its three states, with the frames you have just drawn:
 python stages.py line
 python pack.py line \
   --frames ../../out/stages \
-  --name stages --width 960
+  --name stages \
+  --width 960 --quality 56
 ```
 
-`pack.py` reduces the projects to 960 px, twice the size they are shown at, and leaves the hero at 1600. A scene can ask for less with a `WIDTH` of its own. For the banner of a
-repository, which fills the page, ask for the full size: `--width 1600 --quality 74`.
+`pack.py` reduces the projects to 880 px, twice the size they are shown at, and leaves the hero at 1600. A scene can ask for less with a `WIDTH` of its own. For the banner of a
+repository, which fills the page, ask for the full size: `--width 1600 --quality 62`.
 
 ## The same machines, live
 

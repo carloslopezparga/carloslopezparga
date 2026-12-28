@@ -26,7 +26,7 @@ from PIL import Image
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 # github.com is #0D1117 and #FFFFFF; the dark one goes in one step off so that it comes out right after encoding
-HEROES = {"line", "forward", "campus"}      # they fill the page; the rest are shown at 440 px, so 960 is plenty
+HEROES = {"line", "forward", "campus"}      # they fill the page; the rest are shown at 440 px, half of 880
 PAGE = {"dark": (13, 16, 23), "light": (255, 255, 255)}
 
 
@@ -115,14 +115,14 @@ def main() -> None:
     ap.add_argument("scene")
     ap.add_argument("--frames", type=Path, default=ROOT / "out")
     ap.add_argument("--dest", type=Path, default=ROOT / "assets" / "taller")
-    ap.add_argument("--width", type=int, help="reduce to this width (default: the WIDTH of the scene, or 960, and 1600 for the heroes)")
-    ap.add_argument("--quality", type=int, help="default: 70, and 74 for the heroes")
+    ap.add_argument("--width", type=int, help="reduce to this width (default: the WIDTH of the scene, or 880, and 1600 for the heroes)")
+    ap.add_argument("--quality", type=int, help="default: 58, and 62 for the heroes: higher weighs half as much again, and nobody can tell")
     ap.add_argument("--fps", type=float)
     ap.add_argument("--name", help="name of the files, if not the scene's")
     a = ap.parse_args()
     const = constants(a.scene)
-    a.width = a.width or const.get("WIDTH") or (1600 if a.scene in HEROES else 960)
-    a.quality = a.quality or (74 if a.scene in HEROES else 70)
+    a.width = a.width or const.get("WIDTH") or (1600 if a.scene in HEROES else 880)
+    a.quality = a.quality or (62 if a.scene in HEROES else 58)
 
     fps, still, name = a.fps or const.get("FPS", 18), const.get("STILL", 0.25), a.name or a.scene
     a.dest.mkdir(parents=True, exist_ok=True)

@@ -2,7 +2,7 @@
 
     python scripts/blender/render.py line                      # the finished one, into out/
     python scripts/blender/stages.py line                      # the other two, and the three together
-    python scripts/blender/pack.py line --frames out/stages --name stages --width 960 --quality 70
+    python scripts/blender/pack.py line --frames out/stages --name stages --width 960 --quality 56
 
 Two blades of light part the picture, and they sway while the machine works. Mesh and plaster are only
 rendered where they are going to be seen, so the three cost little more than one.
