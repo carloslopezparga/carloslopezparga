@@ -15,17 +15,20 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
+      - run: pip install -q numpy pillow       # for the packing of the pictures
       - run: python -m unittest discover -s tests
       - run: python scripts/check_readme.py .
 
   pinned:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
@@ -45,6 +48,7 @@ jobs:
     name: critical advisories (${{ matrix.repo }})
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:

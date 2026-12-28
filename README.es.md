@@ -51,14 +51,99 @@ El código es privado, así que aquí está lo que ha cambiado con cada proyecto
 **También en marcha:** las fechas de un documento para clientes, calculadas con los datos del propio proyecto; una lista de comprobación de lanzamiento que se lee del modelo financiero de cada proyecto; y un reparto de los costes de reforma con el que Finanzas puede facturar.
 
 <details>
-<summary>Cómo funciona cada uno</summary>
+<summary>Cómo funciona cada uno, con su máquina</summary>
 
-- **Informe semanal de proyectos.** Una persona confirma qué proyectos entran. La herramienta avisa por Slack a quien no ha puesto al día el suyo y convierte cada nota en una o dos frases. El borrador se puede corregir hasta que sale, el lunes, desde la cuenta de quien lo firma.
-- **Preparación de lanzamientos.** Cada mañana lee la base de datos y la hoja de cada equipo, cuenta lo que falta, señala lo que va tarde y compara la fecha prometida con la real. Al pasar por encima de una cifra, dice cómo se ha calculado.
-- **Cuadro de ingresos.** Lee la hoja maestra cada hora y los cobros de Finanzas cada día, y los cruza factura a factura, no por totales. El aviso se cierra por sí solo en cuanto las dos coinciden.
-- **Ingresos según contrato.** Cada condición es una regla que se aplica venta a venta. El resultado sale junto a las cifras de la base de datos y del equipo, y se ve de qué condición viene una diferencia.
-- **Resumen para dirección.** Compara la actualización nueva con la anterior y pone delante lo que tiene fecha cercana y dinero en juego. Una persona lo revisa en pantalla antes de que salga a ningún sitio.
-- **Embudo de captación.** Una definición por etapa, cuántos contactos hay en cada una, en total y por zonas, y un resumen de la quincena listo para pegar en un correo. No contacta con nadie.
+Al pulsar una máquina, su proyecto se abre en 3D. Lo naranja entra; lo cian sale.
+
+<a href="https://motionforge-gamma.vercel.app/taller/prophero#2">
+<picture>
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/weekly-dark.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/weekly-light.webp">
+  <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/weekly-dark.avif">
+  <source type="image/avif" srcset="assets/taller/weekly-light.avif">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/taller/weekly-dark.webp">
+  <img align="right" src="assets/taller/weekly-light.webp" width="400" alt="Tres notas naranjas saltan de una en una a una máquina. Sale una carta cian, se cierra sola y entra en el buzón cuando se enciende el primer día del calendario.">
+</picture>
+</a>
+
+**Informe semanal de proyectos.** Una persona confirma qué proyectos entran. La herramienta avisa por Slack a quien no ha puesto al día el suyo y convierte cada nota en una o dos frases. El borrador se puede corregir hasta que sale, el lunes, desde la cuenta de quien lo firma. [Gira su máquina](assets/solids/weekly.stl).
+
+<br clear="all">
+
+<a href="https://motionforge-gamma.vercel.app/taller/prophero#3">
+<picture>
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/launch-dark.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/launch-light.webp">
+  <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/launch-dark.avif">
+  <source type="image/avif" srcset="assets/taller/launch-light.avif">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/taller/launch-dark.webp">
+  <img align="right" src="assets/taller/launch-light.webp" width="400" alt="Una casita en una plataforma de lanzamiento, sujeta por los cuatro brazos de una torre. Se sueltan de uno en uno y cada luz pasa de naranja a cian. Entonces la casa da un salto y se levanta un cartel con una marca de visto.">
+</picture>
+</a>
+
+**Preparación de lanzamientos.** Cada mañana lee la base de datos y la hoja de cada equipo, cuenta lo que falta, señala lo que va tarde y compara la fecha prometida con la real. Al pasar por encima de una cifra, dice cómo se ha calculado. [Gira su máquina](assets/solids/launch.stl).
+
+<br clear="all">
+
+<a href="https://motionforge-gamma.vercel.app/taller/prophero#4">
+<picture>
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/match-dark.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/match-light.webp">
+  <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/match-dark.avif">
+  <source type="image/avif" srcset="assets/taller/match-light.avif">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/taller/match-dark.webp">
+  <img align="right" src="assets/taller/match-light.webp" width="400" alt="Dos paneles con cinco barras cada uno. Una línea de luz los recorre y une las barras que coinciden. Una pareja no cuadra: se pone naranja y levanta una bandera hasta que las dos miden lo mismo.">
+</picture>
+</a>
+
+**Cuadro de ingresos.** Lee la hoja maestra cada hora y los cobros de Finanzas cada día, y los cruza factura a factura, no por totales. El aviso se cierra por sí solo en cuanto las dos coinciden. [Gira su máquina](assets/solids/match.stl).
+
+<br clear="all">
+
+<a href="https://motionforge-gamma.vercel.app/taller/prophero#5">
+<picture>
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/terms-dark.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/terms-light.webp">
+  <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/terms-dark.avif">
+  <source type="image/avif" srcset="assets/taller/terms-light.avif">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/taller/terms-dark.webp">
+  <img align="right" src="assets/taller/terms-light.webp" width="400" alt="Unas casitas avanzan por una cinta bajo tres brazos. Cada brazo enciende una línea del contrato que hay detrás y deja caer una moneda en la bandeja de la casa.">
+</picture>
+</a>
+
+**Ingresos según contrato.** Cada condición es una regla que se aplica venta a venta. El resultado sale junto a las cifras de la base de datos y del equipo, y se ve de qué condición viene una diferencia. [Gira su máquina](assets/solids/terms.stl).
+
+<br clear="all">
+
+<a href="https://motionforge-gamma.vercel.app/taller/prophero#6">
+<picture>
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/brief-dark.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/brief-light.webp">
+  <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/brief-dark.avif">
+  <source type="image/avif" srcset="assets/taller/brief-light.avif">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/taller/brief-dark.webp">
+  <img align="right" src="assets/taller/brief-light.webp" width="400" alt="Tres líneas salen de una hoja larga en naranja y se posan en una página corta en cian. Una lupa las repasa de una en una y deja una marca de visto.">
+</picture>
+</a>
+
+**Resumen para dirección.** Compara la actualización nueva con la anterior y pone delante lo que tiene fecha cercana y dinero en juego. Una persona lo revisa en pantalla antes de que salga a ningún sitio. [Gira su máquina](assets/solids/brief.stl).
+
+<br clear="all">
+
+<a href="https://motionforge-gamma.vercel.app/taller/prophero#7">
+<picture>
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/funnel-dark.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/funnel-light.webp">
+  <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/funnel-dark.avif">
+  <source type="image/avif" srcset="assets/taller/funnel-light.avif">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/taller/funnel-dark.webp">
+  <img align="right" src="assets/taller/funnel-light.webp" width="400" alt="Unas bolas naranjas bajan dando vueltas por un embudo de cuatro anillos y salen de color cian. Al lado, un mapa con cuatro chinchetas; una es naranja y no deja de avisar.">
+</picture>
+</a>
+
+**Embudo de captación.** Una definición por etapa, cuántos contactos hay en cada una, en total y por zonas, y un resumen de la quincena listo para pegar en un correo. No contacta con nadie. [Gira su máquina](assets/solids/funnel.stl).
+
+<br clear="all">
 
 </details>
 
@@ -286,6 +371,22 @@ Prototipo de una ficha de vivienda que no deja firmar hasta que están todos los
 - **3D y movimiento.** three.js, React Three Fiber, GSAP, Remotion, Blender
 - **Datos y pruebas.** SQLite, modelos HAR y t de Student, pytest, Playwright
 
+<details>
+<summary>Cómo se hacen las máquinas</summary>
+
+<picture>
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/stages-dark.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/stages-light.webp">
+  <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/stages-dark.avif">
+  <source type="image/avif" srcset="assets/taller/stages-light.avif">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/taller/stages-dark.webp">
+  <img src="assets/taller/stages-light.webp" width="100%" alt="La máquina del principio de la página, trabajando, dividida por dos líneas inclinadas que van y vienen. A la izquierda es solo una malla de líneas; en el centro, escayola gris con luz y sombra; a la derecha tiene sus colores.">
+</picture>
+
+A la izquierda, la malla que escribe el código. En el centro, la misma en escayola, bajo los focos. A la derecha, terminada. Son escenas escritas en Python y renderizadas con Blender, con trazado de rayos, en GitHub Actions: [el código](scripts/blender/README.md) (en inglés), o [paso a paso](https://motionforge-gamma.vercel.app/taller/como-se-hace) con una delante.
+
+</details>
+
 ---
 
-<sub>Las máquinas son escenas 3D escritas en Python y renderizadas con Blender, con trazado de rayos, en GitHub Actions: [cómo se hacen](scripts/blender/README.md) (en inglés), o [paso a paso](https://motionforge-gamma.vercel.app/taller/como-se-hace) con una delante. Siguen tu tema, y se quedan quietas si prefieres menos movimiento.</sub>
+<sub>Las imágenes siguen tu tema, y se quedan quietas si prefieres menos movimiento.</sub>

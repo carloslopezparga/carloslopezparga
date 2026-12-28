@@ -51,14 +51,99 @@ The code is private, so this is what changed with each project and where it stan
 **Also in progress:** the dates of a client document, worked out from the project's own data; a launch checklist read from each project's financial model; and a split of renovation costs that Finance can invoice from.
 
 <details>
-<summary>How each one works</summary>
+<summary>How each one works, with a machine for each</summary>
 
-- **Weekly project report.** A person confirms which projects are in. The tool reminds on Slack whoever has not updated theirs and turns each note into one or two sentences. The draft can be edited until it leaves, on Monday, from the account of whoever signs it.
-- **Launch readiness.** Every morning it reads the database and each team's sheet, counts what is left, flags what is running late and compares the promised date with the real one. Hover over a figure and it says how it was worked out.
-- **Revenue dashboard.** It reads the master sheet every hour and Finance's collections every day, and matches them invoice by invoice, not by totals. An alert closes itself once both agree.
-- **Revenue by contract.** Each term is a rule, applied sale by sale. The result sits next to the figures of the database and of the team, and you see which term a difference comes from.
-- **Leadership brief.** It compares the new update with the last one and puts first what has a close date and money at stake. A person reviews it on screen before it goes anywhere.
-- **Partner pipeline.** One definition for each stage, how many contacts are in it, overall and by area, and a summary of the fortnight ready to paste into an email. It contacts nobody.
+Press a machine and its project opens in 3D. Orange goes in, cyan comes out.
+
+<a href="https://motionforge-gamma.vercel.app/workshop/prophero#2">
+<picture>
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/weekly-dark.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/weekly-light.webp">
+  <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/weekly-dark.avif">
+  <source type="image/avif" srcset="assets/taller/weekly-light.avif">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/taller/weekly-dark.webp">
+  <img align="right" src="assets/taller/weekly-light.webp" width="400" alt="Three orange notes jump one by one into a machine. A cyan letter comes out, closes itself and goes into the letter box when the first day of the calendar lights up.">
+</picture>
+</a>
+
+**Weekly project report.** A person confirms which projects are in. The tool reminds on Slack whoever has not updated theirs and turns each note into one or two sentences. The draft can be edited until it leaves, on Monday, from the account of whoever signs it. [Turn its machine around](assets/solids/weekly.stl).
+
+<br clear="all">
+
+<a href="https://motionforge-gamma.vercel.app/workshop/prophero#3">
+<picture>
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/launch-dark.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/launch-light.webp">
+  <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/launch-dark.avif">
+  <source type="image/avif" srcset="assets/taller/launch-light.avif">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/taller/launch-dark.webp">
+  <img align="right" src="assets/taller/launch-light.webp" width="400" alt="A small house on a launch pad, held by the four arms of a tower. They let go one by one, and each lamp turns from orange to cyan. Then the house gives a jump and a sign with a tick goes up.">
+</picture>
+</a>
+
+**Launch readiness.** Every morning it reads the database and each team's sheet, counts what is left, flags what is running late and compares the promised date with the real one. Hover over a figure and it says how it was worked out. [Turn its machine around](assets/solids/launch.stl).
+
+<br clear="all">
+
+<a href="https://motionforge-gamma.vercel.app/workshop/prophero#4">
+<picture>
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/match-dark.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/match-light.webp">
+  <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/match-dark.avif">
+  <source type="image/avif" srcset="assets/taller/match-light.avif">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/taller/match-dark.webp">
+  <img align="right" src="assets/taller/match-light.webp" width="400" alt="Two boards with five bars each. A line of light goes down them and joins the bars that match. One pair does not: it turns orange and raises a flag until both bars are the same length.">
+</picture>
+</a>
+
+**Revenue dashboard.** It reads the master sheet every hour and Finance's collections every day, and matches them invoice by invoice, not by totals. An alert closes itself once both agree. [Turn its machine around](assets/solids/match.stl).
+
+<br clear="all">
+
+<a href="https://motionforge-gamma.vercel.app/workshop/prophero#5">
+<picture>
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/terms-dark.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/terms-light.webp">
+  <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/terms-dark.avif">
+  <source type="image/avif" srcset="assets/taller/terms-light.avif">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/taller/terms-dark.webp">
+  <img align="right" src="assets/taller/terms-light.webp" width="400" alt="Small houses go along a belt under three arms. Each arm lights up a line of the contract that stands behind, and drops a coin on the tray of the house.">
+</picture>
+</a>
+
+**Revenue by contract.** Each term is a rule, applied sale by sale. The result sits next to the figures of the database and of the team, and you see which term a difference comes from. [Turn its machine around](assets/solids/terms.stl).
+
+<br clear="all">
+
+<a href="https://motionforge-gamma.vercel.app/workshop/prophero#6">
+<picture>
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/brief-dark.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/brief-light.webp">
+  <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/brief-dark.avif">
+  <source type="image/avif" srcset="assets/taller/brief-light.avif">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/taller/brief-dark.webp">
+  <img align="right" src="assets/taller/brief-light.webp" width="400" alt="Three lines leave a long sheet in orange and settle on a short page in cyan. A magnifying glass goes over them one by one and leaves a tick.">
+</picture>
+</a>
+
+**Leadership brief.** It compares the new update with the last one and puts first what has a close date and money at stake. A person reviews it on screen before it goes anywhere. [Turn its machine around](assets/solids/brief.stl).
+
+<br clear="all">
+
+<a href="https://motionforge-gamma.vercel.app/workshop/prophero#7">
+<picture>
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/funnel-dark.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/funnel-light.webp">
+  <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/funnel-dark.avif">
+  <source type="image/avif" srcset="assets/taller/funnel-light.avif">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/taller/funnel-dark.webp">
+  <img align="right" src="assets/taller/funnel-light.webp" width="400" alt="Orange balls go round and down a funnel with four rings and come out cyan. Next to it, a map with four pins; one of them is orange and keeps calling.">
+</picture>
+</a>
+
+**Partner pipeline.** One definition for each stage, how many contacts are in it, overall and by area, and a summary of the fortnight ready to paste into an email. It contacts nobody. [Turn its machine around](assets/solids/funnel.stl).
+
+<br clear="all">
 
 </details>
 
@@ -286,6 +371,22 @@ Prototype of a property record that will not let you sign until every required f
 - **3D and motion.** three.js, React Three Fiber, GSAP, Remotion, Blender
 - **Data and testing.** SQLite, HAR and Student-t models, pytest, Playwright
 
+<details>
+<summary>How the machines are made</summary>
+
+<picture>
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/stages-dark.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/stages-light.webp">
+  <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/stages-dark.avif">
+  <source type="image/avif" srcset="assets/taller/stages-light.avif">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/taller/stages-dark.webp">
+  <img src="assets/taller/stages-light.webp" width="100%" alt="The machine of the top of the page at work, parted by two slanted lines that sway from side to side. On the left it is only a mesh of lines, in the middle grey plaster with light and shadow, and on the right it has its colours.">
+</picture>
+
+On the left, the mesh that the code writes. In the middle, the same one in plaster, under the lights. On the right, finished. They are scenes written in Python and path-traced with Blender on GitHub Actions: [the scripts](scripts/blender/README.md), or [step by step](https://motionforge-gamma.vercel.app/workshop/making-of) with one in front of you.
+
+</details>
+
 ---
 
-<sub>The machines are 3D scenes written in Python and path-traced with Blender on GitHub Actions: [how they are made](scripts/blender/README.md), or [step by step](https://motionforge-gamma.vercel.app/workshop/making-of) with one in front of you. They follow your theme, and stay still if you prefer reduced motion.</sub>
+<sub>The pictures follow your theme, and stay still if you prefer reduced motion.</sub>

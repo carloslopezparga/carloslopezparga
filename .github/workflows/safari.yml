@@ -22,16 +22,17 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # not on macos-latest: its Mac has no graphics card and Safari leaves every page blank
-          - { where: iphone, os: macos-15 }
+          # Intel, all of them. On macos-latest Safari leaves every page blank, because its Mac has no graphics card, and
+          # an ARM one can take hours to be free. The iPhone is slower there, and it says the same.
+          - { where: iphone, os: macos-15-intel }
           - { where: mac, os: macos-15-intel }
           - { where: mac, os: macos-26-intel }
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 120
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v5
       # A change here cannot stop the loops of the other repositories: they are looked at once a month, and by hand.
-      # With them the iPhone takes an hour and a half; without them, about half an hour.
+      # With them the iPhone takes more than two hours; without them, about one.
       - name: The other repositories
         if: github.event_name != 'pull_request'
         run: |

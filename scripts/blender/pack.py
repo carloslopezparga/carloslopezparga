@@ -26,7 +26,7 @@ from PIL import Image
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 # github.com is #0D1117 and #FFFFFF; the dark one goes in one step off so that it comes out right after encoding
-HEROES = {"line", "forward", "campus"}      # they fill the page; the rest are shown at 440 px, so 960 is plenty
+HEROES = {"line", "forward", "campus"}      # they fill the page; the rest are shown at 440 px, half of 880
 PAGE = {"dark": (13, 16, 23), "light": (255, 255, 255)}
 
 
@@ -59,38 +59,45 @@ def rows(frames: np.ndarray, pad: int = 10) -> tuple[int, int]:
 
 
 def steady(frames: np.ndarray, limit: int = 6) -> np.ndarray:
-    """What does not move, does not change: pixels within `limit` of the loop's median take its value."""
-    med = np.median(frames[::2], axis=0).astype(np.uint8)
+    """What does not move, does not change: pixels close to the loop's median take its value. The ones that are
+    neither still nor moving, as in the shadow of something that comes and goes, stay in between: no step shows."""
+    med = np.median(frames[::2], axis=0).astype(np.uint8).astype(np.float32)
     out = np.empty_like(frames)
     for i, a in enumerate(frames):
-        moved = (np.abs(a.astype(np.int16) - med).max(axis=-1) > limit)
+        moved = ((np.abs(a - med).max(axis=-1) - limit / 2) / limit).clip(0, 1)
         near = moved.copy()                       # …unless something is moving right next to them
         for dy in range(-2, 3):
             for dx in range(-2, 3):
-                near |= np.roll(moved, (dy, dx), (0, 1))
-        out[i] = np.where(near[..., None], a, med)
+                np.maximum(near, np.roll(moved, (dy, dx), (0, 1)), out=near)
+        out[i] = np.rint(med + (a - med) * near[..., None]).astype(np.uint8)
     return out
 
 
-def feather(frames: np.ndarray, share: float = 0.03) -> np.ndarray:
-    """Let the shadow die before the border of the picture: no box around the set. Only where there is
-    nothing but shadow: the fade stops short of the first solid pixel on each side."""
+def feather(frames: np.ndarray, share: float = 0.03, shadow: float = 0.14) -> np.ndarray:
+    """Let the shadow die before the border of the picture: no box around the set. Where there is nothing but
+    shadow it has a long way to do it; the solid parts keep whole, and their own fade stops short of them."""
     h, w = frames.shape[1:3]
     solid = frames[..., 3].max(axis=0) > 150
     ys, xs = np.flatnonzero(solid.any(axis=1)), np.flatnonzero(solid.any(axis=0))
     room = [ys[0], h - 1 - ys[-1], xs[0], w - 1 - xs[-1]]
-    top, bottom, left, right = (max(1, min(round(w * share), r - 2)) for r in room)
 
     def ramp(n, first, last):
         d = np.minimum(np.arange(n) / first, np.arange(n)[::-1] / last).clip(0, 1)
         return d * d * (3 - 2 * d)
 
-    mask = np.minimum.outer(ramp(h, top, bottom), ramp(w, left, right))
-    # the faintest tail of the shadow goes to nothing smoothly, so its limit never shows
-    a = (frames[..., 3] * mask - 5).clip(0) * (255 / 250)
+    def mask(sides):
+        top, bottom, left, right = (max(1, side) for side in sides)
+        return np.minimum.outer(ramp(h, top, bottom), ramp(w, left, right)).astype(np.float32)
+
+    near = mask([min(round(w * share), r - 2) for r in room])
+    far = mask([round(w * shadow)] * 4)
     out = frames.copy()
-    out[..., 3] = np.rint(a).astype(np.uint8)
-    out[out[..., 3] == 0] = 0
+    for frame in out:                                           # one by one: all together they do not fit in memory
+        alpha = frame[..., 3].astype(np.float32)
+        body = ((alpha - 130) / 90).clip(0, 1)                  # 0 is shadow, 1 is a thing
+        # the faintest tail of the shadow goes to nothing smoothly, so its limit never shows
+        frame[..., 3] = np.rint((alpha * (far + (near - far) * body) - 5).clip(0) * (255 / 250)).astype(np.uint8)
+        frame[frame[..., 3] == 0] = 0
     return out
 
 
@@ -108,15 +115,15 @@ def main() -> None:
     ap.add_argument("scene")
     ap.add_argument("--frames", type=Path, default=ROOT / "out")
     ap.add_argument("--dest", type=Path, default=ROOT / "assets" / "taller")
-    ap.add_argument("--width", type=int, help="reduce to this width (default: 960, and 1600 for the heroes)")
-    ap.add_argument("--quality", type=int, help="default: 70, and 74 for the heroes")
+    ap.add_argument("--width", type=int, help="reduce to this width (default: the WIDTH of the scene, or 880, and 1600 for the heroes)")
+    ap.add_argument("--quality", type=int, help="default: 58, and 62 for the heroes: higher weighs half as much again, and nobody can tell")
     ap.add_argument("--fps", type=float)
     ap.add_argument("--name", help="name of the files, if not the scene's")
     a = ap.parse_args()
-    a.width = a.width or (1600 if a.scene in HEROES else 960)
-    a.quality = a.quality or (74 if a.scene in HEROES else 70)
-
     const = constants(a.scene)
+    a.width = a.width or const.get("WIDTH") or (1600 if a.scene in HEROES else 880)
+    a.quality = a.quality or (62 if a.scene in HEROES else 58)
+
     fps, still, name = a.fps or const.get("FPS", 18), const.get("STILL", 0.25), a.name or a.scene
     a.dest.mkdir(parents=True, exist_ok=True)
     sets = {}
