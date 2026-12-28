@@ -2,15 +2,27 @@
 
 Each picture on the profile is a small 3D scene written in Python: no modelling by hand, no downloaded assets. Blender's Cycles path-traces it, GitHub Actions does the rendering, and the result is a loop that weighs less than most photos.
 
+<picture>
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="../../assets/taller/stages-dark.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="../../assets/taller/stages-light.webp">
+  <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="../../assets/taller/stages-dark.avif">
+  <source type="image/avif" srcset="../../assets/taller/stages-light.avif">
+  <source media="(prefers-color-scheme: dark)" srcset="../../assets/taller/stages-dark.webp">
+  <img src="../../assets/taller/stages-light.webp" width="100%" alt="The machine of the profile at work, parted by two slanted blades that sway from side to side. On the left it is only a mesh of lines, in the middle grey plaster with light and shadow, and on the right it has its colours: orange pieces go in and cyan ones come out.">
+</picture>
+
+One machine in its three states. **The mesh** is what the Python writes: boxes, tubes, gears, letters and where each one is at every moment. **Plaster** is that same mesh under the lights of the studio, to judge the shapes before the colours. **Finished**, it has its materials.
+
 | Piece | What it does |
 | --- | --- |
-| [`studio.py`](studio.py) | The photo studio: one palette, one light rig, one lens, and the parts everything is built from (boxes, gears, tubes, lettering). It also frames the shot by itself. |
-| [`scenes/`](scenes) | One file per machine. `build(studio)` sets it up and returns `pose(t)`, which places everything at moment `t` of the loop, from 0 to 1. |
-| [`render.py`](render.py) | Renders a scene as transparent PNG frames. |
-| [`pack.py`](pack.py) | Turns the frames into an animated AVIF and a still WebP, for GitHub's dark and light themes. |
-| [`render-3d.yml`](../../.github/workflows/render-3d.yml) | Does all of it on GitHub Actions, in 16 slices per scene. |
-| [`web.py`](web.py) | Exports a machine to be played live in a page: its geometry in a GLB, its motion in a JSON. |
-| [`solid.py`](solid.py) | Exports a machine as a solid that GitHub can open and turn. |
+| [studio.py](studio.py) | The photo studio: one palette, one light rig, one lens, and the parts everything is built from (boxes, gears, tubes, lettering). It also frames the shot by itself. |
+| [scenes/](scenes) | One file per machine. `build(studio)` sets it up and returns `pose(t)`, which places everything at moment `t` of the loop, from 0 to 1. |
+| [render.py](render.py) | Renders a scene as transparent PNG frames. |
+| [pack.py](pack.py) | Turns the frames into an animated AVIF and a still WebP, for GitHub's dark and light themes. |
+| [render-3d.yml](../../.github/workflows/render-3d.yml) | Does all of it on GitHub Actions, in 16 slices per scene. |
+| [web.py](web.py) | Exports a machine to be played live in a page: its geometry in a GLB, its motion in a JSON. |
+| [solid.py](solid.py) | Exports a machine as a solid that GitHub can open and turn. |
+| [stages.py](stages.py) | Draws a machine in its three states at once: the picture above. |
 
 ## The rules
 
@@ -33,7 +45,7 @@ Each picture on the profile is a small 3D scene written in Python: no modelling 
 | `network` | A forward pass through 4, 5, 5 and 3 beads<br><sub>[portfolio](https://github.com/carloslopezparga/portfolio)</sub> |
 | `record` | A property record that opens a barrier when it is complete<br><sub>[handover-demo](https://github.com/carloslopezparga/handover-demo)</sub> |
 | `sheets` | A spreadsheet per team in, one page out, and a person for the row that does not add up<br><sub>[At PropHero](https://github.com/carloslopezparga#at-prophero), on this profile</sub> |
-| `forward`<br>`campus` | Two alternative covers for the profile<br><sub>`assets/alternativas/`</sub> |
+| `forward`<br>`campus` | Two alternative covers for the profile<br><sub>[Both, in their folder](../../assets/alternativas)</sub> |
 
 ## Render one
 
@@ -49,6 +61,15 @@ python render.py line --preview
 # the whole loop: slow
 python render.py line
 python pack.py line
+```
+
+And its three states, with the frames you have just drawn:
+
+```bash
+python stages.py line
+python pack.py line \
+  --frames ../../out/stages \
+  --name stages --width 960
 ```
 
 `pack.py` reduces the projects to 960 px, twice the size they are shown at, and leaves the hero at 1600. For the banner of a

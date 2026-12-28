@@ -286,6 +286,22 @@ Prototype of a property record that will not let you sign until every required f
 - **3D and motion.** three.js, React Three Fiber, GSAP, Remotion, Blender
 - **Data and testing.** SQLite, HAR and Student-t models, pytest, Playwright
 
+<details>
+<summary>How the machines are made</summary>
+
+<picture>
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/stages-dark.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/stages-light.webp">
+  <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/stages-dark.avif">
+  <source type="image/avif" srcset="assets/taller/stages-light.avif">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/taller/stages-dark.webp">
+  <img src="assets/taller/stages-light.webp" width="100%" alt="The machine of the top of the page at work, parted by two slanted blades that sway from side to side. On the left it is only a mesh of lines, in the middle grey plaster with light and shadow, and on the right it has its colours.">
+</picture>
+
+On the left, the mesh that the code writes. In the middle, the same one in plaster, under the lights. On the right, finished. They are scenes written in Python and path-traced with Blender on GitHub Actions: [the scripts](scripts/blender/README.md), or [step by step](https://motionforge-gamma.vercel.app/workshop/making-of) with one in front of you.
+
+</details>
+
 ---
 
-<sub>The machines are 3D scenes written in Python and path-traced with Blender on GitHub Actions: [how they are made](scripts/blender/README.md), or [step by step](https://motionforge-gamma.vercel.app/workshop/making-of) with one in front of you. They follow your theme, and stay still if you prefer reduced motion.</sub>
+<sub>The pictures follow your theme, and stay still if you prefer reduced motion.</sub>

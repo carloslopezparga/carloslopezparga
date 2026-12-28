@@ -461,6 +461,41 @@ class Studio:
         s.view_settings.look = "None"
         s.view_settings.exposure = 0.0
 
+    def look(self, name: str) -> None:
+        """Show the set unfinished: its bare `mesh`, or all of it in `plaster` under the same lights."""
+        dark = self.theme == "dark"
+        if name not in self._mats:
+            m = self._mats[name] = bpy.data.materials.new(name)
+            m.use_nodes = True
+            nodes, links = m.node_tree.nodes, m.node_tree.links
+            if name == "plaster":
+                b = nodes["Principled BSDF"]
+                b.inputs["Base Color"].default_value = srgb("#8E99A6" if dark else "#B9C0C9")
+                b.inputs["Roughness"].default_value = 0.75
+            else:
+                nodes.clear()
+                out, mix, wire = (nodes.new(f"ShaderNode{n}") for n in ("OutputMaterial", "MixShader", "Wireframe"))
+                face, edge = nodes.new("ShaderNodeEmission"), nodes.new("ShaderNodeEmission")
+                face.inputs[0].default_value = srgb("#101A26" if dark else "#F3F6F9")
+                edge.inputs[0].default_value = srgb(CYAN if dark else "#2A6F8E")
+                wire.use_pixel_size, wire.inputs[0].default_value = True, 0.5 if dark else 0.7
+                links.new(wire.outputs[0], mix.inputs[0])
+                links.new(face.outputs[0], mix.inputs[1])
+                links.new(edge.outputs[0], mix.inputs[2])
+                links.new(mix.outputs[0], out.inputs[0])
+        bpy.context.view_layer.material_override = self._mats[name]
+        mesh = name == "mesh"                               # drawn, not lit: no shadow, and lines a denoiser would eat
+        self.floor.hide_render = mesh
+        self.scene.view_settings.view_transform = "Standard" if mesh else "Khronos PBR Neutral"
+        self.scene.cycles.use_denoising = not mesh
+
+    def only(self, x0: float, x1: float) -> None:
+        """Render just the strip between `x0` and `x1` (0 is the left border, 1 the right one)."""
+        r = self.scene.render
+        r.use_border, r.use_crop_to_border = True, False
+        r.border_min_x, r.border_max_x = max(0.0, x0), min(1.0, x1)
+        r.border_min_y, r.border_max_y = 0.0, 1.0
+
     def shoot(self, path: Path) -> None:
         self.scene.render.filepath = str(path)
         bpy.ops.render.render(write_still=True)

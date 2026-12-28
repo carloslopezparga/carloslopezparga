@@ -286,6 +286,22 @@ Prototipo de una ficha de vivienda que no deja firmar hasta que están todos los
 - **3D y movimiento.** three.js, React Three Fiber, GSAP, Remotion, Blender
 - **Datos y pruebas.** SQLite, modelos HAR y t de Student, pytest, Playwright
 
+<details>
+<summary>Cómo se hacen las máquinas</summary>
+
+<picture>
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/stages-dark.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/stages-light.webp">
+  <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/stages-dark.avif">
+  <source type="image/avif" srcset="assets/taller/stages-light.avif">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/taller/stages-dark.webp">
+  <img src="assets/taller/stages-light.webp" width="100%" alt="La máquina del principio de la página, trabajando, partida por dos cuchillas inclinadas que van y vienen. A la izquierda es solo una malla de líneas; en el centro, escayola gris con luz y sombra; a la derecha tiene sus colores.">
+</picture>
+
+A la izquierda, la malla que escribe el código. En el centro, la misma en escayola, bajo los focos. A la derecha, terminada. Son escenas escritas en Python y renderizadas con Blender, con trazado de rayos, en GitHub Actions: [el código](scripts/blender/README.md) (en inglés), o [paso a paso](https://motionforge-gamma.vercel.app/taller/como-se-hace) con una delante.
+
+</details>
+
 ---
 
-<sub>Las máquinas son escenas 3D escritas en Python y renderizadas con Blender, con trazado de rayos, en GitHub Actions: [cómo se hacen](scripts/blender/README.md) (en inglés), o [paso a paso](https://motionforge-gamma.vercel.app/taller/como-se-hace) con una delante. Siguen tu tema, y se quedan quietas si prefieres menos movimiento.</sub>
+<sub>Las imágenes siguen tu tema, y se quedan quietas si prefieres menos movimiento.</sub>
