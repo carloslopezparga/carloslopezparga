@@ -167,7 +167,12 @@ def check(readme: Path, root: Path, offline: bool, own: tuple[str, str] | None =
     for link in sorted(links):
         if link.startswith("http://localhost"):
             continue
-        if link.startswith(("http://", "https://")):
+        # the page of one of its own workflows does not exist until the workflow is in the main branch: its file does
+        flow = re.fullmatch(r"https://github\.com/[^/]+/([^/]+)/actions/workflows/([\w.-]+\.ya?ml)", link)
+        if flow and flow[1] == root.name:
+            if not (root / ".github" / "workflows" / flow[2]).exists():
+                problems.append(f"missing workflow: {link}")
+        elif link.startswith(("http://", "https://")):
             web.append(link)
         elif not link.startswith("mailto:"):
             path, _, anchor = link.partition("#")
