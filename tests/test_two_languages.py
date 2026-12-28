@@ -55,6 +55,7 @@ class TwoLanguages(unittest.TestCase):
         self.assertEqual(number("10,752", ",", "."), number("10.752", ".", ","))
         self.assertEqual(number("13.59", ",", "."), number("13,59", ".", ","))
         self.assertEqual(number("1.1", ".", ","), "1.1")            # a version, not eleven
+        self.assertEqual(number("1,5,15", ".", ","), number("1,5,15", ",", "."))        # a list, not a figure
 
     def test_it_says_what_is_missing(self):
         self.assertEqual(differences("# A\n- 1.5 kg\n", "# A\n- 1,5 kg\n"), [])
