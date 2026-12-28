@@ -42,7 +42,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
-      - run: python scripts/check_readme.py "other/${{ matrix.repo }}"
+      - run: python scripts/check_readme.py "other/${{ matrix.repo }}" --mirror
 
   dependencies:
     name: critical advisories (${{ matrix.repo }})

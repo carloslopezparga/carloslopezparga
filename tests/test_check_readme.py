@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from check_readme import check  # noqa: E402
+from check_readme import check, documents, same, twins  # noqa: E402
 
 
 def avif(frames: int, alpha: bool = False) -> bytes:
@@ -108,6 +108,29 @@ class Checker(unittest.TestCase):
         self.assertEqual(self.problems(GOOD + table.format("many short words " * 30)), "")
         self.assertIn("too wide for a phone", self.problems(GOOD + table.format("`src/a_folder/with_a_long_name.py`")))
         self.assertIn("too wide for a phone", self.problems(GOOD + "\n" + "| Column " * 8 + "|\n" + "| - " * 8 + "|\n"))
+
+    def test_the_rest_of_the_documents(self):
+        """Their links and their pictures are looked at. Their tables and their code can be as wide as they need."""
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d) / "repo"
+            pages = {
+                "README.md": "# T\n",
+                "docs/a.md": "# A\n\n[back](../README.md) [gone](b.md)\n\n<img src='x.webp'>\n\n```\n" + "x" * 80 + "\n```\n",
+                "docs/plan.md": "# Plan\n\n- 1,500 days\n", "docs/plan.es.md": "# Plan\n\n- 1.500 días\n",
+                "docs/idea.md": "# Idea\n\n- 2 días\n", "docs/idea.en.md": "# Idea\n\n- 3 days\n",
+                "node_modules/other/README.md": "[x](gone.md)\n", ".hidden/notes.md": "[x](gone.md)\n",
+            }
+            for name, text in pages.items():
+                (root / name).parent.mkdir(parents=True, exist_ok=True)
+                (root / name).write_text(text, encoding="utf-8")
+            names = [str(p.relative_to(root).as_posix()) for p in documents(root)]
+            self.assertEqual(names, [n for n in sorted(pages) if n.startswith(("README", "docs/"))])
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(check(root / "docs" / "a.md", root, True),
+                                 ["image without a useful alt: <img src='x.webp'>", "missing file: b.md"])
+            found = {spanish.name: same(english, spanish) for english, spanish in twins(root)}
+            self.assertEqual(found["plan.es.md"], [])
+            self.assertIn("only in English ['3'], only in Spanish ['2']", found["idea.md"][0])
 
     def test_the_real_loops_are_read(self):
         """The hand-made AVIF of these tests has to match how real ones are written."""

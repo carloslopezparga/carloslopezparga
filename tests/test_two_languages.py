@@ -13,14 +13,15 @@ from two_languages import differences, figures, number, skeleton  # noqa: E402
 EN, ES = ((ROOT / name).read_text(encoding="utf-8") for name in ("README.md", "README.es.md"))
 GITHUB, FORGE = "https://github.com/carloslopezparga", "https://motionforge-gamma.vercel.app"
 # What each address is called in the Spanish one, where it has another name.
+REPOS = ("coolevolve", "job-hunt-copilot", "quant-vol-stack", "motionforge", "oleacarb-project", "handover-demo")
+STORIES = ("job-hunt-copilot", "quant-vol-stack", "motionforge", "oleacarb-project")
 PAIRS = {
     "README.es.md": "README.md",
     "#at-prophero": "#en-prophero",
     "#projects": "#proyectos",
-    f"{GITHUB}/coolevolve": f"{GITHUB}/coolevolve/blob/main/README.es.md",
+    **{f"{GITHUB}/{repo}": f"{GITHUB}/{repo}/blob/main/README.es.md" for repo in REPOS},
+    **{f"{GITHUB}/{repo}/blob/main/docs/CASE_STUDY.md": f"{GITHUB}/{repo}/blob/main/docs/CASE_STUDY.es.md" for repo in STORIES},
     f"{GITHUB}/coolevolve/blob/main/docs/PROJECT.en.md": f"{GITHUB}/coolevolve/blob/main/docs/PROJECT.md",
-    f"{GITHUB}/handover-demo": f"{GITHUB}/handover-demo/blob/main/README.es.md",
-    f"{GITHUB}/oleacarb-project": f"{GITHUB}/oleacarb-project/blob/main/README.es.md",
     f"{FORGE}/workshop/making-of": f"{FORGE}/taller/como-se-hace",
     "https://oleacarb.vercel.app/en": "https://oleacarb.vercel.app",
     "https://oleacarb.vercel.app/en#simulador": "https://oleacarb.vercel.app/#simulador",

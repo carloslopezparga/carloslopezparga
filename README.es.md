@@ -164,7 +164,7 @@ Lo que construyo fuera del trabajo, en abierto. Cada uno es una máquina que hac
 
 Esos cinco tienen además algo que probar en el navegador: [evolucionar un controlador](https://motionforge-gamma.vercel.app/taller/coolevolve#evoluciona), [puntuar una oferta](https://motionforge-gamma.vercel.app/taller/job-hunt-copilot#puntua), [poner precio a un contrato](https://motionforge-gamma.vercel.app/taller/quant-vol-stack#precio), [hacer un vídeo con tu título](https://motionforge-gamma.vercel.app/galeria/revelado#lo-tuyo) o [mover los números de una planta](https://oleacarb.vercel.app/#simulador).
 
-Y cuatro tienen una historia de pocos minutos, en inglés: [una ventaja del +10 % que no existía](https://github.com/carloslopezparga/quant-vol-stack/blob/main/docs/CASE_STUDY.md), [lo que dice una oferta y lo que quiere decir](https://github.com/carloslopezparga/job-hunt-copilot/blob/main/docs/CASE_STUDY.md), [el mismo segundo en todas partes](https://github.com/carloslopezparga/motionforge/blob/main/docs/CASE_STUDY.md) y [una web que dice lo mismo que su memoria](https://github.com/carloslopezparga/oleacarb-project/blob/main/docs/CASE_STUDY.md).
+Y cuatro tienen una historia de pocos minutos: [una ventaja del +10 % que no existía](https://github.com/carloslopezparga/quant-vol-stack/blob/main/docs/CASE_STUDY.es.md), [lo que dice una oferta y lo que quiere decir](https://github.com/carloslopezparga/job-hunt-copilot/blob/main/docs/CASE_STUDY.es.md), [el mismo segundo en todas partes](https://github.com/carloslopezparga/motionforge/blob/main/docs/CASE_STUDY.es.md) y [una web que dice lo mismo que su memoria](https://github.com/carloslopezparga/oleacarb-project/blob/main/docs/CASE_STUDY.es.md).
 
 <a href="https://github.com/carloslopezparga/coolevolve/blob/main/README.es.md">
 <picture>
@@ -195,7 +195,7 @@ Un agente de IA que escribe, prueba y evoluciona controladores en código que se
 
 </details>
 
-<a href="https://github.com/carloslopezparga/job-hunt-copilot">
+<a href="https://github.com/carloslopezparga/job-hunt-copilot/blob/main/README.es.md">
 <picture>
   <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/sorter-dark.webp">
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/sorter-light.webp">
@@ -206,7 +206,7 @@ Un agente de IA que escribe, prueba y evoluciona controladores en código que se
 </picture>
 </a>
 
-### [Job Hunt Copilot](https://github.com/carloslopezparga/job-hunt-copilot) &nbsp;·&nbsp; [en 3D](https://motionforge-gamma.vercel.app/taller/job-hunt-copilot)
+### [Job Hunt Copilot](https://github.com/carloslopezparga/job-hunt-copilot/blob/main/README.es.md) &nbsp;·&nbsp; [en 3D](https://motionforge-gamma.vercel.app/taller/job-hunt-copilot)
 
 Lee tablones públicos de empleo (Greenhouse, Lever, Ashby), puntúa cada oferta contra tu perfil y redacta la candidatura. Nunca la envía por su cuenta. Este es [un informe que escribe](https://motionforge-gamma.vercel.app/demo/job-hunt/report.html).
 
@@ -220,12 +220,12 @@ Lee tablones públicos de empleo (Greenhouse, Lever, Ashby), puntúa cada oferta
 - **Siete criterios suman 100:** puesto, contrato, sitio, habilidades, sector, fechas, y si es en remoto o presencial. Después, el sitio pesa sobre el total.
 - **Hay cosas que la descartan.** Un idioma que no hablas, o unas prácticas presenciales a mitad de curso, y no pasa de 40.
 - **Cada nota dice por qué,** en una línea. Las reglas se prueban con ofertas reales y con inventadas, y puedes [probarlas](https://motionforge-gamma.vercel.app/taller/job-hunt-copilot#puntua) con una tuya.
-- **Lo difícil es leer.** *Remote* puede no ser remoto desde aquí, y *French* puede ser solo un plus: [lo que una oferta dice y lo que quiere decir](https://github.com/carloslopezparga/job-hunt-copilot/blob/main/docs/CASE_STUDY.md) (en inglés).
+- **Lo difícil es leer.** *Remote* puede no ser remoto desde aquí, y *French* puede ser solo un plus: [lo que una oferta dice y lo que quiere decir](https://github.com/carloslopezparga/job-hunt-copilot/blob/main/docs/CASE_STUDY.es.md).
 - **Los borradores solo usan datos que has escrito tú.** Un LLM puede darles otra forma, y un filtro tira cualquier texto que añada un número, un nombre o un enlace.
 
 </details>
 
-<a href="https://github.com/carloslopezparga/quant-vol-stack">
+<a href="https://github.com/carloslopezparga/quant-vol-stack/blob/main/README.es.md">
 <picture>
   <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/slices-dark.webp">
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/slices-light.webp">
@@ -236,7 +236,7 @@ Lee tablones públicos de empleo (Greenhouse, Lever, Ashby), puntúa cada oferta
 </picture>
 </a>
 
-### [Quant Vol Stack](https://github.com/carloslopezparga/quant-vol-stack) &nbsp;·&nbsp; [en 3D](https://motionforge-gamma.vercel.app/taller/quant-vol-stack)
+### [Quant Vol Stack](https://github.com/carloslopezparga/quant-vol-stack/blob/main/README.es.md) &nbsp;·&nbsp; [en 3D](https://motionforge-gamma.vercel.app/taller/quant-vol-stack)
 
 Calcula el precio de los mercados Up/Down de 5 y 15 minutos de Polymarket con volatilidad HAR y una t de Student. Solo simula, sin dinero real. La escultura es el modelo ajustado: una lámina por horizonte, de 3 a 14 minutos. Puedes [ponerle precio tú](https://motionforge-gamma.vercel.app/taller/quant-vol-stack#precio) con la misma fórmula, o [abrir el panel](https://motionforge-gamma.vercel.app/demo/quant/panel.html) con datos inventados.
 
@@ -247,13 +247,13 @@ Calcula el precio de los mercados Up/Down de 5 y 15 minutos de Polymarket con vo
 <details>
 <summary>En qué acierta, y en qué no</summary>
 
-- **Las probabilidades son buenas.** En 1,51 millones de decisiones que no había visto, su pérdida logarítmica es un 6–7 % mejor que la del modelo ingenuo, y mejor en [cada uno de los 20 meses](https://motionforge-gamma.vercel.app/taller/quant-vol-stack#backtest), que puedes recorrer uno a uno.
-- **No ganan al mercado.** La mejor regla de un estudio daba un +10 % por dólar; sin cambiar nada, en siete días nuevos dio cero. [Cómo lo descubrí](https://github.com/carloslopezparga/quant-vol-stack/blob/main/docs/CASE_STUDY.md) (en inglés).
+- **Las probabilidades son buenas.** En 1,51 millones de decisiones que no había visto, su pérdida logarítmica es un 6–7 % mejor que la del modelo ingenuo, y mejor en [cada uno de los 20 meses](https://motionforge-gamma.vercel.app/taller/quant-vol-stack#backtest), que puedes recorrer uno a uno.
+- **No ganan al mercado.** La mejor regla de un estudio daba un +10 % por dólar; sin cambiar nada, en siete días nuevos dio cero. [Cómo lo descubrí](https://github.com/carloslopezparga/quant-vol-stack/blob/main/docs/CASE_STUDY.es.md).
 - **El simulador** opera con dinero inventado contra el libro de órdenes en directo, con comisiones.
 
 </details>
 
-<a href="https://github.com/carloslopezparga/motionforge">
+<a href="https://github.com/carloslopezparga/motionforge/blob/main/README.es.md">
 <picture>
   <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/forge-dark.webp">
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/forge-light.webp">
@@ -264,7 +264,7 @@ Calcula el precio de los mercados Up/Down de 5 y 15 minutos de Polymarket con vo
 </picture>
 </a>
 
-### [MotionForge](https://github.com/carloslopezparga/motionforge) &nbsp;·&nbsp; [galería en directo](https://motionforge-gamma.vercel.app/galeria) &nbsp;·&nbsp; [en 3D](https://motionforge-gamma.vercel.app/taller/motionforge)
+### [MotionForge](https://github.com/carloslopezparga/motionforge/blob/main/README.es.md) &nbsp;·&nbsp; [galería en directo](https://motionforge-gamma.vercel.app/galeria) &nbsp;·&nbsp; [en 3D](https://motionforge-gamma.vercel.app/taller/motionforge)
 
 Plantilla de código abierto para motion graphics en 3D: animas una escena una vez, con una sola línea de tiempo, y salen la página web y el vídeo.
 
@@ -276,7 +276,7 @@ Plantilla de código abierto para motion graphics en 3D: animas una escena una v
 <summary>Una línea de tiempo, dos salidas: cómo</summary>
 
 - **Una escena se dibuja en su pose final** y no se mueve. Una función pone todo el movimiento en una timeline de GSAP.
-- **La web reproduce esa timeline.** El vídeo se la pide fotograma a fotograma, así que el mismo segundo es la misma imagen en todas partes. [Lo que hace falta para eso](https://github.com/carloslopezparga/motionforge/blob/main/docs/CASE_STUDY.md) (en inglés).
+- **La web reproduce esa timeline.** El vídeo se la pide fotograma a fotograma, así que el mismo segundo es la misma imagen en todas partes. [Lo que hace falta para eso](https://github.com/carloslopezparga/motionforge/blob/main/docs/CASE_STUDY.es.md).
 - **Siete formatos y veinte plantillas** para empezar. En un vídeo con voz, cada golpe cae en su palabra.
 - **Pruébalo:** [escribe tu título](https://motionforge-gamma.vercel.app/galeria/revelado#lo-tuyo) y tu navegador hace el vídeo, o [abre la timeline](https://motionforge-gamma.vercel.app/galeria/datos#timeline) de uno de ellos y arrástrala.
 
@@ -305,9 +305,9 @@ Proyecto de universidad en equipo: una planta que convierte hueso de aceituna en
 <summary>La planta en números</summary>
 
 - **Lo que entra y lo que sale.** 24.157 toneladas de hueso de aceituna al año se convierten en 4.071 de hard carbon.
-- **El dinero.** 71 millones de euros para construirla (±30 %). No gana ni pierde si el hard carbon se vende a 6,30 € el kilo.
-- **El riesgo.** En el Monte Carlo, el 79 % de los futuros termina con un valor actual neto positivo.
-- **Mueve los números tú** en [el simulador](https://oleacarb.vercel.app/#simulador). Sus resultados se comprueban contra el modelo de la memoria del equipo: [cómo, y con cuánta precisión](https://github.com/carloslopezparga/oleacarb-project/blob/main/docs/CASE_STUDY.md) (en inglés).
+- **El dinero.** 71 millones de euros para construirla (±30 %). No gana ni pierde si el hard carbon se vende a 6,30 € el kilo.
+- **El riesgo.** En el Monte Carlo, el 79 % de los futuros termina con un valor actual neto positivo.
+- **Mueve los números tú** en [el simulador](https://oleacarb.vercel.app/#simulador). Sus resultados se comprueban contra el modelo de la memoria del equipo: [cómo, y con cuánta precisión](https://github.com/carloslopezparga/oleacarb-project/blob/main/docs/CASE_STUDY.es.md).
 
 </details>
 
@@ -354,7 +354,7 @@ Prototipo de una ficha de vivienda que no deja firmar hasta que están todos los
 
 | Proyecto | Qué hace |
 | --- | --- |
-| **Pagos de eventos**<br>Classy Night Society | Un sistema en Excel y VBA que calcula lo que se le debe a cada artista, sala y persona del staff, según su acuerdo. El ciclo de pagos pasó a durar un 80 % menos. |
+| **Pagos de eventos**<br>Classy Night Society | Un sistema en Excel y VBA que calcula lo que se le debe a cada artista, sala y persona del staff, según su acuerdo. El ciclo de pagos pasó a durar un 80 % menos. |
 | **Oficina 3D**<br>A medias | Una oficina en miniatura en la que cada mesa es un proyecto y cada personaje un agente de programación, en directo. Se ve cuál está esperando una respuesta. |
 | **Resumen del correo**<br>Primera versión | Mi primer flujo de n8n: recoge el correo del día, se lo pasa a Claude y deja un resumen en la bandeja. Nunca contesta por mí. |
 | **Detector de arbitraje**<br>Prototipo | Lee cuotas en directo en varias plataformas y avisa por Telegram cuando un buen reparto ganaría salga lo que salga. |
