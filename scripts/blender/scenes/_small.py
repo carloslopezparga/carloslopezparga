@@ -1,4 +1,4 @@
-"""What the six small machines of «At PropHero» share: the stand, the lens and a few pieces."""
+"""What the small machines share, those of «At PropHero» and those without a repository: the stand, the lens and a few pieces."""
 import math
 
 SIZE = (960, 720)            # shown at 300 px, so 640 is plenty in the file
@@ -37,3 +37,15 @@ def arc(p, q, k, up):
 
 def deg(x):
     return math.radians(x)
+
+
+ARROW = [(0, 0), (0, -1.0), (0.235, -0.79), (0.4, -1.16), (0.58, -1.08), (0.42, -0.72), (0.72, -0.72)]
+
+
+def pointer(st, size, parent=None, loc=(0, 0, 0)):
+    """The hand of a person: a mouse pointer with some thickness, its tip at the origin."""
+    e = st.empty(loc, parent=parent)
+    st.extrude([(x * size, y * size) for x, y in ARROW], 0.12 * size, "graphite", (0, 0, 0), (math.pi / 2, 0, 0), r=0.02 * size, parent=e)
+    st.extrude([(x * size * 0.82 + 0.035 * size, y * size * 0.82 - 0.085 * size) for x, y in ARROW], 0.16 * size, "chalk",
+               (0, 0, 0), (math.pi / 2, 0, 0), r=0.015 * size, parent=e)
+    return e

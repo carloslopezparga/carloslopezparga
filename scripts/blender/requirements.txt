@@ -2,5 +2,6 @@
 bpy==5.3.1
 numpy
 Pillow
+imageio-ffmpeg==0.8.2   # for the loops: it brings an ffmpeg with SVT-AV1
 fonttools
 brotli

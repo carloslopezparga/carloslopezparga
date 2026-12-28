@@ -42,5 +42,16 @@ class Steady(unittest.TestCase):
         self.assertLessEqual(np.abs(np.diff(row)).max(), 2)
 
 
+class Colour(unittest.TestCase):
+    def test_the_picture_starts_with_the_colour_of_the_page(self):
+        """White comes back as white, and the dark page as itself or one step away: a border that nobody can see."""
+        for page, colour, step in (((255, 255, 255), pack.PAGE["light"], 0), ((13, 17, 23), pack.PAGE["dark"], 1)):
+            raw = np.frombuffer(pack.planes(np.full((4, 6, 3), colour, np.uint8)), np.uint8)
+            self.assertEqual(len(raw), 24 + 6 + 6)      # all the light, a quarter of each colour
+            y, u, v = (int(raw[i]) - d for i, d in ((0, 0), (24, 128), (30, 128)))
+            back = (y + 1.5748 * v, y - 0.1873 * u - 0.4681 * v, y + 1.8556 * u)
+            self.assertLessEqual(max(abs(round(a) - b) for a, b in zip(back, page)), step)
+
+
 if __name__ == "__main__":
     unittest.main()

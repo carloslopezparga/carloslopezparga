@@ -352,14 +352,97 @@ Prototipo de una ficha de vivienda que no deja firmar hasta que están todos los
 <details>
 <summary>Seis más, sin repositorio público</summary>
 
-| Proyecto | Qué hace |
-| --- | --- |
-| **Pagos de eventos**<br>Classy Night Society | Un sistema en Excel y VBA que calcula lo que se le debe a cada artista, sala y persona del staff, según su acuerdo. El ciclo de pagos pasó a durar un 80 % menos. |
-| **Oficina 3D**<br>A medias | Una oficina en miniatura en la que cada mesa es un proyecto y cada personaje un agente de programación, en directo. Se ve cuál está esperando una respuesta. |
-| **Resumen del correo**<br>Primera versión | Mi primer flujo de n8n: recoge el correo del día, se lo pasa a Claude y deja un resumen en la bandeja. Nunca contesta por mí. |
-| **Detector de arbitraje**<br>Prototipo | Lee cuotas en directo en varias plataformas y avisa por Telegram cuando un buen reparto ganaría salga lo que salga. |
-| **CS50 AI**<br>Curso terminado | Los proyectos de Harvard: una red que reconoce señales de tráfico, un jugador de Nim que aprende contra sí mismo, redes bayesianas, búsqueda y un vistazo a en qué se fija BERT. |
-| **Una pieza en acero 316L**<br>ETSII-UPM | El proceso completo para mecanizarla, en cuatro fases, con planos y un libro de Excel que calcula tiempos y coste. |
+Al pulsar una máquina se abre en el visor 3D de GitHub, y ahí se puede girar.
+
+<a href="assets/solids/payouts.stl">
+<picture>
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/payouts-dark.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/payouts-light.webp">
+  <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/payouts-dark.avif">
+  <source type="image/avif" srcset="assets/taller/payouts-light.avif">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/taller/payouts-dark.webp">
+  <img align="right" src="assets/taller/payouts-light.webp" width="400" alt="Unas entradas naranjas saltan a una hoja de cálculo, junto a una bola de espejos. Sus filas se llenan y caen monedas cian en tres platillos: cinco para el micrófono, tres para la puerta y dos para la persona.">
+</picture>
+</a>
+
+**Pagos de eventos** (Classy Night Society). Un sistema en Excel y VBA que calcula lo que se le debe a cada artista, sala y persona del staff, según su acuerdo. El ciclo de pagos pasó a durar un 80 % menos.
+
+<br clear="all">
+
+<a href="assets/solids/office.stl">
+<picture>
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/office-dark.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/office-light.webp">
+  <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/office-dark.avif">
+  <source type="image/avif" srcset="assets/taller/office-light.avif">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/taller/office-dark.webp">
+  <img align="right" src="assets/taller/office-light.webp" width="400" alt="Tres robots pequeños teclean en sus mesas. El del medio se da la vuelta y levanta la mano bajo un bocadillo naranja; un puntero lo pulsa, el bocadillo se vuelve cian con una marca de visto y el robot sigue trabajando.">
+</picture>
+</a>
+
+**Oficina 3D** (a medias). Una oficina en miniatura en la que cada mesa es un proyecto y cada personaje un agente de programación, en directo. Se ve cuál está esperando una respuesta.
+
+<br clear="all">
+
+<a href="assets/solids/inbox.stl">
+<picture>
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/inbox-dark.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/inbox-light.webp">
+  <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/inbox-dark.avif">
+  <source type="image/avif" srcset="assets/taller/inbox-light.avif">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/taller/inbox-dark.webp">
+  <img align="right" src="assets/taller/inbox-light.webp" width="400" alt="Tres bloques unidos por cables. Unos sobres naranjas caen en el primero, la estrella del segundo gira mientras le llegan chispas de luz y del tercero sale una página cian.">
+</picture>
+</a>
+
+**Resumen del correo** (primera versión). Mi primer flujo de n8n: recoge el correo del día, se lo pasa a Claude y deja un resumen en la bandeja. Nunca contesta por mí.
+
+<br clear="all">
+
+<a href="assets/solids/odds.stl">
+<picture>
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/odds-dark.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/odds-light.webp">
+  <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/odds-dark.avif">
+  <source type="image/avif" srcset="assets/taller/odds-light.avif">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/taller/odds-dark.webp">
+  <img align="right" src="assets/taller/odds-light.webp" width="400" alt="Una balanza delante de tres paneles con precios que cambian. Dos monedas naranjas saltan al lado que pesa menos hasta que los dos pesan igual; entonces todo se vuelve cian y sale volando un avión de papel.">
+</picture>
+</a>
+
+**Detector de arbitraje** (prototipo). Lee cuotas en directo en varias plataformas y avisa por Telegram cuando un buen reparto ganaría salga lo que salga.
+
+<br clear="all">
+
+<a href="assets/solids/signs.stl">
+<picture>
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/signs-dark.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/signs-light.webp">
+  <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/signs-dark.avif">
+  <source type="image/avif" srcset="assets/taller/signs-light.avif">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/taller/signs-dark.webp">
+  <img align="right" src="assets/taller/signs-light.webp" width="400" alt="Unas señales de tráfico pasan por una carretera pequeña, delante de una cámara. Una red de bolas se ilumina de izquierda a derecha y en un panel aparece en cian la forma de la señal: un triángulo, un círculo o un octógono.">
+</picture>
+</a>
+
+**CS50 AI** (curso terminado). Los proyectos de Harvard: una red que reconoce señales de tráfico, un jugador de Nim que aprende contra sí mismo, redes bayesianas, búsqueda y un vistazo a en qué se fija BERT.
+
+<br clear="all">
+
+<a href="assets/solids/lathe.stl">
+<picture>
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/lathe-dark.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/lathe-light.webp">
+  <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/lathe-dark.avif">
+  <source type="image/avif" srcset="assets/taller/lathe-light.avif">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/taller/lathe-dark.webp">
+  <img align="right" src="assets/taller/lathe-light.webp" width="400" alt="Un torno hace girar una barra naranja. La herramienta quita lo que sobra en cuatro fases, con una luz para cada una, y deja una pieza cian con cuatro anchuras que acaba en una bandeja.">
+</picture>
+</a>
+
+**Una pieza en acero 316L** (ETSII-UPM). El proceso completo para mecanizarla, en cuatro fases, con planos y un libro de Excel que calcula tiempos y coste.
+
+<br clear="all">
 
 </details>
 

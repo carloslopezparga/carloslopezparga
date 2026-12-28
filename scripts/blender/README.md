@@ -49,6 +49,12 @@ One machine in its three states. **The mesh** is what the Python writes: boxes, 
 <picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/taller/terms-dark.webp"><img src="../../assets/taller/terms-light.webp" width="200" alt="Small houses on a belt, in front of a contract"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/taller/brief-dark.webp"><img src="../../assets/taller/brief-light.webp" width="200" alt="A long sheet, a short page and a magnifying glass"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/taller/funnel-dark.webp"><img src="../../assets/taller/funnel-light.webp" width="200" alt="A funnel with four rings, and a map with pins"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/taller/payouts-dark.webp"><img src="../../assets/taller/payouts-light.webp" width="200" alt="A spreadsheet, a mirror ball and three trays with coins"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/taller/office-dark.webp"><img src="../../assets/taller/office-light.webp" width="200" alt="Three robots at their desks"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/taller/inbox-dark.webp"><img src="../../assets/taller/inbox-light.webp" width="200" alt="Three blocks joined by cables"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/taller/odds-dark.webp"><img src="../../assets/taller/odds-light.webp" width="200" alt="A pair of scales in front of three boards"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/taller/signs-dark.webp"><img src="../../assets/taller/signs-light.webp" width="200" alt="Traffic signs, a camera and a network"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/taller/lathe-dark.webp"><img src="../../assets/taller/lathe-light.webp" width="200" alt="A lathe turning a bar"></picture>
 </p>
 
 | Scene | Shows |
@@ -63,6 +69,7 @@ One machine in its three states. **The mesh** is what the Python writes: boxes, 
 | `record` | A property record that opens a barrier when it is complete<br><sub>[handover-demo](https://github.com/carloslopezparga/handover-demo)</sub> |
 | `sheets` | A spreadsheet per team in, one page out, and a person for the row that does not add up<br><sub>[At PropHero](https://github.com/carloslopezparga#at-prophero), on this profile</sub> |
 | `weekly`<br>`launch`<br>`match`<br>`terms`<br>`brief`<br>`funnel` | One small machine per project: a letter that sends itself, a launch pad, two sheets that have to match, a contract applied to every sale, three lines out of a long page, and a funnel with its map<br><sub>[At PropHero](https://github.com/carloslopezparga#at-prophero), inside its fold</sub> |
+| `payouts`<br>`office`<br>`inbox`<br>`odds`<br>`signs`<br>`lathe` | One for each project without a repository: a sheet that shares out the money, three agents at their desks, a flow in three blocks, a pair of scales, a network that reads signs, and a lathe<br><sub>[Projects](https://github.com/carloslopezparga#projects), in the fold «Six more»</sub> |
 | `forward`<br>`campus` | Two alternative covers for the profile<br><sub>[Both, in their folder](../../assets/alternativas)</sub> |
 
 ## Render one
@@ -88,11 +95,11 @@ python stages.py line
 python pack.py line \
   --frames ../../out/stages \
   --name stages \
-  --width 960 --quality 56
+  --width 960
 ```
 
 `pack.py` reduces the projects to 880 px, twice the size they are shown at, and leaves the hero at 1600. A scene can ask for less with a `WIDTH` of its own. For the banner of a
-repository, which fills the page, ask for the full size: `--width 1600 --quality 62`.
+repository, which fills the page, ask for the full size: `--width 1600`.
 
 ## The same machines, live
 
@@ -109,7 +116,7 @@ python web.py racks sorter \
 
 GitHub has a viewer for solids, so there is no need to leave: open a file and drag it. A solid has one colour and stands still, at the moment of the still picture.
 
-[`line`](../../assets/solids/line.stl) · [`sheets`](../../assets/solids/sheets.stl) · [`racks`](../../assets/solids/racks.stl) · [`sorter`](../../assets/solids/sorter.stl) · [`slices`](../../assets/solids/slices.stl) · [`forge`](../../assets/solids/forge.stl) · [`kiln`](../../assets/solids/kiln.stl) · [`network`](../../assets/solids/network.stl) · [`record`](../../assets/solids/record.stl) · [`weekly`](../../assets/solids/weekly.stl) · [`launch`](../../assets/solids/launch.stl) · [`match`](../../assets/solids/match.stl) · [`terms`](../../assets/solids/terms.stl) · [`brief`](../../assets/solids/brief.stl) · [`funnel`](../../assets/solids/funnel.stl)
+[`line`](../../assets/solids/line.stl) · [`sheets`](../../assets/solids/sheets.stl) · [`racks`](../../assets/solids/racks.stl) · [`sorter`](../../assets/solids/sorter.stl) · [`slices`](../../assets/solids/slices.stl) · [`forge`](../../assets/solids/forge.stl) · [`kiln`](../../assets/solids/kiln.stl) · [`network`](../../assets/solids/network.stl) · [`record`](../../assets/solids/record.stl) · [`weekly`](../../assets/solids/weekly.stl) · [`launch`](../../assets/solids/launch.stl) · [`match`](../../assets/solids/match.stl) · [`terms`](../../assets/solids/terms.stl) · [`brief`](../../assets/solids/brief.stl) · [`funnel`](../../assets/solids/funnel.stl) · [`payouts`](../../assets/solids/payouts.stl) · [`office`](../../assets/solids/office.stl) · [`inbox`](../../assets/solids/inbox.stl) · [`odds`](../../assets/solids/odds.stl) · [`signs`](../../assets/solids/signs.stl) · [`lathe`](../../assets/solids/lathe.stl)
 
 ```bash
 python solid.py line
