@@ -1,28 +1,23 @@
-import importlib.util, sys, threading, time
+import importlib.util, subprocess, sys, threading, time
 from functools import partial
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 spec = importlib.util.spec_from_file_location("safari_test", Path(__file__).resolve().parents[1] / "scripts/safari/test.py")
 s = importlib.util.module_from_spec(spec); spec.loader.exec_module(s)
-s.OUT.mkdir(exist_ok=True); s.controls()
+s.OUT.mkdir(exist_ok=True)
 threading.Thread(target=ThreadingHTTPServer(("127.0.0.1", s.PORT), partial(s.Quiet, directory=str(s.ROOT))).serve_forever, daemon=True).start()
-names = ["gif control", "png control", "plain", "blend", "mask", "blend+mask", "abs", "abs+blend+mask", "late src", "late src, abs", "late src, abs+blend+mask", "late node", "late node, abs+blend+mask", "will-change", "wrapper", "blend in wrapper, abs"]
-b = s.IPhone() if sys.argv[1] == "iphone" else s.Mac()
-if sys.argv[1] == "iphone": b.open(f"http://localhost:{s.PORT}/prueba/variantes.html"); time.sleep(40)
-got = s.motion(b, names, f"http://localhost:{s.PORT}/prueba/variantes.html", "variantes", 12)
-out = [f"### {b.name}", "", "| Variante | Cambia | |", "| --- | --- | --- |"] + [f"| {n} | {v:.2%} | {'moves' if v > s.MOVES else 'still'} |" for n, v in got.items()]
-live = "https://motionforge-gamma.vercel.app/workshop/coolevolve"
-fr = s.shots(b, live, "vivo", 25, 6); out.append(f"| en vivo: {live} | {s.change([f.crop((0, round(f.height*.13), f.width, round(f.height*.46))) for f in fr]):.2%} | |")
-if getattr(b, "d", None):
-    js = """const i=document.querySelector('.mf-bench img'); const r=i.getBoundingClientRect(); return JSON.stringify({src:i.currentSrc,cls:i.className,done:i.complete,w:i.naturalWidth,op:getComputedStyle(i).opacity,blend:getComputedStyle(i).mixBlendMode,mode:document.querySelector('.mf-bench').dataset.mode,calm:matchMedia('(prefers-reduced-motion: reduce)').matches,box:[r.x,r.y,r.width,r.height],ua:navigator.userAgent})"""
-    try: out.append("`" + b.d.execute_script(js) + "`")
-    except Exception as e: out.append(repr(e)[:300])
-    # the same picture without what it wears, one thing at a time
-    for tag, do in (("sin mezcla", "i.style.mixBlendMode='normal'"), ("sin mezcla ni máscara", "i.style.maskImage='none';i.style.webkitMaskImage='none'"), ("sin transición", "i.style.transition='none'"), ("otra vez la dirección", "i.src=i.src+'?x=1'")):
-        try:
-            b.d.execute_script("const i=document.querySelector('.mf-bench img');" + do); time.sleep(3); fr = []
-            for k in range(6):
-                f = s.OUT / f"{tag.replace(' ', '-')}-{k}.png"; b.shot(f); fr.append(s.Image.open(f).convert("RGB")); time.sleep(.5)
-            out.append(f"| en vivo, {tag} | {s.change([f.crop((0, round(f.height*.13), f.width, round(f.height*.46))) for f in fr]):.2%} | |")
-        except Exception as e: out.append(repr(e)[:300])
+def run(*c):
+    r = subprocess.run(c, capture_output=True, text=True); return (r.stdout + r.stderr).strip()[:300]
+out = []
+def state(when):
+    out.append(f"- {when}: reduceMotion = `{run('defaults', 'read', 'com.apple.universalaccess', 'reduceMotion')}`, com.apple.Accessibility ReduceMotionEnabled = `{run('defaults', 'read', 'com.apple.Accessibility', 'ReduceMotionEnabled')}`")
+state("al llegar")
+b = s.Mac(); live = "https://motionforge-gamma.vercel.app/workshop/coolevolve"
+def look(tag):
+    fr = s.shots(b, f"http://localhost:{s.PORT}/prueba/calma.html", tag + "-calma", 8, 1); w, h = fr[0].size; r, g, bl = fr[0].getpixel((w // 2, h // 2))
+    fr = s.shots(b, live, tag + "-vivo", 25, 6); out.append(f"- {tag}: prefers-reduced-motion = {'reduce' if r > g else 'no-preference' if g > r else '?'} (rgb {r},{g},{bl}); la grabación en vivo cambia {s.change([f.crop((0, round(f.height*.13), f.width, round(f.height*.46))) for f in fr]):.2%}")
+look("antes")
+out.append("- quitarlo: " + (run("defaults", "write", "com.apple.universalaccess", "reduceMotion", "-bool", "false") or "ok") + " / " + (run("sudo", "defaults", "write", "com.apple.universalaccess", "reduceMotion", "-bool", "false") or "ok") + " / " + (run("defaults", "write", "com.apple.Accessibility", "ReduceMotionEnabled", "-bool", "false") or "ok"))
+run("killall", "cfprefsd"); run("notifyutil", "-p", "com.apple.accessibility.api"); run("osascript", "-e", 'tell application "Safari" to quit'); time.sleep(5); run("killall", "Safari"); run("open", "-a", "Safari"); time.sleep(20)
+state("después"); look("después")
 print("\n".join(out)); (s.OUT / "report.md").write_text("\n".join(out) + "\n")
