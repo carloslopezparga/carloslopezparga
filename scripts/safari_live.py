@@ -6,7 +6,7 @@
 `scripts/safari/test.py` looks after the pictures of the READMEs; this one opens the pages those READMEs link to. It
 needs a Mac with Xcode: `.github/workflows/safari-live.yml` runs it on GitHub's. Each page is opened in the real Safari
 and photographed a few times. The machines of the workshop have to move, in 3D or, without WebGL, in a recording: which
-of the two it was, the photographs tell. And they have to stop when the phone asks for less motion. The rest have to
+of the two it was, the photographs tell. And they have to stop when the system asks for less motion. The rest have to
 draw something. The photographs are kept, so that a person can look at them too.
 
 Exit code: 0 everything as expected, 1 something is blank, or still when it should move.
@@ -32,6 +32,7 @@ PAGES = [
     f"{FORGE}/workshop/motionforge",
     f"{FORGE}/taller/oleacarb#2",
     f"{FORGE}/taller/quant-vol-stack#precio",
+    f"{FORGE}/workshop/coolevolve#evoluciona",
     f"{FORGE}/demo/job-hunt/report.html",
     f"{FORGE}/workshop",
     f"{FORGE}/",
@@ -45,7 +46,8 @@ PAGE = (0.13, 0.86)
 
 def is_machine(url: str) -> bool:
     path = url.split("#")[0].split("vercel.app")[-1].strip("/").split("/")
-    return len(path) == 2 and path[0] in ("workshop", "taller") and "#precio" not in url
+    part = url.partition("#")[2]        # a number is a piece of the machine; a word, something to try underneath
+    return len(path) == 2 and path[0] in ("workshop", "taller") and (not part or part.isdigit())
 
 
 def band(shot: Image.Image, part: tuple[float, float]) -> Image.Image:
@@ -58,9 +60,20 @@ def painted(shot: Image.Image) -> float:
     return 1 - max(count for count, _ in small.getcolors()) / (200 * 300)
 
 
+def less_motion_on_mac(on: bool) -> None:
+    """GitHub's Macs come with "reduce motion" on, and the pages obey it: it has to be off to see what moves."""
+    for domain, key in (("com.apple.universalaccess", "reduceMotion"), ("com.apple.Accessibility", "ReduceMotionEnabled")):
+        safari.sh("defaults", "write", domain, key, "-bool", "true" if on else "false")
+    for app in ("cfprefsd", "Safari"):
+        safari.sh("killall", app, check=False)
+    time.sleep(5)
+
+
 def main() -> int:
     where, pages = sys.argv[1], sys.argv[2:] or PAGES
     safari.OUT.mkdir(exist_ok=True)
+    if where == "mac":
+        less_motion_on_mac(False)
     browser = safari.IPhone() if where == "iphone" else safari.Mac()
     if where == "iphone":
         browser.look(dark=False)
@@ -83,10 +96,17 @@ def main() -> int:
     for n, url in enumerate(pages):
         visit(url, f"live-{n}")
     machines = [url for url in pages if is_machine(url)]
-    if where == "iphone" and machines:
-        browser.reduce_motion(True)
+    if machines:
+        if where == "iphone":
+            browser.reduce_motion(True)
+        else:
+            less_motion_on_mac(True)
+            browser = safari.Mac()
         visit(machines[0], "live-reduced", " (less motion)", should_move=False)
-        browser.reduce_motion(False)
+        if where == "iphone":
+            browser.reduce_motion(False)
+        else:
+            less_motion_on_mac(False)
 
     report = "\n".join(lines) + "\n"
     print(report)
