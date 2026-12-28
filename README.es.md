@@ -195,7 +195,7 @@ Plantilla de código abierto para motion graphics en 3D: animas una escena una v
 
 </details>
 
-<a href="https://github.com/carloslopezparga/oleacarb-project">
+<a href="https://github.com/carloslopezparga/oleacarb-project/blob/main/README.es.md">
 <picture>
   <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/kiln-dark.webp">
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/kiln-light.webp">
@@ -206,7 +206,7 @@ Plantilla de código abierto para motion graphics en 3D: animas una escena una v
 </picture>
 </a>
 
-### [Oleacarb](https://github.com/carloslopezparga/oleacarb-project) &nbsp;·&nbsp; [web en directo](https://oleacarb.vercel.app) &nbsp;·&nbsp; [en 3D](https://motionforge-gamma.vercel.app/taller/oleacarb)
+### [Oleacarb](https://github.com/carloslopezparga/oleacarb-project/blob/main/README.es.md) &nbsp;·&nbsp; [web en directo](https://oleacarb.vercel.app) &nbsp;·&nbsp; [en 3D](https://motionforge-gamma.vercel.app/taller/oleacarb)
 
 Proyecto de universidad en equipo: una planta que convierte hueso de aceituna en hard carbon para baterías de ion-sodio. La web tiene un diagrama del proceso en marcha, la planta en 3D y un Monte Carlo de sus cuentas.
 

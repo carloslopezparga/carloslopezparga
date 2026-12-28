@@ -16,6 +16,7 @@ PAIRS = {
     f"{GITHUB}/coolevolve": f"{GITHUB}/coolevolve/blob/main/README.es.md",
     f"{GITHUB}/coolevolve/blob/main/docs/PROJECT.en.md": f"{GITHUB}/coolevolve/blob/main/docs/PROJECT.md",
     f"{GITHUB}/handover-demo": f"{GITHUB}/handover-demo/blob/main/README.es.md",
+    f"{GITHUB}/oleacarb-project": f"{GITHUB}/oleacarb-project/blob/main/README.es.md",
     f"{FORGE}/workshop/making-of": f"{FORGE}/taller/como-se-hace",
     "https://oleacarb.vercel.app/en": "https://oleacarb.vercel.app",
     "https://oleacarb.vercel.app/en#simulador": "https://oleacarb.vercel.app/#simulador",
