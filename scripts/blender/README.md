@@ -31,6 +31,7 @@ Each picture on the profile is a small 3D scene written in Python: no modelling 
 | `kiln` | Olive pits, a rotary kiln, carbon and a battery | [oleacarb-project](https://github.com/carloslopezparga/oleacarb-project) |
 | `network` | A forward pass through 4, 5, 5 and 3 beads | [portfolio](https://github.com/carloslopezparga/portfolio) |
 | `record` | A property record that opens a barrier when it is complete | [handover-demo](https://github.com/carloslopezparga/handover-demo) |
+| `sheets` | A spreadsheet per team in, one page out, and a person for the row that does not add up | [At PropHero](https://github.com/carloslopezparga#at-prophero), on this profile |
 | `forward`, `campus` | Two alternative covers for the profile | `assets/alternativas/` |
 
 ## Render one
