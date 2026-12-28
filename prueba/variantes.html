@@ -19,7 +19,7 @@
     "gif control": '<img src="/out-safari/moves.gif">', "png control": '<img src="/out-safari/still.png">',
     "plain": `<img src="${A}">`, "blend": `<img class="blend" src="${A}">`, "mask": `<img class="mask" src="${A}">`, "blend+mask": `<img class="blend mask" src="${A}">`,
     "abs": `<img class="abs" src="${A}">`, "abs+blend+mask": `<img class="abs blend mask" src="${A}">`,
-    "late src": `<img data-late src="${W}">`, "late src, abs": `<img data-late class="abs" src="${W}">`, "late src, abs+blend+mask": `<img data-late class="abs blend mask" src="${W}">`,
+    "late src": `<img data-late src="${W}">`, "late source": `<picture data-pic><img src="${W}"></picture>`, "late source, first": `<picture data-pic2><source type="image/webp" srcset="${W}"><img src="${W}"></picture>`, "late src, abs": `<img data-late class="abs" src="${W}">`, "late src, abs+blend+mask": `<img data-late class="abs blend mask" src="${W}">`,
     "late node": `<i data-node></i>`, "late node, abs+blend+mask": `<i data-node="abs blend mask"></i>`,
     "will-change": `<img class="abs blend mask will" src="${A}">`, "wrapper": `<div class="blend mask"><img src="${A}"></div>`, "blend in wrapper, abs": `<div class="abs blend mask"><img src="${A}"></div>`,
   }
@@ -27,6 +27,7 @@
   for (const html of Object.values(make)) grid.insertAdjacentHTML("beforeend", `<div>${html}</div>`)
   setTimeout(() => {
     for (const img of document.querySelectorAll("[data-late]")) { img.classList.add("x"); img.src = A }
+    for (const pic of document.querySelectorAll("[data-pic],[data-pic2]")) { const so = document.createElement("source"); so.type = "image/avif"; so.srcset = A; pic.prepend(so) }
     for (const i of document.querySelectorAll("[data-node]")) { const img = new Image(); img.className = i.dataset.node; img.src = A; i.replaceWith(img) }
   }, 1500)
 </script>

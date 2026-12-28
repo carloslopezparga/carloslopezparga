@@ -11,7 +11,6 @@ jobs:
       matrix:
         include:
           - { where: mac, os: macos-15-intel }
-          - { where: mac, os: macos-26-intel }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 40
     steps:
