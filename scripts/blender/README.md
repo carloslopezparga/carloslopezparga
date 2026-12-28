@@ -8,7 +8,7 @@ Each picture on the profile is a small 3D scene written in Python: no modelling 
   <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="../../assets/taller/stages-dark.avif">
   <source type="image/avif" srcset="../../assets/taller/stages-light.avif">
   <source media="(prefers-color-scheme: dark)" srcset="../../assets/taller/stages-dark.webp">
-  <img src="../../assets/taller/stages-light.webp" width="100%" alt="The machine of the profile at work, parted by two slanted blades that sway from side to side. On the left it is only a mesh of lines, in the middle grey plaster with light and shadow, and on the right it has its colours: orange pieces go in and cyan ones come out.">
+  <img src="../../assets/taller/stages-light.webp" width="100%" alt="The machine of the profile at work, parted by two slanted lines that sway from side to side. On the left it is only a mesh of lines, in the middle grey plaster with light and shadow, and on the right it has its colours: orange pieces go in and cyan ones come out.">
 </picture>
 
 One machine in its three states. **The mesh** is what the Python writes: boxes, tubes, gears, letters and where each one is at every moment. **Plaster** is that same mesh under the lights of the studio, to judge the shapes before the colours. **Finished**, it has its materials.

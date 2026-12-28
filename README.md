@@ -295,7 +295,7 @@ Prototype of a property record that will not let you sign until every required f
   <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/stages-dark.avif">
   <source type="image/avif" srcset="assets/taller/stages-light.avif">
   <source media="(prefers-color-scheme: dark)" srcset="assets/taller/stages-dark.webp">
-  <img src="assets/taller/stages-light.webp" width="100%" alt="The machine of the top of the page at work, parted by two slanted blades that sway from side to side. On the left it is only a mesh of lines, in the middle grey plaster with light and shadow, and on the right it has its colours.">
+  <img src="assets/taller/stages-light.webp" width="100%" alt="The machine of the top of the page at work, parted by two slanted lines that sway from side to side. On the left it is only a mesh of lines, in the middle grey plaster with light and shadow, and on the right it has its colours.">
 </picture>
 
 On the left, the mesh that the code writes. In the middle, the same one in plaster, under the lights. On the right, finished. They are scenes written in Python and path-traced with Blender on GitHub Actions: [the scripts](scripts/blender/README.md), or [step by step](https://motionforge-gamma.vercel.app/workshop/making-of) with one in front of you.
