@@ -11,7 +11,7 @@
 
 Industrial Engineering student at ETSII-UPM (Madrid) and Tech Operations Intern at PropHero. I look for the manual work in a process and replace it with code, low-code and AI.
 
-**[LinkedIn](https://www.linkedin.com/in/carloslopezparga)** &nbsp;·&nbsp; **[At PropHero](#at-prophero)** &nbsp;·&nbsp; **[Projects](#projects)** &nbsp;·&nbsp; **[En español](README.es.md)** &nbsp;·&nbsp; Open to internships in 2027: AI, automation and data
+**[LinkedIn](https://www.linkedin.com/in/carloslopezparga)** &nbsp;·&nbsp; **[At&nbsp;PropHero](#at-prophero)** &nbsp;·&nbsp; **[Projects](#projects)** &nbsp;·&nbsp; **[En&nbsp;español](README.es.md)** &nbsp;·&nbsp; Open to internships in 2027: AI, automation and data
 
 ## Right now
 
