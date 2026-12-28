@@ -46,7 +46,7 @@ jobs:
       - if: always()
         run: cat out-safari/report.md >> "$GITHUB_STEP_SUMMARY" || true
       - if: always()
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: ${{ matrix.where }}-${{ matrix.os }}
           path: out-safari
