@@ -1,4 +1,4 @@
-"""Checks a repository's READMEs: files, links, weight and basic accessibility. Standard library only.
+"""Checks a repository's READMEs, and the links and pictures of the rest of its documents. Standard library only.
 
     python scripts/check_readme.py .                # this repository
     python scripts/check_readme.py ../coolevolve
@@ -8,10 +8,15 @@
 `--own` looks for the pages of the project's own website in a copy that is running here: a change can add a page
 and link it from the README at the same time.
 
-It fails if:
+`--mirror` looks at the pages that are in two languages, README.md and README.es.md first: they have to say the same.
+
+It fails if, in any document:
 - a local file or anchor does not exist, or a link is broken;
-- a picture has no useful alternative text, or weighs too much, alone or with the rest of the page;
-- a loop has no still version for `prefers-reduced-motion`, does not move, or is transparent (Safari paints it black);
+- a picture has no useful alternative text;
+- a loop has no still version for `prefers-reduced-motion`, does not move, or is transparent (Safari paints it black).
+
+And if, in a README:
+- a picture weighs too much, alone or with the rest of the page;
 - a heading skips a level, or a table has a column without a name;
 - something does not fit on a phone: a table, or a line of code (there, whoever uses the keyboard cannot scroll it).
 
@@ -20,6 +25,7 @@ It fails if:
 from __future__ import annotations
 
 import argparse
+import os
 import re
 import sys
 import urllib.error
@@ -33,6 +39,7 @@ from two_languages import differences
 ONE_FILE, ONE_VISIT = 700_000, 3_000_000        # bytes: heaviest image, and all the images of one theme
 PHONE = 294                                     # px: what a README gets on a small phone, of 360
 CODE_LINE = 32                                  # characters: a block of code has 16 px of air on each side
+OTHERS = {"node_modules", "dist", "out", "whisper.cpp"}   # folders with documents of other people
 BLOCKS_BOTS = {"www.linkedin.com", "linkedin.com"}  # they answer 999 to anything that is not a browser
 
 
@@ -126,40 +133,64 @@ def layout(text: str) -> list[str]:
     return problems
 
 
-def check(readme: Path, root: Path, offline: bool, own: tuple[str, str] | None = None) -> list[str]:
-    text = readme.read_text(encoding="utf-8")
-    code_free = re.sub(r"`[^`\n]*`", "", re.sub(r"```.*?```", "", text, flags=re.S))
-    problems = layout(text)
+def documents(root: Path) -> list[Path]:
+    """Every Markdown file that somebody can open, except the hidden ones and those of other people's packages."""
+    found = []
+    for folder, inside, files in os.walk(root):
+        inside[:] = [d for d in inside if not d.startswith(".") and d not in OTHERS]
+        found += [Path(folder) / f for f in files if f.endswith(".md")]
+    return sorted(found)
 
-    # pictures
-    for tag in re.findall(r"<img\b[^>]*>", code_free):
+
+def twins(root: Path) -> list[tuple[Path, Path]]:
+    """The pages in two languages, English first: A.md with A.es.md, or A.en.md with A.md."""
+    pairs = []
+    for page in documents(root):
+        name, _, language = page.stem.rpartition(".")
+        if language in ("es", "en") and (other := page.with_name(f"{name}.md")).exists():
+            pairs.append((other, page) if language == "es" else (page, other))
+    return pairs
+
+
+def pictures(text: str) -> list[str]:
+    problems = []
+    for tag in re.findall(r"<img\b[^>]*>", text):
         alt = re.search(r'alt="([^"]*)"', tag)
         src = re.search(r'src="([^"]*)"', tag)
         if not alt or len(alt.group(1)) < 12:
             problems.append(f"image without a useful alt: {src.group(1) if src else tag}")
-    problems += [f"image without a useful alt: {src}" for alt, src in re.findall(r"!\[([^\]]*)\]\(([^)\s]+)", code_free)
+    problems += [f"image without a useful alt: {src}" for alt, src in re.findall(r"!\[([^\]]*)\]\(([^)\s]+)", text)
                  if len(alt) < 3]
-    for pic in re.findall(r"<picture>.*?</picture>", code_free, flags=re.S):
+    for pic in re.findall(r"<picture>.*?</picture>", text, flags=re.S):
         if ".avif" in pic and "prefers-reduced-motion" not in pic:
             problems.append(f"animated picture without a still version: {pic[:90]}…")
+    return problems
+
+
+def check(page: Path, root: Path, offline: bool, own: tuple[str, str] | None = None) -> list[str]:
+    """A README has to be right in everything; the rest of the documents, in their links and pictures."""
+    text = page.read_text(encoding="utf-8")
+    front = page.parent == root and page.name.startswith("README")
+    code_free = re.sub(r"`[^`\n]*`", "", re.sub(r"```.*?```", "", text, flags=re.S))
+    problems = (layout(text) if front else []) + pictures(code_free)
 
     # weight: what one visitor downloads, per theme
     visit = {"dark": 0, "light": 0}
     for pic in re.findall(r"<picture>.*?</picture>|<img\b[^>]*>", code_free, flags=re.S):
         files = [f for f in re.findall(r'(?:srcset|src)="([^"]+)"', pic) if not f.startswith("http")]
         for f in files:
-            size = (root / f).stat().st_size if (root / f).exists() else 0
-            if size > ONE_FILE:
+            size = (page.parent / f).stat().st_size if (page.parent / f).exists() else 0
+            if front and size > ONE_FILE:
                 problems.append(f"{f} weighs {size / 1e6:.1f} MB")
-            if size and f.endswith(".avif") and (why := loop_problem(root / f)):
+            if size and f.endswith(".avif") and (why := loop_problem(page.parent / f)):
                 problems.append(f"{f} {why}")
         for theme, other in (("dark", "light"), ("light", "dark")):
             mine = [f for f in files if f"-{other}." not in f]
             moving = [f for f in mine if f.endswith(".avif")] or mine
-            if moving and (root / moving[0]).exists():
-                visit[theme] += (root / moving[0]).stat().st_size
+            if moving and (page.parent / moving[0]).exists():
+                visit[theme] += (page.parent / moving[0]).stat().st_size
     for theme, size in visit.items():
-        if size > ONE_VISIT:
+        if front and size > ONE_VISIT:
             problems.append(f"the {theme} theme downloads {size / 1e6:.1f} MB of images")
 
     # links
@@ -178,7 +209,7 @@ def check(readme: Path, root: Path, offline: bool, own: tuple[str, str] | None =
             web.append(link)
         elif not link.startswith("mailto:"):
             path, _, anchor = link.partition("#")
-            target = (readme.parent / urllib.parse.unquote(path)).resolve() if path else readme
+            target = (page.parent / urllib.parse.unquote(path)).resolve() if path else page
             if not target.exists():
                 problems.append(f"missing file: {link}")
             elif anchor and target.suffix == ".md" and urllib.parse.unquote(anchor) not in anchors(
@@ -188,9 +219,13 @@ def check(readme: Path, root: Path, offline: bool, own: tuple[str, str] | None =
         with ThreadPoolExecutor(8) as pool:
             asked = [own_page(u, own) for u in web]
             problems += [f"broken link ({e}): {u}" for u, e in zip(web, pool.map(alive, asked)) if e]
-    print(f"{readme.relative_to(root.parent)}: {len(links)} links, "
-          f"{visit['dark'] / 1e6:.2f} MB dark, {visit['light'] / 1e6:.2f} MB light, {len(problems)} problems")
+    weight = f"{visit['dark'] / 1e6:.2f} MB dark, {visit['light'] / 1e6:.2f} MB light, " if any(visit.values()) else ""
+    print(f"{page.relative_to(root.parent)}: {len(links)} links, {weight}{len(problems)} problems")
     return problems
+
+
+def same(english: Path, spanish: Path) -> list[str]:
+    return differences(english.read_text(encoding="utf-8"), spanish.read_text(encoding="utf-8"))
 
 
 def main() -> int:
@@ -198,13 +233,16 @@ def main() -> int:
     ap.add_argument("repo", type=Path, nargs="?", default=Path("."))
     ap.add_argument("--offline", action="store_true")
     ap.add_argument("--own", metavar="SITE=COPY", help="website of the project, and where a copy of it is running")
-    ap.add_argument("--mirror", action="store_true", help="README.md and README.es.md have to say the same")
+    ap.add_argument("--mirror", action="store_true", help="the pages in two languages have to say the same")
     a = ap.parse_args()
     root = a.repo.resolve()
     own = tuple(part.rstrip("/") for part in a.own.split("=", 1)) if a.own else None
-    problems = [p for f in sorted(root.glob("README*.md")) for p in check(f, root, a.offline, own)]
+    problems = [f"{page.relative_to(root)}: {p}" for page in documents(root) for p in check(page, root, a.offline, own)]
     if a.mirror:
-        problems += differences(*((root / f).read_text(encoding="utf-8") for f in ("README.md", "README.es.md")))
+        pairs = twins(root)
+        if (root / "README.md", root / "README.es.md") not in pairs:
+            problems.append("README.es.md is missing")
+        problems += [f"{es.relative_to(root)}: {p}" for en, es in pairs for p in same(en, es)]
     for p in problems:
         print("  ✗", p)
     return 1 if problems else 0
