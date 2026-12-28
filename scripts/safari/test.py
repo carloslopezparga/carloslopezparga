@@ -297,7 +297,15 @@ def main() -> int:
     batches = [loops] + [others[i:i + BATCH] for i in range(0, len(others), BATCH)]
     for k, batch in enumerate(batches):
         names = ctl + batch
-        judge(motion(browser, names, f"{page}?files={','.join(names)}", f"loops-{k}"), True)
+        got = motion(browser, names, f"{page}?files={','.join(names)}", f"loops-{k}")
+        for n, name in enumerate(batch):
+            if got[name] > MOVES:
+                continue
+            # Fourteen at once are a lot for a Mac without a graphics card, and in a README there is only one or two.
+            alone = ctl + [name]
+            got[name] = motion(browser, alone, f"{page}?files={','.join(alone)}", f"alone-{k}-{n}")[name]
+            print(f"{name} was still with the others. Alone, {got[name]:.2%} changes", flush=True)
+        judge(got, True)
 
     if where == "iphone" and others:
         for theme in ("dark", "light"):
