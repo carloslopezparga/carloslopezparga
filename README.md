@@ -22,6 +22,7 @@ Industrial Engineering student at ETSII-UPM (Madrid) and Tech Operations Intern 
 
 ## At PropHero
 
+<a href="https://motionforge-gamma.vercel.app/workshop/prophero">
 <picture>
   <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/sheets-dark.webp">
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/sheets-light.webp">
@@ -30,10 +31,11 @@ Industrial Engineering student at ETSII-UPM (Madrid) and Tech Operations Intern 
   <source media="(prefers-color-scheme: dark)" srcset="assets/taller/sheets-dark.webp">
   <img align="right" src="assets/taller/sheets-light.webp" width="440" alt="Three spreadsheets stand on the left; one by one, their orange cells fly to a screen on the right and turn cyan, each in its row. One row stays orange until a pointer clicks on it.">
 </picture>
+</a>
 
 PropHero is a property technology company. I sit with the person who runs a process, write down what they need and build the tool, with Claude Code on Next.js, Supabase, Airtable and Google Sheets.
 
-The code is private, so this is what changed with each project and where it stands, without company data.
+The code is private, so this is what changed with each project and where it stands, without company data. [Open it in 3D](https://motionforge-gamma.vercel.app/workshop/prophero): each row of the screen is a project.
 
 <br clear="all">
 
