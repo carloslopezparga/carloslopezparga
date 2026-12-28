@@ -34,6 +34,23 @@ One machine in its three states. **The mesh** is what the Python writes: boxes, 
 
 ## Scenes
 
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/taller/racks-dark.webp"><img src="../../assets/taller/racks-light.webp" width="200" alt="A small data hall with its cooling unit"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/taller/sorter-dark.webp"><img src="../../assets/taller/sorter-light.webp" width="200" alt="Job postings going through a ring"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/taller/slices-dark.webp"><img src="../../assets/taller/slices-light.webp" width="200" alt="Twelve bell curves, one behind another"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/taller/forge-dark.webp"><img src="../../assets/taller/forge-light.webp" width="200" alt="A browser window, a turning object and a phone over a timeline"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/taller/kiln-dark.webp"><img src="../../assets/taller/kiln-light.webp" width="200" alt="Olive pits, a rotary kiln and a battery"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/taller/network-dark.webp"><img src="../../assets/taller/network-light.webp" width="200" alt="A network of beads joined by threads"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/taller/record-dark.webp"><img src="../../assets/taller/record-light.webp" width="200" alt="A house, a checklist and a barrier"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/taller/sheets-dark.webp"><img src="../../assets/taller/sheets-light.webp" width="200" alt="Three spreadsheets and a screen"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/taller/weekly-dark.webp"><img src="../../assets/taller/weekly-light.webp" width="200" alt="A machine that writes a letter, with a calendar behind"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/taller/launch-dark.webp"><img src="../../assets/taller/launch-light.webp" width="200" alt="A house on a launch pad"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/taller/match-dark.webp"><img src="../../assets/taller/match-light.webp" width="200" alt="Two boards joined line by line"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/taller/terms-dark.webp"><img src="../../assets/taller/terms-light.webp" width="200" alt="Small houses on a belt, in front of a contract"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/taller/brief-dark.webp"><img src="../../assets/taller/brief-light.webp" width="200" alt="A long sheet, a short page and a magnifying glass"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/taller/funnel-dark.webp"><img src="../../assets/taller/funnel-light.webp" width="200" alt="A funnel with four rings, and a map with pins"></picture>
+</p>
+
 | Scene | Shows |
 | --- | --- |
 | `line` | Loose pieces in, equal pieces out, an arm that stacks them<br><sub>This profile</sub> |
