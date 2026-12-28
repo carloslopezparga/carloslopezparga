@@ -105,6 +105,17 @@ DIAGRAMS = {
     },
 }
 
+# For the READMEs that have a Spanish version: every text of their diagram.
+SPANISH = {
+    "handover-demo": {
+        "": "", "Four stages": "Cuatro etapas", "lead to offer": "de lead a oferta", "Signing": "Firma",
+        "is everything in?": "¿está todo?", "What is missing": "Lo que falta", "Missing": "Falta",
+        "field by field": "campo a campo", "Renovations": "Reformas", "review the record": "revisa la ficha",
+        "Done": "Hecho", "no": "no", "yes": "sí", "accept": "acepta", "return": "devuelve",
+        "return, with a reason": "devuelve, con el motivo",
+    },
+}
+
 
 def text_width(text: str, size: float) -> float:
     return len(text) * size * 0.53
@@ -162,14 +173,25 @@ def draw(width: int, height: int, boxes: list, arrows: list, c: dict) -> str:
     return "\n".join(out + ["</svg>\n"])
 
 
+def in_spanish(spec, words: dict):
+    """The same diagram with its texts translated. A text without a translation is an error, not a surprise."""
+    width, height, boxes, arrows = spec
+    return (width, height, [(*b[:4], words[b[4]], words[b[5]], b[6]) for b in boxes],
+            [(points, words[label], *rest) for points, label, *rest in arrows])
+
+
 def main() -> None:
     name, dest = sys.argv[1], Path(sys.argv[2])
     dest.mkdir(parents=True, exist_ok=True)
     for layout, spec in DIAGRAMS[name].items():
-        for theme, colours in THEMES.items():
-            f = dest / f"flow-{layout}-{theme}.svg"
-            f.write_text(draw(*spec, colours), encoding="utf-8")
-            print(f"{f} ({f.stat().st_size / 1000:.1f} kB)")
+        versions = {"": spec}
+        if name in SPANISH:
+            versions["es-"] = in_spanish(spec, SPANISH[name])
+        for language, version in versions.items():
+            for theme, colours in THEMES.items():
+                f = dest / f"flow-{layout}-{language}{theme}.svg"
+                f.write_text(draw(*version, colours), encoding="utf-8")
+                print(f"{f} ({f.stat().st_size / 1000:.1f} kB)")
 
 
 if __name__ == "__main__":

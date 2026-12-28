@@ -28,6 +28,8 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+from two_languages import differences
+
 ONE_FILE, ONE_VISIT = 700_000, 3_000_000        # bytes: heaviest image, and all the images of one theme
 PHONE = 294                                     # px: what a README gets on a small phone, of 360
 CODE_LINE = 32                                  # characters: a block of code has 16 px of air on each side
@@ -196,10 +198,13 @@ def main() -> int:
     ap.add_argument("repo", type=Path, nargs="?", default=Path("."))
     ap.add_argument("--offline", action="store_true")
     ap.add_argument("--own", metavar="SITE=COPY", help="website of the project, and where a copy of it is running")
+    ap.add_argument("--mirror", action="store_true", help="README.md and README.es.md have to say the same")
     a = ap.parse_args()
     root = a.repo.resolve()
     own = tuple(part.rstrip("/") for part in a.own.split("=", 1)) if a.own else None
     problems = [p for f in sorted(root.glob("README*.md")) for p in check(f, root, a.offline, own)]
+    if a.mirror:
+        problems += differences(*((root / f).read_text(encoding="utf-8") for f in ("README.md", "README.es.md")))
     for p in problems:
         print("  ✗", p)
     return 1 if problems else 0
