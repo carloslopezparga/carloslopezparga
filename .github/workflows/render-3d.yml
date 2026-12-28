@@ -33,7 +33,7 @@ jobs:
       scenes: ${{ steps.plan.outputs.scenes }}
       samples: ${{ steps.plan.outputs.samples }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - id: plan
         env:
           SCENES: ${{ inputs.scenes }}
@@ -57,8 +57,8 @@ jobs:
       fail-fast: true
       matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
           cache: pip
@@ -73,7 +73,7 @@ jobs:
           PART: ${{ matrix.part }}
           SAMPLES: ${{ needs.plan.outputs.samples }}
         run: python scripts/blender/render.py "$SCENE" --theme "$THEME" --part "$PART" --samples "$SAMPLES" | grep -v "^Fra:"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: frames-${{ matrix.scene }}-${{ matrix.theme }}-${{ matrix.slot }}
           path: out
@@ -85,12 +85,12 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
       - run: pip install Pillow numpy
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           pattern: frames-*
           path: out

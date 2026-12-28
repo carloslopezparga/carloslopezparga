@@ -31,7 +31,7 @@ from PIL import Image, ImageFilter  # noqa: E402
 
 from studio import MATERIALS, ORANGE, THEMED, Studio  # noqa: E402
 
-FPS = 18                # the speed the loops of the profile play at
+FPS = 18                # the speed the loops of the profile play at, unless the scene says otherwise
 EPS = 1e-5
 RAYS = 220              # directions over the whole sphere; half of them are tried from each point
 REACH = 1.9             # how far something still takes light away
@@ -399,7 +399,7 @@ def export(name: str, dest: Path, theme: str) -> None:
     im = Image.fromarray((np.clip(dark, 0, 1) * 255).astype(np.uint8)).resize((w * 4, h * 4), Image.BICUBIC)
     im.filter(ImageFilter.GaussianBlur(2)).save(dest / f"{name}-base.webp", quality=80, method=6)
 
-    doc = {"frames": n, "seconds": round(n / FPS, 3), "view": st.view,
+    doc = {"frames": n, "seconds": round(n / getattr(mod, "FPS", FPS), 3), "view": st.view,
            "base": [round(float(v), 3) for v in (x0, y0, x1, y1)],
            "materials": {k: v for k, v in sorted(materials.items()) if k in used}, "parts": tracks}
     (dest / f"{name}.json").write_text(json.dumps(doc, separators=(",", ":")), encoding="utf-8")
