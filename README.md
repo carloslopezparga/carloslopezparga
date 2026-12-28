@@ -22,7 +22,7 @@ Industrial Engineering student at ETSII-UPM (Madrid) and Tech Operations Intern 
 
 ## Projects
 
-Each one is a machine that does what the project does. Orange is what goes in, cyan is what comes out.
+Each one is a machine that does what the project does. Orange is what goes in, cyan is what comes out. Five of them [open in 3D](https://motionforge-gamma.vercel.app/workshop): turn them, stop them and click their parts.
 
 <a href="https://github.com/carloslopezparga/coolevolve">
 <picture>
@@ -35,9 +35,9 @@ Each one is a machine that does what the project does. Orange is what goes in, c
 </picture>
 </a>
 
-### [CoolEvolve](https://github.com/carloslopezparga/coolevolve)
+### [CoolEvolve](https://github.com/carloslopezparga/coolevolve) &nbsp;·&nbsp; [in 3D](https://motionforge-gamma.vercel.app/workshop/coolevolve)
 
-An AI agent that writes, tests and evolves controllers as readable code. First mission: cooling data centres. Final-year project, in phase F0: the design and the site are done, the engine is next.
+An AI agent that writes, tests and evolves controllers as readable code. First mission: cooling data centres. Final-year project, in phase F0: the design and the site are done, the engine is next. Until then, [evolve a toy one](https://motionforge-gamma.vercel.app/workshop/coolevolve#evoluciona) in your browser.
 
 <sub>Python · LLMs · Sinergym + EnergyPlus</sub>
 
@@ -54,9 +54,9 @@ An AI agent that writes, tests and evolves controllers as readable code. First m
 </picture>
 </a>
 
-### [Job Hunt Copilot](https://github.com/carloslopezparga/job-hunt-copilot)
+### [Job Hunt Copilot](https://github.com/carloslopezparga/job-hunt-copilot) &nbsp;·&nbsp; [in 3D](https://motionforge-gamma.vercel.app/workshop/job-hunt-copilot)
 
-Reads public job boards (Greenhouse, Lever, Ashby), scores every posting against your profile and drafts the application. It never applies on its own.
+Reads public job boards (Greenhouse, Lever, Ashby), scores every posting against your profile and drafts the application. It never applies on its own. This is [a report it writes](https://motionforge-gamma.vercel.app/demo/job-hunt/report.html).
 
 <sub>Python · SQLite · Telegram bot · pytest</sub>
 
@@ -73,9 +73,9 @@ Reads public job boards (Greenhouse, Lever, Ashby), scores every posting against
 </picture>
 </a>
 
-### [Quant Vol Stack](https://github.com/carloslopezparga/quant-vol-stack)
+### [Quant Vol Stack](https://github.com/carloslopezparga/quant-vol-stack) &nbsp;·&nbsp; [in 3D](https://motionforge-gamma.vercel.app/workshop/quant-vol-stack)
 
-Prices Polymarket's 5- and 15-minute Up/Down markets with HAR volatility and a Student-t. Paper trading only. The sculpture is the fitted model: one sheet per horizon, from 3 to 14 minutes.
+Prices Polymarket's 5- and 15-minute Up/Down markets with HAR volatility and a Student-t. Paper trading only. The sculpture is the fitted model: one sheet per horizon, from 3 to 14 minutes. With the same formula, you can [price one yourself](https://motionforge-gamma.vercel.app/workshop/quant-vol-stack#precio).
 
 <sub>Python · HAR · Student-t · WebSockets</sub>
 
@@ -92,7 +92,7 @@ Prices Polymarket's 5- and 15-minute Up/Down markets with HAR volatility and a S
 </picture>
 </a>
 
-### [MotionForge](https://github.com/carloslopezparga/motionforge) &nbsp;·&nbsp; [live gallery](https://motionforge-gamma.vercel.app)
+### [MotionForge](https://github.com/carloslopezparga/motionforge) &nbsp;·&nbsp; [live gallery](https://motionforge-gamma.vercel.app) &nbsp;·&nbsp; [in 3D](https://motionforge-gamma.vercel.app/workshop/motionforge)
 
 Open-source template for 3D motion graphics: animate a scene once, with one timeline, and get both the web page and the video.
 
@@ -111,7 +111,7 @@ Open-source template for 3D motion graphics: animate a scene once, with one time
 </picture>
 </a>
 
-### [Oleacarb](https://github.com/carloslopezparga/oleacarb-project) &nbsp;·&nbsp; [live site](https://oleacarb.vercel.app)
+### [Oleacarb](https://github.com/carloslopezparga/oleacarb-project) &nbsp;·&nbsp; [live site](https://oleacarb.vercel.app) &nbsp;·&nbsp; [in 3D](https://motionforge-gamma.vercel.app/workshop/oleacarb)
 
 University team project: a plant that turns olive pits into hard carbon for sodium-ion batteries. The site has a live process diagram, a 3D plant and a Monte Carlo of its economics.
 
@@ -168,4 +168,4 @@ Prototype of a property record that will not let you sign until every required f
 
 ---
 
-<sub>The machines are 3D scenes written in Python and path-traced with Blender on GitHub Actions: [how they are made](scripts/blender/README.md). They follow your theme, and stay still if you prefer reduced motion.</sub>
+<sub>The machines are 3D scenes written in Python and path-traced with Blender on GitHub Actions: [how they are made](scripts/blender/README.md), or [step by step](https://motionforge-gamma.vercel.app/workshop/making-of) with one in front of you. They follow your theme, and stay still if you prefer reduced motion.</sub>

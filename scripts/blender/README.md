@@ -9,6 +9,7 @@ Each picture on the profile is a small 3D scene written in Python: no modelling 
 | [`render.py`](render.py) | Renders a scene as transparent PNG frames. |
 | [`pack.py`](pack.py) | Turns the frames into an animated AVIF and a still WebP, for GitHub's dark and light themes. |
 | [`render-3d.yml`](../../.github/workflows/render-3d.yml) | Does all of it on GitHub Actions, in 16 slices per scene. |
+| [`web.py`](web.py) | Exports a machine to be played live in a page: its geometry in a GLB, its motion in a JSON. |
 
 ## The rules
 
@@ -48,7 +49,19 @@ python scripts/blender/pack.py line --frames out --dest assets/taller
 `pack.py` reduces the projects to 960 px, twice the size they are shown at, and leaves the hero at 1600. For the banner of a
 repository, which fills the page, ask for the full size: `--width 1600 --quality 74`.
 
-Two tests look after the result: `scripts/check_readme.py` (weight, alternative text, that every loop moves and is opaque) and
-`scripts/safari/test.py` (that they move in the Safari of an iPhone and of a Mac).
+## The same machines, live
+
+Five of them can be opened in [the workshop](https://motionforge-gamma.vercel.app/workshop): turned around, stopped, dragged through time and clicked part by part. No render there: the browser draws them.
+
+```bash
+python scripts/blender/web.py racks sorter slices forge kiln --dest out/web
+```
+
+`web.py` poses the scene at every frame of its loop and writes down what changes. Whatever stays still is joined into one mesh per material, and it carries its own shade: how dark each corner is gets worked out here, once, so that a phone does not have to. The page that plays them is in [MotionForge](https://github.com/carloslopezparga/motionforge), and [its guide](https://github.com/carloslopezparga/motionforge/blob/main/docs/workshop.md) tells the rest.
+
+## Tests
+
+Three tests look after the result: `scripts/check_readme.py` (weight, alternative text, that every loop moves and is opaque),
+`scripts/safari/test.py` (that the loops move in the Safari of an iPhone and of a Mac) and `scripts/safari_live.py` (the same for the workshop and the other live sites).
 
 A frame of 1600 × 800 px at 24 samples takes around half a minute on four cores.
