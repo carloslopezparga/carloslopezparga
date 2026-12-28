@@ -49,6 +49,18 @@ The code is private, so this is what changed with each project and where it stan
 **Also in progress:** the dates of a client document, worked out from the project's own data; a launch checklist read from each project's financial model; and a split of renovation costs that Finance can invoice from.
 
 <details>
+<summary>How each one works</summary>
+
+- **Weekly project report.** A person confirms which projects are in. The tool reminds on Slack whoever has not updated theirs and turns each note into one or two sentences. The draft can be edited until it leaves, on Monday, from the account of whoever signs it.
+- **Launch readiness.** Every morning it reads the database and each team's sheet, counts what is left, flags what is running late and compares the promised date with the real one. Hover over a figure and it says how it was worked out.
+- **Revenue dashboard.** It reads the master sheet every hour and Finance's collections every day, and matches them invoice by invoice, not by totals. An alert closes itself once both agree.
+- **Revenue by contract.** Each term is a rule, applied sale by sale. The result sits next to the figures of the database and of the team, and you see which term a difference comes from.
+- **Leadership brief.** It compares the new update with the last one and puts first what has a close date and money at stake. A person reviews it on screen before it goes anywhere.
+- **Partner pipeline.** One definition for each stage, how many contacts are in it, overall and by area, and a summary of the fortnight ready to paste into an email. It contacts nobody.
+
+</details>
+
+<details>
 <summary>The decisions behind them</summary>
 
 - **The report does not depend on the AI.** If the model fails, or someone changes a note after it was summed up, the original note goes out.
@@ -253,11 +265,11 @@ Prototype of a property record that will not let you sign until every required f
 
 | Project | What it does |
 | --- | --- |
-| **Event payouts**<br>Classy Night Society | An Excel and VBA system that settles what each artist, venue and staff member is owed, on their own terms. The payment cycle became 80 % shorter. |
+| **Event payouts**<br>Classy Night Society | An Excel and VBA system that settles what each artist, venue and staff member is owed, on their own terms. The payment cycle became 80% shorter. |
 | **3D office**<br>Half built | A miniature office where each desk is a project and each character a coding agent, live. The one waiting for an answer stands out. |
 | **Email summary**<br>First version | My first n8n workflow: it collects the day's email, hands it to Claude and leaves one summary in the inbox. It never replies for me. |
-| **Arbitrage detector**<br>Prototype | Reads the odds of several platforms, live, and sends a Telegram alert when the best ones add up to less than 100 %. |
-| **CS50 AI**<br>Course finished | Harvard's projects: a network that reads traffic signs, a Nim player that learns against itself, Bayesian networks, search, and what BERT looks at. |
+| **Arbitrage detector**<br>Prototype | Reads the odds of several platforms, live, and sends a Telegram alert when the best ones add up to less than 100%. |
+| **CS50 AI**<br>Course finished | Harvard's projects: a network that reads traffic signs, a Nim player that learns against itself, Bayesian networks, search, and a look at what BERT pays attention to. |
 | **A part in 316L steel**<br>ETSII-UPM | The full process to machine it, in four phases, with drawings and a workbook that works out times and cost. |
 
 </details>
