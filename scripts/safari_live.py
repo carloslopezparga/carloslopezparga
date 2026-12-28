@@ -29,7 +29,9 @@ safari = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(safari)
 
 FORGE = "https://motionforge-gamma.vercel.app"
-# Each page and something it says where it opens, both on a phone and on a computer.
+# What needs the live 3D says so in a browser without WebGL, such as the one of GitHub's Macs, and shows the recording.
+NO_3D = "This browser cannot show the 3D live"
+# Each page and something it says where it opens, both on a phone and on a computer; or any of several things.
 PAGES = {
     f"{FORGE}/workshop/coolevolve": "CoolEvolve",
     f"{FORGE}/workshop/job-hunt-copilot#4": "The ones that do not fit",     # the camera has to fly to that part
@@ -47,8 +49,8 @@ PAGES = {
     f"{FORGE}/galeria": "Galería de formatos",
     f"{FORGE}/en": "See the formats",
     f"{FORGE}/gallery": "Gallery of formats",
-    f"{FORGE}/gallery/datos#timeline": "Inside the timeline",
-    f"{FORGE}/gallery/revelado#lo-tuyo": "Make it yours",
+    f"{FORGE}/gallery/datos#timeline": ("Inside the timeline", NO_3D),
+    f"{FORGE}/gallery/revelado#lo-tuyo": ("Make it yours", NO_3D),
     "https://oleacarb.vercel.app/": "Sigue una tonelada",
     "https://oleacarb.vercel.app/en": "Follow one tonne",
     "https://oleacarb.vercel.app/en#simulador": "When does the",
@@ -125,19 +127,22 @@ def main() -> int:
     def visit(url: str, tag: str, note: str = "", should_move: bool = True) -> None:
         nonlocal code
         machine, words, before = is_machine(url), PAGES.get(url, ""), ""
+        options = (words,) if isinstance(words, str) else words
         for attempt in range(TRIES):
             frames = safari.shots(browser, url, tag, 25 + 15 * attempt, 5 if machine else 2)
             says = safari.sh(str(read), str(safari.OUT / f"{tag}-{len(frames) - 1}.png"))
-            there = plain(words) in plain(says) and not any(plain(line) in plain(says) for line in FAILED)
+            found = [option for option in options if plain(option) in plain(says)]
+            there = bool(found) and not any(plain(line) in plain(says) for line in FAILED)
             if there:
+                words = found[0]
                 break
             before = " ".join(says.split())[:300]
-            print(f"{url} does not say «{words}» but: {before}\n{certificate(url)}", flush=True)
+            print(f"{url} does not say «{' / '.join(options)}» but: {before}\n{certificate(url)}", flush=True)
         ink = painted(frames[-1])
         moved = safari.change([band(f, STAGE) for f in frames]) if machine else 0.0
         ok = there and ink > 0.02 and (not machine or (moved > safari.MOVES) == should_move)
         what = f"{ink:.0%} painted" + (f", {moved:.2%} changes" if machine else "")
-        result = f"says «{words or ' '.join(says.split())[:60]}»" if there else f"does not say «{words}»: {before}"
+        result = f"says «{words or ' '.join(says.split())[:60]}»" if there else f"does not say «{' / '.join(options)}»: {before}"
         if there and before:
             result += f", at try {attempt + 1}. Before: {before}"
         if machine:
