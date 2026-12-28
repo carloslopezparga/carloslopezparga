@@ -352,14 +352,97 @@ Prototype of a property record that will not let you sign until every required f
 <details>
 <summary>Six more, without a public repository</summary>
 
-| Project | What it does |
-| --- | --- |
-| **Event payouts**<br>Classy Night Society | An Excel and VBA system that settles what each artist, venue and staff member is owed, on their own terms. The payment cycle became 80% shorter. |
-| **3D office**<br>Half built | A miniature office where each desk is a project and each character a coding agent, live. The one waiting for an answer stands out. |
-| **Email summary**<br>First version | My first n8n workflow: it collects the day's email, hands it to Claude and leaves one summary in the inbox. It never replies for me. |
-| **Arbitrage detector**<br>Prototype | Reads live odds on several platforms and sends a Telegram alert when the right split would win whatever the result. |
-| **CS50 AI**<br>Course finished | Harvard's projects: a network that reads traffic signs, a Nim player that learns against itself, Bayesian networks, search, and a look at what BERT pays attention to. |
-| **A part in 316L steel**<br>ETSII-UPM | The full process to machine it, in four phases, with drawings and a workbook that works out times and cost. |
+Press a machine and it opens in GitHub's 3D viewer, where you can turn it around.
+
+<a href="assets/solids/payouts.stl">
+<picture>
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/payouts-dark.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/payouts-light.webp">
+  <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/payouts-dark.avif">
+  <source type="image/avif" srcset="assets/taller/payouts-light.avif">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/taller/payouts-dark.webp">
+  <img align="right" src="assets/taller/payouts-light.webp" width="400" alt="Orange tickets jump into a spreadsheet, next to a mirror ball. Its rows fill up, and cyan coins fall on three trays: five for the microphone, three for the door and two for the person.">
+</picture>
+</a>
+
+**Event payouts** (Classy Night Society). An Excel and VBA system that settles what each artist, venue and staff member is owed, on their own terms. The payment cycle became 80% shorter.
+
+<br clear="all">
+
+<a href="assets/solids/office.stl">
+<picture>
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/office-dark.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/office-light.webp">
+  <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/office-dark.avif">
+  <source type="image/avif" srcset="assets/taller/office-light.avif">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/taller/office-dark.webp">
+  <img align="right" src="assets/taller/office-light.webp" width="400" alt="Three little robots type at their desks. The one in the middle turns round and raises its hand under an orange speech bubble; a pointer presses it, the bubble turns cyan with a tick and the robot goes back to work.">
+</picture>
+</a>
+
+**3D office** (half built). A miniature office where each desk is a project and each character a coding agent, live. The one waiting for an answer stands out.
+
+<br clear="all">
+
+<a href="assets/solids/inbox.stl">
+<picture>
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/inbox-dark.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/inbox-light.webp">
+  <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/inbox-dark.avif">
+  <source type="image/avif" srcset="assets/taller/inbox-light.avif">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/taller/inbox-dark.webp">
+  <img align="right" src="assets/taller/inbox-light.webp" width="400" alt="Three blocks joined by cables. Orange envelopes fall into the first one, the star of the second turns while sparks of light reach it, and a cyan page comes out of the third.">
+</picture>
+</a>
+
+**Email summary** (first version). My first n8n workflow: it collects the day's email, hands it to Claude and leaves one summary in the inbox. It never replies for me.
+
+<br clear="all">
+
+<a href="assets/solids/odds.stl">
+<picture>
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/odds-dark.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/odds-light.webp">
+  <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/odds-dark.avif">
+  <source type="image/avif" srcset="assets/taller/odds-light.avif">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/taller/odds-dark.webp">
+  <img align="right" src="assets/taller/odds-light.webp" width="400" alt="A pair of scales in front of three boards with prices that change. Two orange coins jump to the lighter side until both weigh the same; then everything turns cyan and a paper plane flies off.">
+</picture>
+</a>
+
+**Arbitrage detector** (prototype). Reads live odds on several platforms and sends a Telegram alert when the right split would win whatever the result.
+
+<br clear="all">
+
+<a href="assets/solids/signs.stl">
+<picture>
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/signs-dark.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/signs-light.webp">
+  <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/signs-dark.avif">
+  <source type="image/avif" srcset="assets/taller/signs-light.avif">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/taller/signs-dark.webp">
+  <img align="right" src="assets/taller/signs-light.webp" width="400" alt="Traffic signs go by on a small road, in front of a camera. A network of beads lights up from left to right, and on a board the shape of the sign appears in cyan: a triangle, a circle or an octagon.">
+</picture>
+</a>
+
+**CS50 AI** (course finished). Harvard's projects: a network that reads traffic signs, a Nim player that learns against itself, Bayesian networks, search, and a look at what BERT pays attention to.
+
+<br clear="all">
+
+<a href="assets/solids/lathe.stl">
+<picture>
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/lathe-dark.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/lathe-light.webp">
+  <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/lathe-dark.avif">
+  <source type="image/avif" srcset="assets/taller/lathe-light.avif">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/taller/lathe-dark.webp">
+  <img align="right" src="assets/taller/lathe-light.webp" width="400" alt="A lathe turns an orange bar. The tool takes off what is not needed in four phases, with a lamp for each, and leaves a cyan part with four widths that ends up on a tray.">
+</picture>
+</a>
+
+**A part in 316L steel** (ETSII-UPM). The full process to machine it, in four phases, with drawings and a workbook that works out times and cost.
+
+<br clear="all">
 
 </details>
 

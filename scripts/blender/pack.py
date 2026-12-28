@@ -7,7 +7,9 @@ For each theme it writes `<scene>-<theme>.avif` (the loop) and
 browsers without AVIF).
 
 Why AVIF: it stores what moves, like a video. The same loop as an animated WebP
-weighs eight to ten times more.
+weighs eight to ten times more. It is made with SVT-AV1: at the size the loops
+are shown, nobody can tell them from the ones of the encoder inside Pillow, and
+they weigh a third less.
 
 Why the loop is not transparent: Safari and every browser on an iPhone play an
 animated AVIF but ignore its alpha channel, and would show a black box. So each
@@ -18,6 +20,8 @@ from __future__ import annotations
 
 import argparse
 import ast
+import os
+import subprocess
 from pathlib import Path
 
 import numpy as np
@@ -28,6 +32,8 @@ ROOT = HERE.parent.parent
 # github.com is #0D1117 and #FFFFFF; the dark one goes in one step off so that it comes out right after encoding
 HEROES = {"line", "forward", "campus"}      # they fill the page; the rest are shown at 440 px, half of 880
 PAGE = {"dark": (13, 16, 23), "light": (255, 255, 255)}
+CRF = 42                                    # lower is heavier. From here down, nobody can tell it from the frames
+BT709 = ["-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "iec61966-2-1", "-color_range", "pc"]
 
 
 def constants(scene: str) -> dict:
@@ -110,19 +116,47 @@ def over(frames: np.ndarray, page: tuple[int, int, int]) -> np.ndarray:
     return out
 
 
+def planes(frame: np.ndarray) -> bytes:
+    """RGB as the encoder wants it: light, and colour at half the size. Rounded once, so that the white of the page
+    is still white: ffmpeg's own conversion leaves it two steps greener, and the picture gets a border."""
+    r, g, b = np.moveaxis(frame.astype(np.float32), -1, 0)
+    y = 0.2126 * r + 0.7152 * g + 0.0722 * b
+    parts = [y]
+    for c in ((b - y) / 1.8556, (r - y) / 1.5748):
+        parts.append((c[0::2, 0::2] + c[1::2, 0::2] + c[0::2, 1::2] + c[1::2, 1::2]) / 4 + 128)
+    return b"".join(np.rint(p).clip(0, 255).astype(np.uint8).tobytes() for p in parts)
+
+
+def ffmpeg() -> str:
+    """The one that `pip install imageio-ffmpeg` brings, or else the one of the computer."""
+    try:
+        import imageio_ffmpeg
+        return imageio_ffmpeg.get_ffmpeg_exe()
+    except ImportError:
+        return "ffmpeg"
+
+
+def save_loop(frames: np.ndarray, path: Path, fps: float, crf: int = CRF) -> None:
+    """An animated AVIF that plays forever. Width and height have to be even."""
+    h, w = frames.shape[1:3]
+    subprocess.run([ffmpeg(), "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "yuv420p", *BT709, "-s", f"{w}x{h}",
+                    "-r", str(fps), "-i", "-", *BT709, "-c:v", "libsvtav1", "-preset", "2", "-crf", str(crf),
+                    "-g", "600", "-svtav1-params", "tune=0", str(path)],
+                   input=b"".join(planes(f) for f in frames), check=True, env={**os.environ, "SVT_LOG": "1"})     # 1: only errors
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("scene")
     ap.add_argument("--frames", type=Path, default=ROOT / "out")
     ap.add_argument("--dest", type=Path, default=ROOT / "assets" / "taller")
     ap.add_argument("--width", type=int, help="reduce to this width (default: the WIDTH of the scene, or 880, and 1600 for the heroes)")
-    ap.add_argument("--quality", type=int, help="default: 58, and 62 for the heroes: higher weighs half as much again, and nobody can tell")
+    ap.add_argument("--crf", type=int, default=CRF, help=f"quality, {CRF} by default: lower is better, and heavier")
     ap.add_argument("--fps", type=float)
     ap.add_argument("--name", help="name of the files, if not the scene's")
     a = ap.parse_args()
     const = constants(a.scene)
     a.width = a.width or const.get("WIDTH") or (1600 if a.scene in HEROES else 880)
-    a.quality = a.quality or (62 if a.scene in HEROES else 58)
 
     fps, still, name = a.fps or const.get("FPS", 18), const.get("STILL", 0.25), a.name or a.scene
     a.dest.mkdir(parents=True, exist_ok=True)
@@ -139,12 +173,10 @@ def main() -> None:
     y1 -= (y1 - y0) % 2
     for theme, frames in sets.items():
         frames = feather(steady(frames[:, y0:y1]))
-        images = [Image.fromarray(f) for f in over(frames, PAGE[theme])]
         loop = a.dest / f"{name}-{theme}.avif"
-        images[0].save(loop, save_all=True, append_images=images[1:], duration=round(1000 / fps),
-                       quality=a.quality, speed=4)
+        save_loop(over(frames, PAGE[theme]), loop, fps, a.crf)
         Image.fromarray(frames[round(still * len(frames)) % len(frames)]).save(a.dest / f"{name}-{theme}.webp", quality=88, method=6)
-        print(f"{loop.name}: {len(images)} frames, {images[0].width}×{images[0].height}, {loop.stat().st_size / 1e3:.0f} kB")
+        print(f"{loop.name}: {len(frames)} frames, {frames.shape[2]}×{frames.shape[1]}, {loop.stat().st_size / 1e3:.0f} kB")
 
 
 if __name__ == "__main__":
