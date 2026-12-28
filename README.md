@@ -11,7 +11,7 @@
 
 Industrial Engineering student at ETSII-UPM (Madrid) and Tech Operations Intern at PropHero. I look for the manual work in a process and replace it with code, low-code and AI.
 
-**[LinkedIn](https://www.linkedin.com/in/carloslopezparga)** &nbsp;·&nbsp; **[At PropHero](#at-prophero)** &nbsp;·&nbsp; **[Projects](#projects)** &nbsp;·&nbsp; Open to internships in 2027: AI, automation and data
+**[LinkedIn](https://www.linkedin.com/in/carloslopezparga)** &nbsp;·&nbsp; **[At PropHero](#at-prophero)** &nbsp;·&nbsp; **[Projects](#projects)** &nbsp;·&nbsp; **[En español](README.es.md)** &nbsp;·&nbsp; Open to internships in 2027: AI, automation and data
 
 ## Right now
 
@@ -39,12 +39,12 @@ The code is private, so this is what changed with each project and where it stan
 
 | Project | What changed |
 | --- | --- |
-| **Weekly project report**<br>In production | *Before:* written by hand every week.<br>*Now:* it reads the team's notes, sums them up with AI and sends itself every Monday, unless a person edits or stops it. It also shows what is waiting for renovation, and why. |
+| **Weekly project report**<br>In production | *Before:* written by hand every week.<br>*Now:* it reads the team's notes, sums them up with AI and sends itself every Monday. A person can edit it or stop it first. It also shows what is waiting for renovation, and why. |
 | **Launch readiness**<br>In production | *Before:* a spreadsheet per team.<br>*Now:* one place, updated every morning: what each property still needs before it goes on sale, and whether it will make its date. |
 | **Revenue dashboard**<br>Being validated | *Before:* two spreadsheets, side by side.<br>*Now:* invoices matched one by one with Finance. Each difference becomes an alert for whoever can settle it. |
 | **Revenue by contract**<br>Being validated | *Before:* open the contract and redo the sum.<br>*Now:* the terms, written once as rules, applied to every sale, every hour. |
 | **Leadership brief**<br>Ready, not sending yet | *Before:* an email written by hand from a long sheet.<br>*Now:* rules pick what matters, AI writes it, and every figure is checked against the sheet. |
-| **Partner pipeline**<br>Being validated | *Before:* a sheet you had to know how to read.<br>*Now:* the funnel, the map and the last two weeks at a glance, and who is missing a next step. |
+| **Partner pipeline**<br>Being validated | *Before:* a sheet you had to know how to read.<br>*Now:* the funnel, the map and the last two weeks at a glance, and which contacts have no next step. |
 
 **Also in progress:** the dates of a client document, worked out from the project's own data; a launch checklist read from each project's financial model; and a split of renovation costs that Finance can invoice from.
 
@@ -268,7 +268,7 @@ Prototype of a property record that will not let you sign until every required f
 | **Event payouts**<br>Classy Night Society | An Excel and VBA system that settles what each artist, venue and staff member is owed, on their own terms. The payment cycle became 80% shorter. |
 | **3D office**<br>Half built | A miniature office where each desk is a project and each character a coding agent, live. The one waiting for an answer stands out. |
 | **Email summary**<br>First version | My first n8n workflow: it collects the day's email, hands it to Claude and leaves one summary in the inbox. It never replies for me. |
-| **Arbitrage detector**<br>Prototype | Reads the odds of several platforms, live, and sends a Telegram alert when the best ones add up to less than 100%. |
+| **Arbitrage detector**<br>Prototype | Reads live odds on several platforms and sends a Telegram alert when the right split would win whatever the result. |
 | **CS50 AI**<br>Course finished | Harvard's projects: a network that reads traffic signs, a Nim player that learns against itself, Bayesian networks, search, and a look at what BERT pays attention to. |
 | **A part in 316L steel**<br>ETSII-UPM | The full process to machine it, in four phases, with drawings and a workbook that works out times and cost. |
 
