@@ -5,17 +5,21 @@
 
 `scripts/safari/test.py` looks after the pictures of the READMEs; this one opens the pages those READMEs link to. It
 needs a Mac with Xcode: `.github/workflows/safari-live.yml` runs it on GitHub's. Each page is opened in the real Safari
-and photographed a few times. The machines of the workshop have to move, in 3D or, without WebGL, in a recording: which
-of the two it was, the photographs tell. And they have to stop when the system asks for less motion. The rest have to
-draw something. The photographs are kept, so that a person can look at them too.
+and photographed a few times, and the photograph is read: it has to say what that page says. (A page of Safari's own,
+"This Connection Is Not Private", is also something on the screen.) One that does not say it is opened again before it
+counts. The machines of the workshop have to move too, in 3D or, without WebGL, in a recording: which of the two it was,
+the photographs tell. And they have to stop when the system asks for less motion. The photographs are kept, so that a
+person can look at them too.
 
-Exit code: 0 everything as expected, 1 something is blank, or still when it should move.
+Exit code: 0 everything as expected, 1 a page does not say what it should, or is still when it should move.
 """
 from __future__ import annotations
 
 import importlib.util
+import subprocess
 import sys
 import time
+import unicodedata
 from pathlib import Path
 
 from PIL import Image
@@ -25,22 +29,26 @@ safari = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(safari)
 
 FORGE = "https://motionforge-gamma.vercel.app"
-PAGES = [
-    f"{FORGE}/workshop/coolevolve",
-    f"{FORGE}/workshop/job-hunt-copilot#4",         # with a part in the address: the camera has to fly to it
-    f"{FORGE}/taller/quant-vol-stack#3",
-    f"{FORGE}/workshop/motionforge",
-    f"{FORGE}/taller/oleacarb#2",
-    f"{FORGE}/taller/quant-vol-stack#precio",
-    f"{FORGE}/workshop/coolevolve#evoluciona",
-    f"{FORGE}/demo/job-hunt/report.html",
-    f"{FORGE}/demo/quant/panel.html",
-    f"{FORGE}/workshop",
-    f"{FORGE}/",
-    f"{FORGE}/galeria",
-    "https://oleacarb.vercel.app/",
-    "https://handover-demo.vercel.app/",
-]
+# Each page and something it says where it opens, both on a phone and on a computer.
+PAGES = {
+    f"{FORGE}/workshop/coolevolve": "CoolEvolve",
+    f"{FORGE}/workshop/job-hunt-copilot#4": "The ones that do not fit",     # the camera has to fly to that part
+    f"{FORGE}/taller/quant-vol-stack#3": "Colas gordas",
+    f"{FORGE}/workshop/motionforge": "The template this site is built with",
+    f"{FORGE}/taller/oleacarb#2": "El calor",
+    f"{FORGE}/taller/quant-vol-stack#precio": "Distancia al precio a batir",
+    f"{FORGE}/workshop/coolevolve#evoluciona": "Each dot is a program",
+    f"{FORGE}/demo/job-hunt/report.html": "Job shortlist",
+    f"{FORGE}/demo/quant/panel.html": "Simulador Polymarket",
+    f"{FORGE}/workshop": "Five projects, five machines",
+    f"{FORGE}/": "Ver los formatos",
+    f"{FORGE}/galeria": "Galería de formatos",
+    "https://oleacarb.vercel.app/": "Sigue una tonelada",
+    "https://handover-demo.vercel.app/": "Embudo de viviendas",
+}
+TRIES = 3
+# What Safari says when the page never came.
+FAILED = ("This Connection Is Not Private", "Can't Open the Page", "Cannot open the page")
 STAGE = (0.13, 0.46)                # where a machine is on the screen: under the clock, over the words
 PAGE = (0.13, 0.86)
 
@@ -61,6 +69,29 @@ def painted(shot: Image.Image) -> float:
     return 1 - max(count for count, _ in small.getcolors()) / (200 * 300)
 
 
+def plain(text: str) -> str:
+    """Letters and figures only: how a line was broken, or an accent that was not read, does not matter."""
+    return "".join(c for c in unicodedata.normalize("NFD", text).lower() if c.isalnum())
+
+
+def reader() -> Path:
+    tool = safari.OUT / "read"
+    safari.sh("swiftc", "-O", str(Path(__file__).parent / "safari/read.swift"), "-o", str(tool))
+    return tool
+
+
+def certificate(url: str) -> str:
+    """Who signed the site this Mac gets, and until when: for a page that Safari does not trust."""
+    host = url.split("/")[2]
+    try:
+        chain = subprocess.run(["openssl", "s_client", "-connect", f"{host}:443", "-servername", host], input="",
+                               capture_output=True, text=True, timeout=30).stdout
+        return " ".join(subprocess.run(["openssl", "x509", "-noout", "-issuer", "-subject", "-dates"], input=chain,
+                                       capture_output=True, text=True, timeout=30).stdout.split())
+    except (OSError, subprocess.TimeoutExpired) as e:
+        return f"no certificate: {e}"
+
+
 def less_motion_on_mac(on: bool) -> None:
     """GitHub's Macs come with "reduce motion" on, and the pages obey it: it has to be off to see what moves."""
     for domain, key in (("com.apple.universalaccess", "reduceMotion"), ("com.apple.Accessibility", "ReduceMotionEnabled")):
@@ -71,8 +102,9 @@ def less_motion_on_mac(on: bool) -> None:
 
 
 def main() -> int:
-    where, pages = sys.argv[1], sys.argv[2:] or PAGES
+    where, pages = sys.argv[1], sys.argv[2:] or list(PAGES)
     safari.OUT.mkdir(exist_ok=True)
+    read = reader()
     if where == "mac":
         less_motion_on_mac(False)
     browser = safari.IPhone() if where == "iphone" else safari.Mac()
@@ -84,14 +116,25 @@ def main() -> int:
 
     def visit(url: str, tag: str, note: str = "", should_move: bool = True) -> None:
         nonlocal code
-        machine = is_machine(url)
-        frames = safari.shots(browser, url, tag, 25, 5 if machine else 2)
+        machine, words, before = is_machine(url), PAGES.get(url, ""), ""
+        for attempt in range(TRIES):
+            frames = safari.shots(browser, url, tag, 25 + 15 * attempt, 5 if machine else 2)
+            says = safari.sh(str(read), str(safari.OUT / f"{tag}-{len(frames) - 1}.png"))
+            there = plain(words) in plain(says) and not any(plain(line) in plain(says) for line in FAILED)
+            if there:
+                break
+            before = " ".join(says.split())[:300]
+            print(f"{url} does not say «{words}» but: {before}\n{certificate(url)}", flush=True)
         ink = painted(frames[-1])
         moved = safari.change([band(f, STAGE) for f in frames]) if machine else 0.0
-        ok = ink > 0.02 and (not machine or (moved > safari.MOVES) == should_move)
+        ok = there and ink > 0.02 and (not machine or (moved > safari.MOVES) == should_move)
         what = f"{ink:.0%} painted" + (f", {moved:.2%} changes" if machine else "")
-        result = ("moves" if moved > safari.MOVES else "still") if machine else ("drawn" if ink > 0.02 else "blank")
-        lines.append(f"| {url.removeprefix('https://')}{note} | {what} | {result}{'' if ok else ' ✗'} |")
+        result = f"says «{words or ' '.join(says.split())[:60]}»" if there else f"does not say «{words}»: {before}"
+        if there and before:
+            result += f", at try {attempt + 1}. Before: {before}"
+        if machine:
+            result += ", moves" if moved > safari.MOVES else ", still"
+        lines.append(f"| {url.removeprefix('https://')}{note} | {what} | {result.replace('|', '/')}{'' if ok else ' ✗'} |")
         code = max(code, 0 if ok else 1)
 
     for n, url in enumerate(pages):
