@@ -189,10 +189,13 @@ def shots(browser, url: str, tag: str, wait: float, n: int = 8) -> list[Image.Im
     print("Looking at", tag, flush=True)
     browser.open(url)
     time.sleep(wait)
-    files = [OUT / f"{tag}-{k}.png" for k in range(n)]
-    for f in files:
-        browser.shot(f)
+    files, start = [], time.monotonic()
+    for k in range(n):
+        files.append(OUT / f"{tag}-{k}.png")
+        browser.shot(files[-1])
         time.sleep(0.55)            # eight of them cover a loop of 4 s: the slow ones have time to move
+        if k >= 3 and time.monotonic() - start > 20:        # a page full of loops: a minute per screenshot
+            break
     return [Image.open(f).convert("RGB") for f in files]
 
 
