@@ -114,15 +114,15 @@ def main() -> None:
     ap.add_argument("scene")
     ap.add_argument("--frames", type=Path, default=ROOT / "out")
     ap.add_argument("--dest", type=Path, default=ROOT / "assets" / "taller")
-    ap.add_argument("--width", type=int, help="reduce to this width (default: 960, and 1600 for the heroes)")
+    ap.add_argument("--width", type=int, help="reduce to this width (default: the WIDTH of the scene, or 960, and 1600 for the heroes)")
     ap.add_argument("--quality", type=int, help="default: 70, and 74 for the heroes")
     ap.add_argument("--fps", type=float)
     ap.add_argument("--name", help="name of the files, if not the scene's")
     a = ap.parse_args()
-    a.width = a.width or (1600 if a.scene in HEROES else 960)
+    const = constants(a.scene)
+    a.width = a.width or const.get("WIDTH") or (1600 if a.scene in HEROES else 960)
     a.quality = a.quality or (74 if a.scene in HEROES else 70)
 
-    const = constants(a.scene)
     fps, still, name = a.fps or const.get("FPS", 18), const.get("STILL", 0.25), a.name or a.scene
     a.dest.mkdir(parents=True, exist_ok=True)
     sets = {}
