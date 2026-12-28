@@ -45,7 +45,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: repo/${{ github.event.repository.name }}/${{ inputs.folder }}/package-lock.json
+          cache-dependency-path: repo/**/package-lock.json
       - name: Build and start the website
         if: inputs.site != ''
         working-directory: repo/${{ github.event.repository.name }}/${{ inputs.folder }}
