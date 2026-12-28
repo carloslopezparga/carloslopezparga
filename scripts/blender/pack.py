@@ -59,16 +59,17 @@ def rows(frames: np.ndarray, pad: int = 10) -> tuple[int, int]:
 
 
 def steady(frames: np.ndarray, limit: int = 6) -> np.ndarray:
-    """What does not move, does not change: pixels within `limit` of the loop's median take its value."""
-    med = np.median(frames[::2], axis=0).astype(np.uint8)
+    """What does not move, does not change: pixels close to the loop's median take its value. The ones that are
+    neither still nor moving, as in the shadow of something that comes and goes, stay in between: no step shows."""
+    med = np.median(frames[::2], axis=0).astype(np.uint8).astype(np.float32)
     out = np.empty_like(frames)
     for i, a in enumerate(frames):
-        moved = (np.abs(a.astype(np.int16) - med).max(axis=-1) > limit)
+        moved = ((np.abs(a - med).max(axis=-1) - limit / 2) / limit).clip(0, 1)
         near = moved.copy()                       # …unless something is moving right next to them
         for dy in range(-2, 3):
             for dx in range(-2, 3):
-                near |= np.roll(moved, (dy, dx), (0, 1))
-        out[i] = np.where(near[..., None], a, med)
+                np.maximum(near, np.roll(moved, (dy, dx), (0, 1)), out=near)
+        out[i] = np.rint(med + (a - med) * near[..., None]).astype(np.uint8)
     return out
 
 

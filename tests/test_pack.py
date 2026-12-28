@@ -31,5 +31,16 @@ class Feather(unittest.TestCase):
         self.assertLess(column.max(), 12)
 
 
+class Steady(unittest.TestCase):
+    def test_a_soft_shadow_that_comes_and_goes_leaves_no_step(self):
+        frames = np.zeros((9, 40, 120, 4), np.uint8)
+        frames[..., 3] = 80
+        frames[0, :, :, 3] += np.linspace(0, 24, 120).astype(np.uint8)       # in one frame it is a little darker
+        row = pack.steady(frames)[0, 20, :, 3].astype(int)
+        self.assertEqual(row[0], 80)                    # where nothing moves, the median
+        self.assertEqual(row[-1], 104)                  # where it does, what was drawn
+        self.assertLessEqual(np.abs(np.diff(row)).max(), 2)
+
+
 if __name__ == "__main__":
     unittest.main()
