@@ -5,9 +5,9 @@
 
 `scripts/safari/test.py` looks after the pictures of the READMEs; this one opens the pages those READMEs link to. It
 needs a Mac with Xcode: `.github/workflows/safari-live.yml` runs it on GitHub's. Each page is opened in the real Safari
-and photographed a few times. The machines of the workshop have to move, because without WebGL the page falls back to a
-photo; and they have to stop when the phone asks for less motion. The rest have to draw something. The photographs are
-kept, so that a person can look at them too.
+and photographed a few times. The machines of the workshop have to move, in 3D or, without WebGL, in a recording: which
+of the two it was, the photographs tell. And they have to stop when the phone asks for less motion. The rest have to
+draw something. The photographs are kept, so that a person can look at them too.
 
 Exit code: 0 everything as expected, 1 something is blank, or still when it should move.
 """
@@ -31,6 +31,8 @@ PAGES = [
     f"{FORGE}/taller/quant-vol-stack#3",
     f"{FORGE}/workshop/motionforge",
     f"{FORGE}/taller/oleacarb#2",
+    f"{FORGE}/taller/quant-vol-stack#precio",
+    f"{FORGE}/demo/job-hunt/report.html",
     f"{FORGE}/workshop",
     f"{FORGE}/",
     f"{FORGE}/galeria",
@@ -43,7 +45,7 @@ PAGE = (0.13, 0.86)
 
 def is_machine(url: str) -> bool:
     path = url.split("#")[0].split("vercel.app")[-1].strip("/").split("/")
-    return len(path) == 2 and path[0] in ("workshop", "taller")
+    return len(path) == 2 and path[0] in ("workshop", "taller") and "#precio" not in url
 
 
 def band(shot: Image.Image, part: tuple[float, float]) -> Image.Image:
