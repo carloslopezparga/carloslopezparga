@@ -53,6 +53,8 @@ The code is private, so this is what changed with each project and where it stan
 <details>
 <summary>How each one works, with a machine for each</summary>
 
+Press a machine and its project opens in 3D. Orange goes in, cyan comes out.
+
 <a href="https://motionforge-gamma.vercel.app/workshop/prophero#2">
 <picture>
   <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/weekly-dark.webp">
