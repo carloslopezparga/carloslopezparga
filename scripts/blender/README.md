@@ -10,6 +10,7 @@ Each picture on the profile is a small 3D scene written in Python: no modelling 
 | [`pack.py`](pack.py) | Turns the frames into an animated AVIF and a still WebP, for GitHub's dark and light themes. |
 | [`render-3d.yml`](../../.github/workflows/render-3d.yml) | Does all of it on GitHub Actions, in 16 slices per scene. |
 | [`web.py`](web.py) | Exports a machine to be played live in a page: its geometry in a GLB, its motion in a JSON. |
+| [`solid.py`](solid.py) | Exports a machine as a solid that GitHub can open and turn. |
 
 ## The rules
 
@@ -52,13 +53,23 @@ repository, which fills the page, ask for the full size: `--width 1600 --quality
 
 ## The same machines, live
 
-Five of them can be opened in [the workshop](https://motionforge-gamma.vercel.app/workshop): turned around, stopped, dragged through time and clicked part by part. No render there: the browser draws them.
+Six of them can be opened in [the workshop](https://motionforge-gamma.vercel.app/workshop): turned around, stopped, dragged through time and clicked part by part. No render there: the browser draws them.
 
 ```bash
-python scripts/blender/web.py racks sorter slices forge kiln --dest out/web
+python scripts/blender/web.py racks sorter slices forge kiln sheets --dest out/web
 ```
 
 `web.py` poses the scene at every frame of its loop and writes down what changes. Whatever stays still is joined into one mesh per material, and it carries its own shade: how dark each corner is gets worked out here, once, so that a phone does not have to. The page that plays them is in [MotionForge](https://github.com/carloslopezparga/motionforge), and [its guide](https://github.com/carloslopezparga/motionforge/blob/main/docs/workshop.md) tells the rest.
+
+## Turn one here
+
+GitHub has a viewer for solids, so there is no need to leave: open a file and drag it. A solid has one colour and stands still, at the moment of the still picture.
+
+[`line`](../../assets/solids/line.stl) · [`sheets`](../../assets/solids/sheets.stl) · [`racks`](../../assets/solids/racks.stl) · [`sorter`](../../assets/solids/sorter.stl) · [`slices`](../../assets/solids/slices.stl) · [`forge`](../../assets/solids/forge.stl) · [`kiln`](../../assets/solids/kiln.stl) · [`network`](../../assets/solids/network.stl) · [`record`](../../assets/solids/record.stl)
+
+```bash
+python scripts/blender/solid.py line
+```
 
 ## Tests
 
