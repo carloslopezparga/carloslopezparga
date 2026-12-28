@@ -30,7 +30,10 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v5
+      # A change here cannot stop the loops of the other repositories: they are looked at once a month, and by hand.
+      # With them the iPhone takes an hour and a half; without them, about half an hour.
       - name: The other repositories
+        if: github.event_name != 'pull_request'
         run: |
           for r in coolevolve handover-demo job-hunt-copilot motionforge oleacarb-project quant-vol-stack; do
             git clone -q --depth 1 "https://github.com/${{ github.repository_owner }}/$r" "other/$r"
