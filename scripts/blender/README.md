@@ -108,7 +108,7 @@ python web.py racks sorter \
 
 GitHub has a viewer for solids, so there is no need to leave: open a file and drag it. A solid has one colour and stands still, at the moment of the still picture.
 
-[`line`](../../assets/solids/line.stl) · [`sheets`](../../assets/solids/sheets.stl) · [`racks`](../../assets/solids/racks.stl) · [`sorter`](../../assets/solids/sorter.stl) · [`slices`](../../assets/solids/slices.stl) · [`forge`](../../assets/solids/forge.stl) · [`kiln`](../../assets/solids/kiln.stl) · [`network`](../../assets/solids/network.stl) · [`record`](../../assets/solids/record.stl)
+[`line`](../../assets/solids/line.stl) · [`sheets`](../../assets/solids/sheets.stl) · [`racks`](../../assets/solids/racks.stl) · [`sorter`](../../assets/solids/sorter.stl) · [`slices`](../../assets/solids/slices.stl) · [`forge`](../../assets/solids/forge.stl) · [`kiln`](../../assets/solids/kiln.stl) · [`network`](../../assets/solids/network.stl) · [`record`](../../assets/solids/record.stl) · [`weekly`](../../assets/solids/weekly.stl) · [`launch`](../../assets/solids/launch.stl) · [`match`](../../assets/solids/match.stl) · [`terms`](../../assets/solids/terms.stl) · [`brief`](../../assets/solids/brief.stl) · [`funnel`](../../assets/solids/funnel.stl)
 
 ```bash
 python solid.py line

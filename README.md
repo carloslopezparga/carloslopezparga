@@ -66,7 +66,7 @@ Press a machine and its project opens in 3D. Orange goes in, cyan comes out.
 </picture>
 </a>
 
-**Weekly project report.** A person confirms which projects are in. The tool reminds on Slack whoever has not updated theirs and turns each note into one or two sentences. The draft can be edited until it leaves, on Monday, from the account of whoever signs it.
+**Weekly project report.** A person confirms which projects are in. The tool reminds on Slack whoever has not updated theirs and turns each note into one or two sentences. The draft can be edited until it leaves, on Monday, from the account of whoever signs it. [Turn its machine around](assets/solids/weekly.stl).
 
 <br clear="all">
 
@@ -81,7 +81,7 @@ Press a machine and its project opens in 3D. Orange goes in, cyan comes out.
 </picture>
 </a>
 
-**Launch readiness.** Every morning it reads the database and each team's sheet, counts what is left, flags what is running late and compares the promised date with the real one. Hover over a figure and it says how it was worked out.
+**Launch readiness.** Every morning it reads the database and each team's sheet, counts what is left, flags what is running late and compares the promised date with the real one. Hover over a figure and it says how it was worked out. [Turn its machine around](assets/solids/launch.stl).
 
 <br clear="all">
 
@@ -96,7 +96,7 @@ Press a machine and its project opens in 3D. Orange goes in, cyan comes out.
 </picture>
 </a>
 
-**Revenue dashboard.** It reads the master sheet every hour and Finance's collections every day, and matches them invoice by invoice, not by totals. An alert closes itself once both agree.
+**Revenue dashboard.** It reads the master sheet every hour and Finance's collections every day, and matches them invoice by invoice, not by totals. An alert closes itself once both agree. [Turn its machine around](assets/solids/match.stl).
 
 <br clear="all">
 
@@ -111,7 +111,7 @@ Press a machine and its project opens in 3D. Orange goes in, cyan comes out.
 </picture>
 </a>
 
-**Revenue by contract.** Each term is a rule, applied sale by sale. The result sits next to the figures of the database and of the team, and you see which term a difference comes from.
+**Revenue by contract.** Each term is a rule, applied sale by sale. The result sits next to the figures of the database and of the team, and you see which term a difference comes from. [Turn its machine around](assets/solids/terms.stl).
 
 <br clear="all">
 
@@ -126,7 +126,7 @@ Press a machine and its project opens in 3D. Orange goes in, cyan comes out.
 </picture>
 </a>
 
-**Leadership brief.** It compares the new update with the last one and puts first what has a close date and money at stake. A person reviews it on screen before it goes anywhere.
+**Leadership brief.** It compares the new update with the last one and puts first what has a close date and money at stake. A person reviews it on screen before it goes anywhere. [Turn its machine around](assets/solids/brief.stl).
 
 <br clear="all">
 
@@ -141,7 +141,7 @@ Press a machine and its project opens in 3D. Orange goes in, cyan comes out.
 </picture>
 </a>
 
-**Partner pipeline.** One definition for each stage, how many contacts are in it, overall and by area, and a summary of the fortnight ready to paste into an email. It contacts nobody.
+**Partner pipeline.** One definition for each stage, how many contacts are in it, overall and by area, and a summary of the fortnight ready to paste into an email. It contacts nobody. [Turn its machine around](assets/solids/funnel.stl).
 
 <br clear="all">
 

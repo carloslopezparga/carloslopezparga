@@ -66,7 +66,7 @@ Al pulsar una máquina, su proyecto se abre en 3D. Lo naranja entra; lo cian sal
 </picture>
 </a>
 
-**Informe semanal de proyectos.** Una persona confirma qué proyectos entran. La herramienta avisa por Slack a quien no ha puesto al día el suyo y convierte cada nota en una o dos frases. El borrador se puede corregir hasta que sale, el lunes, desde la cuenta de quien lo firma.
+**Informe semanal de proyectos.** Una persona confirma qué proyectos entran. La herramienta avisa por Slack a quien no ha puesto al día el suyo y convierte cada nota en una o dos frases. El borrador se puede corregir hasta que sale, el lunes, desde la cuenta de quien lo firma. [Gira su máquina](assets/solids/weekly.stl).
 
 <br clear="all">
 
@@ -81,7 +81,7 @@ Al pulsar una máquina, su proyecto se abre en 3D. Lo naranja entra; lo cian sal
 </picture>
 </a>
 
-**Preparación de lanzamientos.** Cada mañana lee la base de datos y la hoja de cada equipo, cuenta lo que falta, señala lo que va tarde y compara la fecha prometida con la real. Al pasar por encima de una cifra, dice cómo se ha calculado.
+**Preparación de lanzamientos.** Cada mañana lee la base de datos y la hoja de cada equipo, cuenta lo que falta, señala lo que va tarde y compara la fecha prometida con la real. Al pasar por encima de una cifra, dice cómo se ha calculado. [Gira su máquina](assets/solids/launch.stl).
 
 <br clear="all">
 
@@ -96,7 +96,7 @@ Al pulsar una máquina, su proyecto se abre en 3D. Lo naranja entra; lo cian sal
 </picture>
 </a>
 
-**Cuadro de ingresos.** Lee la hoja maestra cada hora y los cobros de Finanzas cada día, y los cruza factura a factura, no por totales. El aviso se cierra por sí solo en cuanto las dos coinciden.
+**Cuadro de ingresos.** Lee la hoja maestra cada hora y los cobros de Finanzas cada día, y los cruza factura a factura, no por totales. El aviso se cierra por sí solo en cuanto las dos coinciden. [Gira su máquina](assets/solids/match.stl).
 
 <br clear="all">
 
@@ -111,7 +111,7 @@ Al pulsar una máquina, su proyecto se abre en 3D. Lo naranja entra; lo cian sal
 </picture>
 </a>
 
-**Ingresos según contrato.** Cada condición es una regla que se aplica venta a venta. El resultado sale junto a las cifras de la base de datos y del equipo, y se ve de qué condición viene una diferencia.
+**Ingresos según contrato.** Cada condición es una regla que se aplica venta a venta. El resultado sale junto a las cifras de la base de datos y del equipo, y se ve de qué condición viene una diferencia. [Gira su máquina](assets/solids/terms.stl).
 
 <br clear="all">
 
@@ -126,7 +126,7 @@ Al pulsar una máquina, su proyecto se abre en 3D. Lo naranja entra; lo cian sal
 </picture>
 </a>
 
-**Resumen para dirección.** Compara la actualización nueva con la anterior y pone delante lo que tiene fecha cercana y dinero en juego. Una persona lo revisa en pantalla antes de que salga a ningún sitio.
+**Resumen para dirección.** Compara la actualización nueva con la anterior y pone delante lo que tiene fecha cercana y dinero en juego. Una persona lo revisa en pantalla antes de que salga a ningún sitio. [Gira su máquina](assets/solids/brief.stl).
 
 <br clear="all">
 
@@ -141,7 +141,7 @@ Al pulsar una máquina, su proyecto se abre en 3D. Lo naranja entra; lo cian sal
 </picture>
 </a>
 
-**Embudo de captación.** Una definición por etapa, cuántos contactos hay en cada una, en total y por zonas, y un resumen de la quincena listo para pegar en un correo. No contacta con nadie.
+**Embudo de captación.** Una definición por etapa, cuántos contactos hay en cada una, en total y por zonas, y un resumen de la quincena listo para pegar en un correo. No contacta con nadie. [Gira su máquina](assets/solids/funnel.stl).
 
 <br clear="all">
 
