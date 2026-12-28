@@ -49,6 +49,16 @@ class Checker(unittest.TestCase):
         self.assertIn("missing section: #nowhere", self.problems(GOOD + "[x](#nowhere)"))
         self.assertIn("missing section: notes.md#nowhere", self.problems(GOOD + "[x](notes.md#nowhere)"))
 
+    def test_its_own_workflows_are_looked_for_in_the_folder(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d) / "repo"
+            (root / ".github" / "workflows").mkdir(parents=True)
+            (root / ".github" / "workflows" / "new.yml").write_text("name: new")
+            page = "https://github.com/someone/repo/actions/workflows/"
+            (root / "README.md").write_text(f"# T\n\n[a]({page}new.yml) [b]({page}gone.yml)\n")
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(check(root / "README.md", root, False), [f"missing workflow: {page}gone.yml"])
+
     def test_the_pages_of_the_project_are_looked_for_in_the_copy(self):
         """A page that this change adds is not published yet: it has to be in the copy that is running here."""
         from check_readme import own_page
