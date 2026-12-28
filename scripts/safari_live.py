@@ -29,8 +29,9 @@ safari = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(safari)
 
 FORGE = "https://motionforge-gamma.vercel.app"
-# What needs the live 3D says so in a browser without WebGL, such as the one of GitHub's Macs, and shows the recording.
-NO_3D = "This browser cannot show the 3D live"
+# What needs the live 3D says so in a browser without WebGL, such as the one of GitHub's Macs, and shows the recording:
+# "This browser cannot show the 3D live". It is small print, and only its middle is always read without a mistake.
+NO_3D = "cannot show the 3D"
 # Each page and something it says where it opens, both on a phone and on a computer; or any of several things.
 PAGES = {
     f"{FORGE}/workshop/coolevolve": "CoolEvolve",
@@ -136,7 +137,7 @@ def main() -> int:
             if there:
                 words = found[0]
                 break
-            before = " ".join(says.split())[:300]
+            before = " ".join(says.split())[:600]
             print(f"{url} does not say «{' / '.join(options)}» but: {before}\n{certificate(url)}", flush=True)
         ink = painted(frames[-1])
         moved = safari.change([band(f, STAGE) for f in frames]) if machine else 0.0
