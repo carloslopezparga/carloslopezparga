@@ -29,7 +29,7 @@ Industrial Engineering student at ETSII-UPM (Madrid) and Tech Operations Intern 
   <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/sheets-dark.avif">
   <source type="image/avif" srcset="assets/taller/sheets-light.avif">
   <source media="(prefers-color-scheme: dark)" srcset="assets/taller/sheets-dark.webp">
-  <img align="right" src="assets/taller/sheets-light.webp" width="440" alt="Three spreadsheets stand on the left; one by one, their orange cells fly to a screen on the right and turn cyan, each in its row. One row stays orange until a pointer clicks on it.">
+  <img loading="lazy" align="right" src="assets/taller/sheets-light.webp" width="440" alt="Three spreadsheets stand on the left; one by one, their orange cells fly to a screen on the right and turn cyan, each in its row. One row stays orange until a pointer clicks on it.">
 </picture>
 </a>
 
@@ -62,7 +62,7 @@ Press a machine and its project opens in 3D. Orange goes in, cyan comes out.
   <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/weekly-dark.avif">
   <source type="image/avif" srcset="assets/taller/weekly-light.avif">
   <source media="(prefers-color-scheme: dark)" srcset="assets/taller/weekly-dark.webp">
-  <img align="right" src="assets/taller/weekly-light.webp" width="400" alt="Three orange notes jump one by one into a machine. A cyan letter comes out, closes itself and goes into the letter box when the first day of the calendar lights up.">
+  <img loading="lazy" align="right" src="assets/taller/weekly-light.webp" width="400" alt="Three orange notes jump one by one into a machine. A cyan letter comes out, closes itself and goes into the letter box when the first day of the calendar lights up.">
 </picture>
 </a>
 
@@ -77,7 +77,7 @@ Press a machine and its project opens in 3D. Orange goes in, cyan comes out.
   <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/launch-dark.avif">
   <source type="image/avif" srcset="assets/taller/launch-light.avif">
   <source media="(prefers-color-scheme: dark)" srcset="assets/taller/launch-dark.webp">
-  <img align="right" src="assets/taller/launch-light.webp" width="400" alt="A small house on a launch pad, held by the four arms of a tower. They let go one by one, and each lamp turns from orange to cyan. Then the house gives a jump and a sign with a tick goes up.">
+  <img loading="lazy" align="right" src="assets/taller/launch-light.webp" width="400" alt="A small house on a launch pad, held by the four arms of a tower. They let go one by one, and each lamp turns from orange to cyan. Then the house gives a jump and a sign with a tick goes up.">
 </picture>
 </a>
 
@@ -92,7 +92,7 @@ Press a machine and its project opens in 3D. Orange goes in, cyan comes out.
   <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/match-dark.avif">
   <source type="image/avif" srcset="assets/taller/match-light.avif">
   <source media="(prefers-color-scheme: dark)" srcset="assets/taller/match-dark.webp">
-  <img align="right" src="assets/taller/match-light.webp" width="400" alt="Two boards with five bars each. A line of light goes down them and joins the bars that match. One pair does not: it turns orange and raises a flag until both bars are the same length.">
+  <img loading="lazy" align="right" src="assets/taller/match-light.webp" width="400" alt="Two boards with five bars each. A line of light goes down them and joins the bars that match. One pair does not: it turns orange and raises a flag until both bars are the same length.">
 </picture>
 </a>
 
@@ -107,7 +107,7 @@ Press a machine and its project opens in 3D. Orange goes in, cyan comes out.
   <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/terms-dark.avif">
   <source type="image/avif" srcset="assets/taller/terms-light.avif">
   <source media="(prefers-color-scheme: dark)" srcset="assets/taller/terms-dark.webp">
-  <img align="right" src="assets/taller/terms-light.webp" width="400" alt="Small houses go along a belt under three arms. Each arm lights up a line of the contract that stands behind, and drops a coin on the tray of the house.">
+  <img loading="lazy" align="right" src="assets/taller/terms-light.webp" width="400" alt="Small houses go along a belt under three arms. Each arm lights up a line of the contract that stands behind, and drops a coin on the tray of the house.">
 </picture>
 </a>
 
@@ -122,7 +122,7 @@ Press a machine and its project opens in 3D. Orange goes in, cyan comes out.
   <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/brief-dark.avif">
   <source type="image/avif" srcset="assets/taller/brief-light.avif">
   <source media="(prefers-color-scheme: dark)" srcset="assets/taller/brief-dark.webp">
-  <img align="right" src="assets/taller/brief-light.webp" width="400" alt="Three lines leave a long sheet in orange and settle on a short page in cyan. A magnifying glass goes over them one by one and leaves a tick.">
+  <img loading="lazy" align="right" src="assets/taller/brief-light.webp" width="400" alt="Three lines leave a long sheet in orange and settle on a short page in cyan. A magnifying glass goes over them one by one and leaves a tick.">
 </picture>
 </a>
 
@@ -137,7 +137,7 @@ Press a machine and its project opens in 3D. Orange goes in, cyan comes out.
   <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/funnel-dark.avif">
   <source type="image/avif" srcset="assets/taller/funnel-light.avif">
   <source media="(prefers-color-scheme: dark)" srcset="assets/taller/funnel-dark.webp">
-  <img align="right" src="assets/taller/funnel-light.webp" width="400" alt="Orange balls go round and down a funnel with four rings and come out cyan. Next to it, a map with four pins; one of them is orange and keeps calling.">
+  <img loading="lazy" align="right" src="assets/taller/funnel-light.webp" width="400" alt="Orange balls go round and down a funnel with four rings and come out cyan. Next to it, a map with four pins; one of them is orange and keeps calling.">
 </picture>
 </a>
 
@@ -173,7 +173,7 @@ And four have a story of a few minutes: [an edge of +10% that was not there](htt
   <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/racks-dark.avif">
   <source type="image/avif" srcset="assets/taller/racks-light.avif">
   <source media="(prefers-color-scheme: dark)" srcset="assets/taller/racks-dark.webp">
-  <img align="right" src="assets/taller/racks-light.webp" width="440" alt="A small data hall: cyan beads of cold air run along the floor into the server racks and come out orange, up to the fans of the cooling unit; in front, a page of controller code.">
+  <img loading="lazy" align="right" src="assets/taller/racks-light.webp" width="440" alt="A small data hall: cyan beads of cold air run along the floor into the server racks and come out orange, up to the fans of the cooling unit; in front, a page of controller code.">
 </picture>
 </a>
 
@@ -202,7 +202,7 @@ An AI agent that writes, tests and evolves controllers as readable code. First m
   <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/sorter-dark.avif">
   <source type="image/avif" srcset="assets/taller/sorter-light.avif">
   <source media="(prefers-color-scheme: dark)" srcset="assets/taller/sorter-dark.webp">
-  <img align="left" src="assets/taller/sorter-light.webp" width="440" alt="Job postings leave a cabinet with three drawers, ride a rail through a scanning ring, and only the good match reaches the drafts tray; the others drop into an orange bin.">
+  <img loading="lazy" align="left" src="assets/taller/sorter-light.webp" width="440" alt="Job postings leave a cabinet with three drawers, ride a rail through a scanning ring, and only the good match reaches the drafts tray; the others drop into an orange bin.">
 </picture>
 </a>
 
@@ -232,7 +232,7 @@ Reads public job boards (Greenhouse, Lever, Ashby), scores every posting against
   <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/slices-dark.avif">
   <source type="image/avif" srcset="assets/taller/slices-light.avif">
   <source media="(prefers-color-scheme: dark)" srcset="assets/taller/slices-dark.webp">
-  <img align="right" src="assets/taller/slices-light.webp" width="440" alt="Twelve translucent sheets in a row, each one a Student-t density: tall and narrow at 3 minutes, low and wide at 14, split at the price to beat into a cyan half (Up) and an orange half (Down).">
+  <img loading="lazy" align="right" src="assets/taller/slices-light.webp" width="440" alt="Twelve translucent sheets in a row, each one a Student-t density: tall and narrow at 3 minutes, low and wide at 14, split at the price to beat into a cyan half (Up) and an orange half (Down).">
 </picture>
 </a>
 
@@ -260,7 +260,7 @@ Prices Polymarket's 5- and 15-minute Up/Down markets with HAR volatility and a S
   <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/forge-dark.avif">
   <source type="image/avif" srcset="assets/taller/forge-light.avif">
   <source media="(prefers-color-scheme: dark)" srcset="assets/taller/forge-dark.webp">
-  <img align="left" src="assets/taller/forge-light.webp" width="440" alt="A faceted orange core turns inside two rings; a browser window and a phone show the same object at the same instant, driven by one playhead on a timeline.">
+  <img loading="lazy" align="left" src="assets/taller/forge-light.webp" width="440" alt="A faceted orange core turns inside two rings; a browser window and a phone show the same object at the same instant, driven by one playhead on a timeline.">
 </picture>
 </a>
 
@@ -289,7 +289,7 @@ Open-source template for 3D motion graphics: animate a scene once, with one time
   <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/kiln-dark.avif">
   <source type="image/avif" srcset="assets/taller/kiln-light.avif">
   <source media="(prefers-color-scheme: dark)" srcset="assets/taller/kiln-dark.webp">
-  <img align="right" src="assets/taller/kiln-light.webp" width="440" alt="Olive pits climb a belt into a rotary kiln with glowing orange bands, black carbon falls into a tray, and next to it a battery charges in cyan.">
+  <img loading="lazy" align="right" src="assets/taller/kiln-light.webp" width="440" alt="Olive pits climb a belt into a rotary kiln with glowing orange bands, black carbon falls into a tray, and next to it a battery charges in cyan.">
 </picture>
 </a>
 
@@ -318,7 +318,7 @@ University team project: a plant that turns olive pits into hard carbon for sodi
   <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/network-dark.avif">
   <source type="image/avif" srcset="assets/taller/network-light.avif">
   <source media="(prefers-color-scheme: dark)" srcset="assets/taller/network-dark.webp">
-  <img align="left" src="assets/taller/network-light.webp" width="440" alt="A neural network built as a desk instrument: pulses of light cross four layers of beads, from cyan to orange.">
+  <img loading="lazy" align="left" src="assets/taller/network-light.webp" width="440" alt="A neural network built as a desk instrument: pulses of light cross four layers of beads, from cyan to orange.">
 </picture>
 </a>
 
@@ -337,7 +337,7 @@ My bilingual site, in progress: a neural network in 3D and an AI agent that answ
   <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/record-dark.avif">
   <source type="image/avif" srcset="assets/taller/record-light.avif">
   <source media="(prefers-color-scheme: dark)" srcset="assets/taller/record-dark.webp">
-  <img align="right" src="assets/taller/record-light.webp" width="440" alt="A house, a board where five fields fill in one by one, and a barrier that only opens for the folder when all five are there.">
+  <img loading="lazy" align="right" src="assets/taller/record-light.webp" width="440" alt="A house, a board where five fields fill in one by one, and a barrier that only opens for the folder when all five are there.">
 </picture>
 </a>
 
@@ -380,7 +380,7 @@ Prototype of a property record that will not let you sign until every required f
   <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/stages-dark.avif">
   <source type="image/avif" srcset="assets/taller/stages-light.avif">
   <source media="(prefers-color-scheme: dark)" srcset="assets/taller/stages-dark.webp">
-  <img src="assets/taller/stages-light.webp" width="100%" alt="The machine of the top of the page at work, parted by two slanted lines that sway from side to side. On the left it is only a mesh of lines, in the middle grey plaster with light and shadow, and on the right it has its colours.">
+  <img loading="lazy" src="assets/taller/stages-light.webp" width="100%" alt="The machine of the top of the page at work, parted by two slanted lines that sway from side to side. On the left it is only a mesh of lines, in the middle grey plaster with light and shadow, and on the right it has its colours.">
 </picture>
 
 On the left, the mesh that the code writes. In the middle, the same one in plaster, under the lights. On the right, finished. They are scenes written in Python and path-traced with Blender on GitHub Actions: [the scripts](scripts/blender/README.md), or [step by step](https://motionforge-gamma.vercel.app/workshop/making-of) with one in front of you.

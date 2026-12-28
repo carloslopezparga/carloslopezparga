@@ -29,7 +29,7 @@ Estudio Ingeniería Industrial en la ETSII-UPM (Madrid) y trabajo en PropHero co
   <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/sheets-dark.avif">
   <source type="image/avif" srcset="assets/taller/sheets-light.avif">
   <source media="(prefers-color-scheme: dark)" srcset="assets/taller/sheets-dark.webp">
-  <img align="right" src="assets/taller/sheets-light.webp" width="440" alt="Tres hojas de cálculo de pie a la izquierda; sus celdas naranjas vuelan de una en una a una pantalla, a la derecha, y se vuelven cian, cada una en su fila. Una fila se queda en naranja hasta que un puntero la pulsa.">
+  <img loading="lazy" align="right" src="assets/taller/sheets-light.webp" width="440" alt="Tres hojas de cálculo de pie a la izquierda; sus celdas naranjas vuelan de una en una a una pantalla, a la derecha, y se vuelven cian, cada una en su fila. Una fila se queda en naranja hasta que un puntero la pulsa.">
 </picture>
 </a>
 
@@ -62,7 +62,7 @@ Al pulsar una máquina, su proyecto se abre en 3D. Lo naranja entra; lo cian sal
   <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/weekly-dark.avif">
   <source type="image/avif" srcset="assets/taller/weekly-light.avif">
   <source media="(prefers-color-scheme: dark)" srcset="assets/taller/weekly-dark.webp">
-  <img align="right" src="assets/taller/weekly-light.webp" width="400" alt="Tres notas naranjas saltan de una en una a una máquina. Sale una carta cian, se cierra sola y entra en el buzón cuando se enciende el primer día del calendario.">
+  <img loading="lazy" align="right" src="assets/taller/weekly-light.webp" width="400" alt="Tres notas naranjas saltan de una en una a una máquina. Sale una carta cian, se cierra sola y entra en el buzón cuando se enciende el primer día del calendario.">
 </picture>
 </a>
 
@@ -77,7 +77,7 @@ Al pulsar una máquina, su proyecto se abre en 3D. Lo naranja entra; lo cian sal
   <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/launch-dark.avif">
   <source type="image/avif" srcset="assets/taller/launch-light.avif">
   <source media="(prefers-color-scheme: dark)" srcset="assets/taller/launch-dark.webp">
-  <img align="right" src="assets/taller/launch-light.webp" width="400" alt="Una casita en una plataforma de lanzamiento, sujeta por los cuatro brazos de una torre. Se sueltan de uno en uno y cada luz pasa de naranja a cian. Entonces la casa da un salto y se levanta un cartel con una marca de visto.">
+  <img loading="lazy" align="right" src="assets/taller/launch-light.webp" width="400" alt="Una casita en una plataforma de lanzamiento, sujeta por los cuatro brazos de una torre. Se sueltan de uno en uno y cada luz pasa de naranja a cian. Entonces la casa da un salto y se levanta un cartel con una marca de visto.">
 </picture>
 </a>
 
@@ -92,7 +92,7 @@ Al pulsar una máquina, su proyecto se abre en 3D. Lo naranja entra; lo cian sal
   <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/match-dark.avif">
   <source type="image/avif" srcset="assets/taller/match-light.avif">
   <source media="(prefers-color-scheme: dark)" srcset="assets/taller/match-dark.webp">
-  <img align="right" src="assets/taller/match-light.webp" width="400" alt="Dos paneles con cinco barras cada uno. Una línea de luz los recorre y une las barras que coinciden. Una pareja no cuadra: se pone naranja y levanta una bandera hasta que las dos miden lo mismo.">
+  <img loading="lazy" align="right" src="assets/taller/match-light.webp" width="400" alt="Dos paneles con cinco barras cada uno. Una línea de luz los recorre y une las barras que coinciden. Una pareja no cuadra: se pone naranja y levanta una bandera hasta que las dos miden lo mismo.">
 </picture>
 </a>
 
@@ -107,7 +107,7 @@ Al pulsar una máquina, su proyecto se abre en 3D. Lo naranja entra; lo cian sal
   <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/terms-dark.avif">
   <source type="image/avif" srcset="assets/taller/terms-light.avif">
   <source media="(prefers-color-scheme: dark)" srcset="assets/taller/terms-dark.webp">
-  <img align="right" src="assets/taller/terms-light.webp" width="400" alt="Unas casitas avanzan por una cinta bajo tres brazos. Cada brazo enciende una línea del contrato que hay detrás y deja caer una moneda en la bandeja de la casa.">
+  <img loading="lazy" align="right" src="assets/taller/terms-light.webp" width="400" alt="Unas casitas avanzan por una cinta bajo tres brazos. Cada brazo enciende una línea del contrato que hay detrás y deja caer una moneda en la bandeja de la casa.">
 </picture>
 </a>
 
@@ -122,7 +122,7 @@ Al pulsar una máquina, su proyecto se abre en 3D. Lo naranja entra; lo cian sal
   <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/brief-dark.avif">
   <source type="image/avif" srcset="assets/taller/brief-light.avif">
   <source media="(prefers-color-scheme: dark)" srcset="assets/taller/brief-dark.webp">
-  <img align="right" src="assets/taller/brief-light.webp" width="400" alt="Tres líneas salen de una hoja larga en naranja y se posan en una página corta en cian. Una lupa las repasa de una en una y deja una marca de visto.">
+  <img loading="lazy" align="right" src="assets/taller/brief-light.webp" width="400" alt="Tres líneas salen de una hoja larga en naranja y se posan en una página corta en cian. Una lupa las repasa de una en una y deja una marca de visto.">
 </picture>
 </a>
 
@@ -137,7 +137,7 @@ Al pulsar una máquina, su proyecto se abre en 3D. Lo naranja entra; lo cian sal
   <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/funnel-dark.avif">
   <source type="image/avif" srcset="assets/taller/funnel-light.avif">
   <source media="(prefers-color-scheme: dark)" srcset="assets/taller/funnel-dark.webp">
-  <img align="right" src="assets/taller/funnel-light.webp" width="400" alt="Unas bolas naranjas bajan dando vueltas por un embudo de cuatro anillos y salen de color cian. Al lado, un mapa con cuatro chinchetas; una es naranja y no deja de avisar.">
+  <img loading="lazy" align="right" src="assets/taller/funnel-light.webp" width="400" alt="Unas bolas naranjas bajan dando vueltas por un embudo de cuatro anillos y salen de color cian. Al lado, un mapa con cuatro chinchetas; una es naranja y no deja de avisar.">
 </picture>
 </a>
 
@@ -173,7 +173,7 @@ Y cuatro tienen una historia de pocos minutos, en inglés: [una ventaja del +10 
   <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/racks-dark.avif">
   <source type="image/avif" srcset="assets/taller/racks-light.avif">
   <source media="(prefers-color-scheme: dark)" srcset="assets/taller/racks-dark.webp">
-  <img align="right" src="assets/taller/racks-light.webp" width="440" alt="Una pequeña sala de servidores: bolas cian de aire frío entran por el suelo en los armarios y salen naranjas hacia los ventiladores de la refrigeración; delante, una página de código.">
+  <img loading="lazy" align="right" src="assets/taller/racks-light.webp" width="440" alt="Una pequeña sala de servidores: bolas cian de aire frío entran por el suelo en los armarios y salen naranjas hacia los ventiladores de la refrigeración; delante, una página de código.">
 </picture>
 </a>
 
@@ -202,7 +202,7 @@ Un agente de IA que escribe, prueba y evoluciona controladores en código que se
   <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/sorter-dark.avif">
   <source type="image/avif" srcset="assets/taller/sorter-light.avif">
   <source media="(prefers-color-scheme: dark)" srcset="assets/taller/sorter-dark.webp">
-  <img align="left" src="assets/taller/sorter-light.webp" width="440" alt="Las ofertas salen de un mueble con tres cajones, recorren un raíl a través de un anillo que las lee, y solo la que encaja llega a la bandeja de borradores; las demás caen en una caja naranja.">
+  <img loading="lazy" align="left" src="assets/taller/sorter-light.webp" width="440" alt="Las ofertas salen de un mueble con tres cajones, recorren un raíl a través de un anillo que las lee, y solo la que encaja llega a la bandeja de borradores; las demás caen en una caja naranja.">
 </picture>
 </a>
 
@@ -232,7 +232,7 @@ Lee tablones públicos de empleo (Greenhouse, Lever, Ashby), puntúa cada oferta
   <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/slices-dark.avif">
   <source type="image/avif" srcset="assets/taller/slices-light.avif">
   <source media="(prefers-color-scheme: dark)" srcset="assets/taller/slices-dark.webp">
-  <img align="right" src="assets/taller/slices-light.webp" width="440" alt="Doce láminas translúcidas en fila, cada una la densidad de una t de Student: altas y estrechas a 3 minutos, bajas y anchas a 14, partidas por el precio a batir en una mitad cian (Up) y otra naranja (Down).">
+  <img loading="lazy" align="right" src="assets/taller/slices-light.webp" width="440" alt="Doce láminas translúcidas en fila, cada una la densidad de una t de Student: altas y estrechas a 3 minutos, bajas y anchas a 14, partidas por el precio a batir en una mitad cian (Up) y otra naranja (Down).">
 </picture>
 </a>
 
@@ -260,7 +260,7 @@ Calcula el precio de los mercados Up/Down de 5 y 15 minutos de Polymarket con vo
   <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/forge-dark.avif">
   <source type="image/avif" srcset="assets/taller/forge-light.avif">
   <source media="(prefers-color-scheme: dark)" srcset="assets/taller/forge-dark.webp">
-  <img align="left" src="assets/taller/forge-light.webp" width="440" alt="Un núcleo naranja facetado gira dentro de dos anillos; una ventana de navegador y un teléfono enseñan el mismo objeto en el mismo instante, movidos por un único cabezal sobre una línea de tiempo.">
+  <img loading="lazy" align="left" src="assets/taller/forge-light.webp" width="440" alt="Un núcleo naranja facetado gira dentro de dos anillos; una ventana de navegador y un teléfono enseñan el mismo objeto en el mismo instante, movidos por un único cabezal sobre una línea de tiempo.">
 </picture>
 </a>
 
@@ -289,7 +289,7 @@ Plantilla de código abierto para motion graphics en 3D: animas una escena una v
   <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/kiln-dark.avif">
   <source type="image/avif" srcset="assets/taller/kiln-light.avif">
   <source media="(prefers-color-scheme: dark)" srcset="assets/taller/kiln-dark.webp">
-  <img align="right" src="assets/taller/kiln-light.webp" width="440" alt="Huesos de aceituna suben por una cinta a un horno rotatorio con bandas al rojo, el carbón negro cae en una bandeja y al lado se carga una batería en cian.">
+  <img loading="lazy" align="right" src="assets/taller/kiln-light.webp" width="440" alt="Huesos de aceituna suben por una cinta a un horno rotatorio con bandas al rojo, el carbón negro cae en una bandeja y al lado se carga una batería en cian.">
 </picture>
 </a>
 
@@ -318,7 +318,7 @@ Proyecto de universidad en equipo: una planta que convierte hueso de aceituna en
   <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/network-dark.avif">
   <source type="image/avif" srcset="assets/taller/network-light.avif">
   <source media="(prefers-color-scheme: dark)" srcset="assets/taller/network-dark.webp">
-  <img align="left" src="assets/taller/network-light.webp" width="440" alt="Una red neuronal montada como un instrumento de mesa: pulsos de luz cruzan cuatro capas de bolas, de cian a naranja.">
+  <img loading="lazy" align="left" src="assets/taller/network-light.webp" width="440" alt="Una red neuronal montada como un instrumento de mesa: pulsos de luz cruzan cuatro capas de bolas, de cian a naranja.">
 </picture>
 </a>
 
@@ -337,7 +337,7 @@ Mi web, en dos idiomas y todavía en marcha: una red neuronal en 3D y un agente 
   <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/record-dark.avif">
   <source type="image/avif" srcset="assets/taller/record-light.avif">
   <source media="(prefers-color-scheme: dark)" srcset="assets/taller/record-dark.webp">
-  <img align="right" src="assets/taller/record-light.webp" width="440" alt="Una casa, un panel en el que se rellenan cinco campos de uno en uno y una barrera que solo se abre para la carpeta cuando están los cinco.">
+  <img loading="lazy" align="right" src="assets/taller/record-light.webp" width="440" alt="Una casa, un panel en el que se rellenan cinco campos de uno en uno y una barrera que solo se abre para la carpeta cuando están los cinco.">
 </picture>
 </a>
 
@@ -380,7 +380,7 @@ Prototipo de una ficha de vivienda que no deja firmar hasta que están todos los
   <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/stages-dark.avif">
   <source type="image/avif" srcset="assets/taller/stages-light.avif">
   <source media="(prefers-color-scheme: dark)" srcset="assets/taller/stages-dark.webp">
-  <img src="assets/taller/stages-light.webp" width="100%" alt="La máquina del principio de la página, trabajando, dividida por dos líneas inclinadas que van y vienen. A la izquierda es solo una malla de líneas; en el centro, escayola gris con luz y sombra; a la derecha tiene sus colores.">
+  <img loading="lazy" src="assets/taller/stages-light.webp" width="100%" alt="La máquina del principio de la página, trabajando, dividida por dos líneas inclinadas que van y vienen. A la izquierda es solo una malla de líneas; en el centro, escayola gris con luz y sombra; a la derecha tiene sus colores.">
 </picture>
 
 A la izquierda, la malla que escribe el código. En el centro, la misma en escayola, bajo los focos. A la derecha, terminada. Son escenas escritas en Python y renderizadas con Blender, con trazado de rayos, en GitHub Actions: [el código](scripts/blender/README.md) (en inglés), o [paso a paso](https://motionforge-gamma.vercel.app/taller/como-se-hace) con una delante.
