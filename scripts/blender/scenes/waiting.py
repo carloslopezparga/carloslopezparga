@@ -48,11 +48,8 @@ def build(st):
     for i in range(12):
         a = TAU * i / 12
         st.box((0.05, 0.03, 0.15 if i % 3 == 0 else 0.09), "stone", (0.56 * math.sin(a), -0.11, 0.56 * math.cos(a)), (0, a, 0), r=0.008, seg=1, parent=clock)
-    hands = []
-    for long, wide, m in ((0.32, 0.075, "graphite"), (0.5, 0.05, "graphite")):
-        h = st.empty((0, -0.135, 0), parent=clock)
-        st.box((wide, 0.035, long + 0.08), m, (0, 0, -0.08), r=0.015, seg=2, base=True, parent=h)
-        hands.append(h)
+    hand = st.empty((0, -0.135, 0), parent=clock)              # only one: a second would not be back in its place when the lap ends
+    st.box((0.065, 0.035, 0.68), "graphite", (0, 0, -0.16), r=0.015, seg=2, base=True, parent=hand)
     st.cyl(0.06, 0.06, "orange", (0, -0.15, 0), (deg(90), 0, 0), r=0.015, n=32, parent=clock)
     # the gate
     st.box((0.2, 0.26, 0.92), "bone", (GATE, Y - 0.66, 0), r=0.05, base=True)
@@ -80,8 +77,7 @@ def build(st):
     shoot(st, (0, 0, 0.95), -15)
 
     def pose(t):
-        hands[0].rotation_euler = (0, TAU * (t / 12 + 1 / 3), 0)
-        hands[1].rotation_euler = (0, TAU * t, 0)
+        hand.rotation_euler = (0, TAU * t, 0)
         go = ease(span(t, 0.46, 0.68))                          # the first goes through
         for n, (e, papers, lamps) in enumerate(queue):
             had = 2 - n if n < 3 else 0                         # the papers it had when the lap began
