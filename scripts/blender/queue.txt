@@ -1,3 +1,3 @@
-scenes: line
+scenes: waiting
 theme: both
 samples: 24
