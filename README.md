@@ -236,6 +236,7 @@ An AI agent that writes, tests and evolves controllers as readable code. First m
 
 - **The loop.** An LLM proposes controllers as plain Python, a simulator runs the data centre with each one, and the best breed the next generation.
 - **What comes out** is a short program that an engineer can read and audit, not a network that nobody can.
+- **Against two networks** with the same plant and the same weeks to learn from, it saves more and keeps the temperature limit. [They break it in the exam](https://github.com/carloslopezparga/coolevolve/blob/main/engine/README.md#against-the-networks).
 - **What could go wrong** is the score, because the agent will exploit whatever it measures. In the benchmark's own model, a controller that only warms the rooms spends 16% less on cooling and [makes the whole site pay 13% more](https://github.com/carloslopezparga/coolevolve/blob/main/engine/README.md#what-counts-as-better).
 - **Where it is.** One run, in one simulated building: [what that does not show](https://github.com/carloslopezparga/coolevolve/blob/main/engine/README.md#what-it-does-not-show). The design is [written](https://github.com/carloslopezparga/coolevolve/blob/main/docs/PROJECT.en.md), with its risks and sources.
 

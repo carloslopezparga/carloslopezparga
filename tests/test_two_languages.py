@@ -16,7 +16,7 @@ GITHUB, FORGE = "https://github.com/carloslopezparga", "https://motionforge-gamm
 REPOS = ("coolevolve", "job-hunt-copilot", "quant-vol-stack", "motionforge", "oleacarb-project", "handover-demo")
 STORIES = ("coolevolve", "job-hunt-copilot", "quant-vol-stack", "motionforge", "oleacarb-project")
 ENGINE = {"the-first-run": "la-primera-tanda", "what-counts-as-better": "qué-cuenta-como-mejor",
-          "what-it-does-not-show": "lo-que-no-demuestra"}
+          "what-it-does-not-show": "lo-que-no-demuestra", "against-the-networks": "frente-a-las-redes"}
 PAIRS = {
     "README.es.md": "README.md",
     "#at-prophero": "#en-prophero",

@@ -236,6 +236,7 @@ Un agente de IA que escribe, prueba y evoluciona controladores en código que se
 
 - **El bucle.** Un LLM propone controladores en Python, un simulador hace funcionar el centro de datos con cada uno, y de los mejores sale la siguiente generación.
 - **Lo que sale** es un programa corto que un ingeniero puede leer y auditar, no una red que nadie entiende.
+- **Frente a dos redes** con la misma planta y las mismas semanas para aprender, ahorra más y respeta el límite de temperatura. [Ellas se lo saltan en el examen](https://github.com/carloslopezparga/coolevolve/blob/main/engine/README.es.md#frente-a-las-redes).
 - **Lo que puede salir mal** es la nota, porque el agente se aprovechará de todo lo que se mida. En el modelo del propio banco de pruebas, un controlador que solo calienta las salas gasta un 16 % menos en frío y [hace que todo el edificio pague un 13 % más](https://github.com/carloslopezparga/coolevolve/blob/main/engine/README.es.md#qué-cuenta-como-mejor).
 - **En qué punto está.** Una tanda, en un solo edificio simulado: [lo que eso no demuestra](https://github.com/carloslopezparga/coolevolve/blob/main/engine/README.es.md#lo-que-no-demuestra). El diseño está [escrito](https://github.com/carloslopezparga/coolevolve/blob/main/docs/PROJECT.md), con sus riesgos y sus fuentes.
 
