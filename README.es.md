@@ -16,7 +16,7 @@ Estudio Ingeniería Industrial en la ETSII-UPM (Madrid) y trabajo en PropHero co
 ## Ahora
 
 - **Trabajo.** Tech Operations Intern en PropHero desde noviembre de 2026: el enlace entre Operaciones y Tecnología. [Nueve proyectos hasta ahora](#en-prophero), tres de ellos en producción.
-- **Construyendo.** [CoolEvolve](https://github.com/carloslopezparga/coolevolve/blob/main/README.es.md), mi Trabajo de Fin de Grado: un agente que evoluciona código de control para refrigerar centros de datos.
+- **Construyendo.** [CoolEvolve](https://github.com/carloslopezparga/coolevolve/blob/main/README.es.md), mi Trabajo de Fin de Grado: un agente que evoluciona código de control para refrigerar centros de datos. En simulación, [el ganador de su primera tanda](https://github.com/carloslopezparga/coolevolve/blob/main/engine/README.es.md#la-primera-tanda) ahorra un 32,8 % de la electricidad de frío en 18 líneas.
 - **Carrera.** Grado en Ingeniería en Tecnologías Industriales, especialidad de Sistemas y Estructuras Inteligentes; termino en junio de 2028. Matrícula de Honor en Estadística y en Diseño de Experimentos y Regresión.
 - **Aprendiendo.** Los cursos CS50 de Harvard, de Python, SQL e IA.
 
@@ -225,7 +225,7 @@ Y cuatro tienen una historia de pocos minutos: [una ventaja del +10 % que no ex
 
 ### [CoolEvolve](https://github.com/carloslopezparga/coolevolve/blob/main/README.es.md) &nbsp;·&nbsp; [en 3D](https://motionforge-gamma.vercel.app/taller/coolevolve)
 
-Un agente de IA que escribe, prueba y evoluciona controladores en código que se puede leer. Primera misión: refrigerar centros de datos. Es mi Trabajo de Fin de Grado, en fase F0: el diseño y la web están hechos, y el motor es lo siguiente. Mientras tanto, [evoluciona uno de juguete](https://motionforge-gamma.vercel.app/taller/coolevolve#evoluciona) en el navegador.
+Un agente de IA que escribe, prueba y evoluciona controladores en código que se puede leer. Primera misión: refrigerar centros de datos. Es mi Trabajo de Fin de Grado. El motor funciona, y en simulación [el ganador de su primera tanda](https://github.com/carloslopezparga/coolevolve/blob/main/engine/README.es.md#la-primera-tanda) ahorra un 32,8 % de la electricidad de frío en 18 líneas de Python. En el navegador puedes [evolucionar uno de juguete](https://motionforge-gamma.vercel.app/taller/coolevolve#evoluciona).
 
 <sub>Python · LLMs · Sinergym + EnergyPlus</sub>
 
@@ -236,8 +236,8 @@ Un agente de IA que escribe, prueba y evoluciona controladores en código que se
 
 - **El bucle.** Un LLM propone controladores en Python, un simulador hace funcionar el centro de datos con cada uno, y de los mejores sale la siguiente generación.
 - **Lo que sale** es un programa corto que un ingeniero puede leer y auditar, no una red que nadie entiende.
-- **Lo que puede salir mal** es la nota, porque el agente se aprovechará de todo lo que se mida. En la versión de juguete, si se quita el límite de temperatura, el que gana deja los servidores a 35 °C.
-- **En qué punto está.** El diseño está [escrito](https://github.com/carloslopezparga/coolevolve/blob/main/docs/PROJECT.md), con sus riesgos y sus fuentes. Todavía no hay resultados.
+- **Lo que puede salir mal** es la nota, porque el agente se aprovechará de todo lo que se mida. En el modelo del propio banco de pruebas, un controlador que solo calienta las salas gasta un 16 % menos en frío y [hace que todo el edificio pague un 13 % más](https://github.com/carloslopezparga/coolevolve/blob/main/engine/README.es.md#qué-cuenta-como-mejor).
+- **En qué punto está.** Una tanda, en un solo edificio simulado: [lo que eso no demuestra](https://github.com/carloslopezparga/coolevolve/blob/main/engine/README.es.md#lo-que-no-demuestra). El diseño está [escrito](https://github.com/carloslopezparga/coolevolve/blob/main/docs/PROJECT.md), con sus riesgos y sus fuentes.
 
 </details>
 
