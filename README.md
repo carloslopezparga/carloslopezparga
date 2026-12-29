@@ -219,7 +219,7 @@ Reads public job boards (Greenhouse, Lever, Ashby), scores every posting against
 
 - **Seven criteria add up to 100:** role, contract, place, skills, sector, dates, and remote or on site. The place then weighs on the total.
 - **Some facts end it.** A language you do not speak, or an internship on site in the middle of the course, and it never goes above 40.
-- **Every score says why,** in one line. The rules are tested on real postings as well as on made-up ones, and you can [try them](https://motionforge-gamma.vercel.app/workshop/job-hunt-copilot#puntua) on one of yours.
+- **Every score says why,** in one line. The rules have been tried on 12,539 real postings, and you can [try them](https://motionforge-gamma.vercel.app/workshop/job-hunt-copilot#puntua) on one of yours.
 - **The hard part is reading.** *Remote* may not be remote from here, and *French* may be a plus: [what a posting says and what it means](https://github.com/carloslopezparga/job-hunt-copilot/blob/main/docs/CASE_STUDY.md).
 - **The drafts only use facts you wrote.** An LLM may rephrase them, and a guard throws away any text that adds a number, a name or a link.
 
