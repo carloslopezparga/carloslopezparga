@@ -20,7 +20,8 @@ const HARMLESS = /THREE\.Clock|WebGL warning|downloadable font|Feature Policy|pr
 mkdirSync(OUT, { recursive: true });
 const wanted = process.argv.slice(2);
 const pages = wanted.length ? wanted : Object.keys(PAGES);
-const browser = await firefox.launch();
+// Without a graphics card Firefox gives no 3D, and the machines show their recording. Forced, it draws with the processor.
+const browser = await firefox.launch({ firefoxUserPrefs: { "webgl.force-enabled": true } });
 const lines = ["| Page | Window | Result |", "| --- | --- | --- |"];
 let bad = 0;
 
