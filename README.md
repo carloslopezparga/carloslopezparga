@@ -16,7 +16,7 @@ Industrial Engineering student at ETSII-UPM (Madrid) and Tech Operations Intern 
 ## Right now
 
 - **Work.** Tech Operations Intern at PropHero since November 2026: the link between Operations and Tech. [Nine projects so far](#at-prophero), three of them in production.
-- **Building.** [CoolEvolve](https://github.com/carloslopezparga/coolevolve), my final-year project: an agent that evolves control code for data-centre cooling.
+- **Building.** [CoolEvolve](https://github.com/carloslopezparga/coolevolve), my final-year project: an agent that evolves control code for data-centre cooling. In simulation, [the winner of its first run](https://github.com/carloslopezparga/coolevolve/blob/main/engine/README.md#the-first-run) saves 32.8% of the cooling electricity in 18 lines.
 - **Degree.** Industrial Technologies Engineering, Intelligent Systems and Structures track, graduating in June 2028. *Matrícula de Honor*, the top grade, in Statistics and in Design of Experiments and Regression.
 - **Learning.** Harvard's CS50 courses in Python, SQL and AI.
 
@@ -210,7 +210,7 @@ What I build outside work, in the open. Each one is a machine that does what the
 
 Those five also have something to try in your browser: [evolve a controller](https://motionforge-gamma.vercel.app/workshop/coolevolve#evoluciona), [score a job posting](https://motionforge-gamma.vercel.app/workshop/job-hunt-copilot#puntua), [price a contract](https://motionforge-gamma.vercel.app/workshop/quant-vol-stack#precio), [make a video with your own title](https://motionforge-gamma.vercel.app/gallery/revelado#lo-tuyo) or [move the numbers of a plant](https://oleacarb.vercel.app/en#simulador).
 
-And four have a story of a few minutes: [an edge of +10% that was not there](https://github.com/carloslopezparga/quant-vol-stack/blob/main/docs/CASE_STUDY.md), [what a job posting says and what it means](https://github.com/carloslopezparga/job-hunt-copilot/blob/main/docs/CASE_STUDY.md), [the same second, everywhere](https://github.com/carloslopezparga/motionforge/blob/main/docs/CASE_STUDY.md) and [a website that agrees with its report](https://github.com/carloslopezparga/oleacarb-project/blob/main/docs/CASE_STUDY.md).
+And each has a story of a few minutes: [the controller that raised the bill](https://github.com/carloslopezparga/coolevolve/blob/main/docs/CASE_STUDY.md), [an edge of +10% that was not there](https://github.com/carloslopezparga/quant-vol-stack/blob/main/docs/CASE_STUDY.md), [what a job posting says and what it means](https://github.com/carloslopezparga/job-hunt-copilot/blob/main/docs/CASE_STUDY.md), [the same second, everywhere](https://github.com/carloslopezparga/motionforge/blob/main/docs/CASE_STUDY.md) and [a website that agrees with its report](https://github.com/carloslopezparga/oleacarb-project/blob/main/docs/CASE_STUDY.md).
 
 <a href="https://github.com/carloslopezparga/coolevolve">
 <picture>
@@ -225,7 +225,7 @@ And four have a story of a few minutes: [an edge of +10% that was not there](htt
 
 ### [CoolEvolve](https://github.com/carloslopezparga/coolevolve) &nbsp;·&nbsp; [in 3D](https://motionforge-gamma.vercel.app/workshop/coolevolve)
 
-An AI agent that writes, tests and evolves controllers as readable code. First mission: cooling data centres. Final-year project, in phase F0: the design and the site are done, the engine is next. Until then, [evolve a toy one](https://motionforge-gamma.vercel.app/workshop/coolevolve#evoluciona) in your browser.
+An AI agent that writes, tests and evolves controllers as readable code. First mission: cooling data centres. Final-year project. The engine works, and in simulation [the winner of its first run](https://github.com/carloslopezparga/coolevolve/blob/main/engine/README.md#the-first-run) saves 32.8% of the cooling electricity in 18 lines of Python. You can [evolve a toy one](https://motionforge-gamma.vercel.app/workshop/coolevolve#evoluciona) in your browser.
 
 <sub>Python · LLMs · Sinergym + EnergyPlus</sub>
 
@@ -236,8 +236,8 @@ An AI agent that writes, tests and evolves controllers as readable code. First m
 
 - **The loop.** An LLM proposes controllers as plain Python, a simulator runs the data centre with each one, and the best breed the next generation.
 - **What comes out** is a short program that an engineer can read and audit, not a network that nobody can.
-- **What could go wrong** is the score, because the agent will exploit whatever it measures. In the toy version, take the temperature limit away and the winner leaves the servers at 35 °C.
-- **Where it is.** The design is [written](https://github.com/carloslopezparga/coolevolve/blob/main/docs/PROJECT.en.md), with its risks and sources. There are no results yet.
+- **What could go wrong** is the score, because the agent will exploit whatever it measures. In the benchmark's own model, a controller that only warms the rooms spends 16% less on cooling and [makes the whole site pay 13% more](https://github.com/carloslopezparga/coolevolve/blob/main/engine/README.md#what-counts-as-better).
+- **Where it is.** One run, in one simulated building: [what that does not show](https://github.com/carloslopezparga/coolevolve/blob/main/engine/README.md#what-it-does-not-show). The design is [written](https://github.com/carloslopezparga/coolevolve/blob/main/docs/PROJECT.en.md), with its risks and sources.
 
 </details>
 

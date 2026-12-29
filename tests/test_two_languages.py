@@ -14,7 +14,9 @@ EN, ES = ((ROOT / name).read_text(encoding="utf-8") for name in ("README.md", "R
 GITHUB, FORGE = "https://github.com/carloslopezparga", "https://motionforge-gamma.vercel.app"
 # What each address is called in the Spanish one, where it has another name.
 REPOS = ("coolevolve", "job-hunt-copilot", "quant-vol-stack", "motionforge", "oleacarb-project", "handover-demo")
-STORIES = ("job-hunt-copilot", "quant-vol-stack", "motionforge", "oleacarb-project")
+STORIES = ("coolevolve", "job-hunt-copilot", "quant-vol-stack", "motionforge", "oleacarb-project")
+ENGINE = {"the-first-run": "la-primera-tanda", "what-counts-as-better": "qué-cuenta-como-mejor",
+          "what-it-does-not-show": "lo-que-no-demuestra"}
 PAIRS = {
     "README.es.md": "README.md",
     "#at-prophero": "#en-prophero",
@@ -22,6 +24,8 @@ PAIRS = {
     **{f"{GITHUB}/{repo}": f"{GITHUB}/{repo}/blob/main/README.es.md" for repo in REPOS},
     **{f"{GITHUB}/{repo}/blob/main/docs/CASE_STUDY.md": f"{GITHUB}/{repo}/blob/main/docs/CASE_STUDY.es.md" for repo in STORIES},
     f"{GITHUB}/coolevolve/blob/main/docs/PROJECT.en.md": f"{GITHUB}/coolevolve/blob/main/docs/PROJECT.md",
+    **{f"{GITHUB}/coolevolve/blob/main/engine/README.md#{en}": f"{GITHUB}/coolevolve/blob/main/engine/README.es.md#{es}"
+       for en, es in ENGINE.items()},
     f"{FORGE}/workshop/making-of": f"{FORGE}/taller/como-se-hace",
     "https://oleacarb.vercel.app/en": "https://oleacarb.vercel.app",
     "https://oleacarb.vercel.app/en#simulador": "https://oleacarb.vercel.app/#simulador",
