@@ -45,7 +45,8 @@ async function look(url, size, calm = false) {
     await page.goto(url, { waitUntil: "load", timeout: 60_000 });
     const says = [PAGES[url] ?? []].flat();
     if (says.length) {
-      const any = page.getByText(new RegExp(says.map((words) => words.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"), "i")).first();
+      const words = new RegExp(says.map((text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"), "i");
+      const any = page.getByText(words).filter({ visible: true }).first(); // a closed part also says where it leads
       await any.waitFor({ state: "visible", timeout: 30_000 }).catch(() => problems.push(`does not say «${says.join("» nor «")}»`));
     }
     await page.waitForTimeout(isMachine(url) ? 6000 : 2500);
