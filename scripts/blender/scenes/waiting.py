@@ -9,7 +9,7 @@ SIZE = (960, 720)
 WIDTH = 640
 FRAMES = 66                  # one lap = one project through the gate
 FPS = 14
-STILL = 0.27
+STILL = 0.15
 PAPERS = 3
 PITCH = 1.42
 FRONT = 0.45                 # where the first of the queue stands
