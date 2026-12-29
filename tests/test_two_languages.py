@@ -33,6 +33,7 @@ def links(text: str) -> list[str]:
 
 
 def in_spanish(url: str) -> str:
+    url = url.replace("?lang=en", "?lang=es")
     return PAIRS.get(url) or url.replace(f"{FORGE}/workshop", f"{FORGE}/taller").replace(f"{FORGE}/gallery", f"{FORGE}/galeria")
 
 
