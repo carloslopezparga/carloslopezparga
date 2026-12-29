@@ -16,6 +16,7 @@ Exit code: 0 everything as expected, 1 a page does not say what it should, or is
 from __future__ import annotations
 
 import importlib.util
+import json
 import subprocess
 import sys
 import time
@@ -28,36 +29,11 @@ spec = importlib.util.spec_from_file_location("safari_test", Path(__file__).pare
 safari = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(safari)
 
-FORGE = "https://motionforge-gamma.vercel.app"
-# What needs the live 3D says so in a browser without WebGL, such as the one of GitHub's Macs, and shows the recording:
-# "This browser cannot show the 3D live". It is small print, and only its middle is always read without a mistake.
-NO_3D = "cannot show the 3D"
-# Each page and something it says where it opens, both on a phone and on a computer; or any of several things.
-PAGES = {
-    f"{FORGE}/workshop/coolevolve": "CoolEvolve",
-    f"{FORGE}/workshop/job-hunt-copilot#4": "The ones that do not fit",     # the camera has to fly to that part
-    f"{FORGE}/taller/quant-vol-stack#3": "Colas gordas",
-    f"{FORGE}/workshop/motionforge": "The template this site is built with",
-    f"{FORGE}/taller/oleacarb#2": "El calor",
-    f"{FORGE}/workshop/prophero#3": "Launch readiness",
-    f"{FORGE}/taller/quant-vol-stack#precio": "Distancia al precio a batir",
-    f"{FORGE}/workshop/coolevolve#evoluciona": "Each dot is a program",
-    f"{FORGE}/workshop/job-hunt-copilot#puntua": "Score a posting yourself",
-    f"{FORGE}/workshop/quant-vol-stack#backtest": "Explore the backtest",
-    f"{FORGE}/demo/job-hunt/report.html": "Job shortlist",
-    f"{FORGE}/demo/quant/panel.html": "Simulador Polymarket",
-    f"{FORGE}/workshop": "Open them up",
-    f"{FORGE}/": "Ver los formatos",
-    f"{FORGE}/galeria": "Galería de formatos",
-    f"{FORGE}/en": "See the formats",
-    f"{FORGE}/gallery": "Gallery of formats",
-    f"{FORGE}/gallery/datos#timeline": ("Inside the timeline", NO_3D),
-    f"{FORGE}/gallery/revelado#lo-tuyo": ("Make it yours", NO_3D),
-    "https://oleacarb.vercel.app/": "Sigue una tonelada",
-    "https://oleacarb.vercel.app/en": "Follow one tonne",
-    "https://oleacarb.vercel.app/en#simulador": "When does the",
-    "https://handover-demo.vercel.app/": "Embudo de viviendas",
-}
+# Each page and something it says where it opens, both on a phone and on a computer; or any of several things. What needs
+# the live 3D says so in a browser without WebGL, such as the one of GitHub's Macs, or where it is too slow, and shows the
+# recording: "This browser cannot show the 3D live". It is small print, and only its middle is always read without a
+# mistake. `scripts/firefox_live.mjs` opens the same pages.
+PAGES = json.loads((Path(__file__).parent / "live_pages.json").read_text(encoding="utf-8"))
 TRIES = 3
 # What Safari says when the page never came.
 FAILED = ("This Connection Is Not Private", "Can't Open the Page", "Cannot open the page")

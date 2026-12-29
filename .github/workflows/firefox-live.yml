@@ -1,0 +1,35 @@
+name: Firefox, live sites
+
+# Do the sites open, fit and move in Firefox? See scripts/firefox_live.mjs
+on:
+  pull_request:
+    paths: ["scripts/firefox_live.mjs", "scripts/live_pages.json", ".github/workflows/firefox-live.yml"]
+  schedule:
+    - cron: "23 5 4 * *"      # once a month: Firefox changes on its own
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: firefox-live-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: |
+          npm i --no-save --prefix scripts playwright@1
+          npx --prefix scripts playwright install --with-deps firefox
+          node scripts/firefox_live.mjs
+      - if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: screenshots
+          path: out-firefox

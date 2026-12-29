@@ -3,7 +3,7 @@ name: Safari, live sites
 # Do the sites open, draw and move on an iPhone and on a Mac? Real Safari: see scripts/safari_live.py
 on:
   pull_request:
-    paths: ["scripts/safari_live.py", "scripts/safari/read.swift", ".github/workflows/safari-live.yml"]
+    paths: ["scripts/safari_live.py", "scripts/live_pages.json", "scripts/safari/read.swift", ".github/workflows/safari-live.yml"]
   schedule:
     - cron: "23 5 3 * *"      # once a month: Safari changes on its own
   workflow_dispatch:
