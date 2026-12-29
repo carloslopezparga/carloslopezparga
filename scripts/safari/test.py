@@ -212,24 +212,39 @@ def shots(browser, url: str, tag: str, wait: float, n: int = 8, seconds: float =
     return [Image.open(f).convert("RGB") for f in files]
 
 
-def motion(browser, names: list[str], url: str, tag: str, wait: float = 9) -> dict[str, float]:
+def motion(browser, names: list[str], url: str, tag: str, wait: float = 9, should_move: bool = True) -> dict[str, float]:
+    """How much each cell of the page changes; the first two are the controls. Whatever is not as it should be gets
+    another look: a slow phone is late with a picture, or stops for a while."""
     longest = max(lasts(ROOT / name) for name in names)
+    got: dict[str, float] = {}
     for attempt in range(5):        # Safari takes its time after being closed: look again until the page is there
         frames = shots(browser, url, tag, wait + 15 * attempt, seconds=longest)
         try:
-            boxes = [cells(f, len(names)) for f in (frames[0], frames[-1])]
+            boxes = cells(frames[0], len(names))
+            cells(frames[-1], len(names))
         except LookupError as e:
             print(e, flush=True)
             continue
-        return {name: change([f.crop(box) for f in frames]) for name, box in zip(names, boxes[0])}
-    raise LookupError("the test page never appeared")
+        got = {name: change([f.crop(box) for f in frames]) for name, box in zip(names, boxes)}
+        if [share > MOVES for share in got.values()] == [True, False] + [should_move] * (len(names) - 2) or attempt > 1:
+            break
+        print("Not as it should be: looking again", flush=True)
+    if not got:
+        raise LookupError("the test page never appeared")
+    return got
 
 
-def github(browser, url: str, tag: str) -> float:
+def github(browser, url: str, tag: str, should_move: bool) -> float:
     """A README as GitHub serves it: the only thing that can move in that page is a loop."""
-    frames = shots(browser, url, tag, 25)
-    w, h = frames[0].size
-    return change([f.crop((0, round(h * 0.06), w, round(h * 0.86))) for f in frames])     # without clock or toolbar
+    share = 0.0
+    for attempt in range(3):
+        frames = shots(browser, url, tag, 25 + 20 * attempt)
+        w, h = frames[0].size
+        share = change([f.crop((0, round(h * 0.06), w, round(h * 0.86))) for f in frames])     # without clock or toolbar
+        if (share > MOVES) == should_move:
+            break
+        print("Not as it should be: looking again", flush=True)
+    return share
 
 
 def shows(shot: Image.Image, hue: tuple[int, int]) -> float:
@@ -331,10 +346,10 @@ def main() -> int:
             lines.append(f"| **The README's `<picture>`: {tag}** | | |")
             for n, scenes in enumerate(by_screens([f"assets/taller/{s}" for s in SCENES])):
                 query = f"{page}?files={','.join(ctl)}&picture={','.join(scenes)}"
-                judge(motion(browser, ctl + [f"{s} ({tag})" for s in scenes], query, f"{tag}-{n}", 14 if reduced else 9),
-                      not reduced)
+                judge(motion(browser, ctl + [f"{s} ({tag})" for s in scenes], query, f"{tag}-{n}", 14 if reduced else 9,
+                             not reduced), not reduced)
             if len(sys.argv) > 2:
-                share = github(browser, sys.argv[2], f"github-{tag}")
+                share = github(browser, sys.argv[2], f"github-{tag}", not reduced)
                 ok = (share > MOVES) != reduced
                 lines.append(f"| **The page on github.com ({tag})** | {share:.2%} | "
                              f"{'moves' if share > MOVES else 'still'}{'' if ok else ' ✗'} |")
