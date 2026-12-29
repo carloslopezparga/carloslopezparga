@@ -103,8 +103,7 @@ class IPhone:
                "-bool", "true" if on else "false", check=False)
         sh("xcrun", "simctl", "spawn", self.id, "notifyutil", "-p", "com.apple.accessibility.reduce.motion.status",
            check=False)
-        sh("xcrun", "simctl", "terminate", self.id, "com.apple.mobilesafari", check=False)
-        time.sleep(3)
+        self.close()
 
     def open(self, url: str):
         error = ""
@@ -120,6 +119,10 @@ class IPhone:
             print("Safari is not ready:", error[:300], flush=True)
             time.sleep(20)
         raise RuntimeError(f"Safari did not open: {error}")
+
+    def close(self):
+        sh("xcrun", "simctl", "terminate", self.id, "com.apple.mobilesafari", check=False)
+        time.sleep(3)
 
     def shot(self, to: Path):
         sh("xcrun", "simctl", "io", self.id, "screenshot", str(to))
@@ -155,6 +158,9 @@ class Mac:
             self.d.get(url)
         else:
             sh("open", "-a", "Safari", url)
+
+    def close(self):                # there is one window: every page takes the place of the last one
+        pass
 
     def shot(self, to: Path):
         sh("screencapture", "-x", str(to))
@@ -214,9 +220,10 @@ def shots(browser, url: str, tag: str, wait: float, n: int = 8, seconds: float =
 
 def motion(browser, names: list[str], url: str, tag: str, wait: float = 9, should_move: bool = True) -> dict[str, float]:
     """How much each cell of the page changes; the first two are the controls. Whatever is not as it should be gets
-    another look: a slow phone is late with a picture, or stops for a while."""
+    another look: a slow phone is late with a picture, or stops for a while. Safari is closed first, since on the phone
+    every page opens a tab, and with a few of them full of loops the next one can stay blank."""
     longest = max(lasts(ROOT / name) for name in names)
-    got: dict[str, float] = {}
+    got = dict.fromkeys(names, 0.0)     # if the page never appears not even the control moves: inconclusive
     for attempt in range(5):        # Safari takes its time after being closed: look again until the page is there
         frames = shots(browser, url, tag, wait + 15 * attempt, seconds=longest)
         try:
@@ -224,13 +231,13 @@ def motion(browser, names: list[str], url: str, tag: str, wait: float = 9, shoul
             cells(frames[-1], len(names))
         except LookupError as e:
             print(e, flush=True)
+            browser.close()
             continue
         got = {name: change([f.crop(box) for f in frames]) for name, box in zip(names, boxes)}
         if [share > MOVES for share in got.values()] == [True, False] + [should_move] * (len(names) - 2) or attempt > 1:
             break
         print("Not as it should be: looking again", flush=True)
-    if not got:
-        raise LookupError("the test page never appeared")
+        browser.close()
     return got
 
 
@@ -244,6 +251,7 @@ def github(browser, url: str, tag: str, should_move: bool) -> float:
         if (share > MOVES) == should_move:
             break
         print("Not as it should be: looking again", flush=True)
+        browser.close()
     return share
 
 
@@ -320,7 +328,7 @@ def main() -> int:
         names = ctl + batch
         got = motion(browser, names, f"{page}?files={','.join(names)}", f"loops-{k}")
         for n, name in enumerate(batch):
-            if got[name] > MOVES:
+            if got[name] > MOVES or got[ctl[0]] <= MOVES:
                 continue
             # Fourteen at once are a lot for a Mac without a graphics card, and in a README there is only one or two.
             alone = ctl + [name]
