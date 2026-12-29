@@ -1,19 +1,17 @@
 # .design
 
-Sistema de diseño del perfil de GitHub de Carlos López Parga, extraído de sus assets y de
-`scripts/`.
+Identidad visual del perfil: la de las imágenes de este repositorio y la de las portadas de los demás.
 
-| Archivo | Contenido |
+| Archivo | Qué tiene |
 | --- | --- |
-| [`DESIGN.md`](DESIGN.md) | Tokens oscuro y claro (fondo `#070B12`, naranja `#FF6A2B`, cian `#3FD0E0`), acentos por proyecto, Chakra Petch / IBM Plex Sans / IBM Plex Mono, radios 14/12/8/3px, contrastes y entrega |
+| [`DESIGN.md`](DESIGN.md) | La idea, los colores y lo que significa cada uno, la letra, las reglas de imagen y los *tokens* que usa el portfolio |
 
-## Cómo usarlo
+## Dónde vive en el código
 
-1. Copia el bloque CSS de `DESIGN.md` en la hoja de estilos global del proyecto.
-2. Carga Chakra Petch, IBM Plex Sans e IBM Plex Mono (Google Fonts o los WOFF2 de
-   `scripts/fonts/`, todas con licencia OFL).
-3. Usa los tokens, no valores sueltos: si un color o un radio no está en `DESIGN.md`,
-   o se deriva de los tokens o se añade aquí primero.
+- **Colores, luz y cámara**: [`scripts/blender/studio.py`](../scripts/blender/studio.py). Todas las escenas salen del mismo estudio.
+- **Escenas**: [`scripts/blender/scenes/`](../scripts/blender/scenes), una por máquina. Cómo se hace otra:
+  [`scripts/blender/README.md`](../scripts/blender/README.md).
+- **Diagramas**: [`scripts/diagrams.py`](../scripts/diagrams.py), los de los README de los proyectos, en claro y en oscuro.
+- **Letra**: `scripts/fonts/` (Chakra Petch e IBM Plex Sans, SIL Open Font License).
 
-La fuente de verdad son `scripts/svgkit.py` y `scripts/motion.py`: si cambia un color allí, se
-cambia en `DESIGN.md` y en cada repo que lleve una copia de esta carpeta.
+Si cambia un color en `studio.py`, se cambia también en `DESIGN.md`: manda el código.
