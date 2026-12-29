@@ -7,6 +7,7 @@ import sys
 import tempfile
 import threading
 import unittest
+import unittest.mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -79,6 +80,28 @@ class Checker(unittest.TestCase):
                     found = check(root / "README.md", root, False, (own[0], f"http://127.0.0.1:{server.server_port}"))
                 server.shutdown()
         self.assertEqual(found, ["broken link (404): https://site.example/gone.html"])
+
+    def test_a_busy_server_gets_time_and_each_page_is_asked_for_once(self):
+        asked = []
+
+        class Busy(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                asked.append(self.path)
+                self.send_response(503 if self.path == "/down" or asked.count(self.path) < 3 else 200)
+                self.end_headers()
+
+            def log_message(self, *_):
+                pass
+
+        with http.server.ThreadingHTTPServer(("127.0.0.1", 0), Busy) as server, tempfile.TemporaryDirectory() as d:
+            threading.Thread(target=server.serve_forever, daemon=True).start()
+            root, site = Path(d), f"http://127.0.0.1:{server.server_port}"
+            (root / "README.md").write_text(f"# T\n\n[a]({site}/page#one) [b]({site}/page#two) [c]({site}/down)\n")
+            with unittest.mock.patch("check_readme.PAUSES", [0, 0, 0, 0]), contextlib.redirect_stdout(io.StringIO()):
+                found = check(root / "README.md", root, offline=False)
+            server.shutdown()
+        self.assertEqual(found, [f"broken link (503): {site}/down"])
+        self.assertEqual((asked.count("/page"), asked.count("/down")), (3, 4))
 
     def test_alternative_text(self):
         self.assertIn("useful alt", self.problems(GOOD.replace("A machine that sorts letters", "img")))

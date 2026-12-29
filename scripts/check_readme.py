@@ -28,6 +28,7 @@ import argparse
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -63,12 +64,18 @@ def own_page(url: str, own: tuple[str, str] | None) -> str:
     return url
 
 
+PAUSES = [0, 3, 15, 45]         # seconds before each try: a busy server gets a minute to answer
+ANSWERS: dict[str, str | None] = {}         # every page is asked for once, however many links go to it
+
+
 def alive(url: str) -> str | None:
+    """None, or why the page does not open."""
     host = urllib.parse.urlsplit(url).netloc
     if host in BLOCKS_BOTS:
         return None
     error = ""
-    for _ in range(3):
+    for pause in PAUSES:
+        time.sleep(pause)
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (readme check)"})
             with urllib.request.urlopen(req, timeout=30):
@@ -77,6 +84,8 @@ def alive(url: str) -> str | None:
             if e.code in (403, 429):        # alive, but it does not like scripts
                 return None
             error = str(e.code)
+            if e.code in (404, 410):        # it is not there, and it will not be there in a minute
+                return error
         except Exception as e:  # noqa: BLE001
             error = type(e).__name__
     return error
@@ -216,9 +225,11 @@ def check(page: Path, root: Path, offline: bool, own: tuple[str, str] | None = N
                     target.read_text(encoding="utf-8")):
                 problems.append(f"missing section: {link}")
     if not offline:
+        asked = [urllib.parse.urldefrag(own_page(u, own)).url for u in web]
+        new = sorted(set(asked) - ANSWERS.keys())
         with ThreadPoolExecutor(8) as pool:
-            asked = [own_page(u, own) for u in web]
-            problems += [f"broken link ({e}): {u}" for u, e in zip(web, pool.map(alive, asked)) if e]
+            ANSWERS.update(zip(new, pool.map(alive, new)))
+        problems += [f"broken link ({ANSWERS[page]}): {u}" for u, page in zip(web, asked) if ANSWERS[page]]
     weight = f"{visit['dark'] / 1e6:.2f} MB dark, {visit['light'] / 1e6:.2f} MB light, " if any(visit.values()) else ""
     print(f"{page.relative_to(root.parent)}: {len(links)} links, {weight}{len(problems)} problems")
     return problems
