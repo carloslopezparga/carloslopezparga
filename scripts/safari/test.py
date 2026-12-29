@@ -173,6 +173,8 @@ def cells(shot: Image.Image, n: int) -> list[tuple[int, int, int, int]]:
     scale = max(1, round(sum(1 for y in ys if y < y0 + 60) / TOP))
     xs = [x for x in range(w) if pink(im.getpixel((x, y0 + 2 * scale)))]
     left, half = xs[0], (xs[-1] - xs[0] + 1) // 2
+    if y0 + (TOP + (n + 1) // 2 * ROW) * scale > h:
+        raise ValueError(f"{n} loops do not fit on the screen: the last ones would seem still")
     return [(left + (i % 2) * half, y0 + (TOP + (i // 2) * ROW) * scale,
              left + (i % 2 + 1) * half, y0 + (TOP + (i // 2 + 1) * ROW) * scale) for i in range(n)]
 
@@ -265,6 +267,10 @@ def section(browser, repo: str, part: str, should_move: bool, hues, tag: str) ->
     return ok, f"{', '.join(f'{v:.2%}' for v in seen)} in its colours | {'on the screen' if ok else 'not on the screen'}"
 
 
+def by_screens(names: list[str]) -> list[list[str]]:
+    return [names[i:i + BATCH] for i in range(0, len(names), BATCH)]
+
+
 def main() -> int:
     where = sys.argv[1]
     OUT.mkdir(exist_ok=True)
@@ -294,7 +300,7 @@ def main() -> int:
         browser.open(page)          # the first launch of Safari is slow and not worth measuring
         time.sleep(40)
     others = [str(f.relative_to(ROOT)) for f in sorted(ROOT.glob("other/*/docs/*/*.avif"))]
-    batches = [loops] + [others[i:i + BATCH] for i in range(0, len(others), BATCH)]
+    batches = by_screens(loops) + by_screens(others)
     for k, batch in enumerate(batches):
         names = ctl + batch
         got = motion(browser, names, f"{page}?files={','.join(names)}", f"loops-{k}")
@@ -317,16 +323,16 @@ def main() -> int:
                 code = max(code, 0 if ok else 1)
 
     if where == "iphone":
-        scenes = [f"assets/taller/{s}" for s in SCENES]
-        query = f"{page}?files={','.join(ctl)}&picture={','.join(scenes)}"
         for tag, dark, reduced in (("theme-dark", True, False), ("theme-light", False, False),
                                    ("reduced-dark", True, True), ("reduced-light", False, True)):
             browser.look(dark)
             if reduced and tag == "reduced-dark":
                 browser.reduce_motion(True)
             lines.append(f"| **The README's `<picture>`: {tag}** | | |")
-            judge(motion(browser, ctl + [f"{s} ({tag})" for s in scenes], query, tag, 14 if reduced else 9),
-                  not reduced)
+            for n, scenes in enumerate(by_screens([f"assets/taller/{s}" for s in SCENES])):
+                query = f"{page}?files={','.join(ctl)}&picture={','.join(scenes)}"
+                judge(motion(browser, ctl + [f"{s} ({tag})" for s in scenes], query, f"{tag}-{n}", 14 if reduced else 9),
+                      not reduced)
             if len(sys.argv) > 2:
                 share = github(browser, sys.argv[2], f"github-{tag}")
                 ok = (share > MOVES) != reduced
