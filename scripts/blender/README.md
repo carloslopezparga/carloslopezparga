@@ -131,3 +131,5 @@ Three tests look after the result: `scripts/check_readme.py` (weight, alternativ
 `scripts/safari/test.py` (that the loops move in the Safari of an iPhone and of a Mac) and `scripts/safari_live.py` (the same for the workshop and the other live sites).
 
 A frame of 1600 × 800 px at 24 samples takes around half a minute on four cores.
+
+The code and the machines are [MIT](../../LICENSE). The typefaces in [`scripts/fonts`](../fonts) keep their own licence, OFL 1.1.
