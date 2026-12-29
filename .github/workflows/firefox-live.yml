@@ -27,7 +27,7 @@ jobs:
       - run: |
           npm i --no-save --prefix scripts playwright@1
           npx --prefix scripts playwright install --with-deps firefox
-          node scripts/firefox_live.mjs
+          xvfb-run -a -s "-screen 0 1400x1000x24" node scripts/firefox_live.mjs
       - if: always()
         uses: actions/upload-artifact@v6
         with:

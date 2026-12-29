@@ -1,7 +1,7 @@
 /* Do the live sites work in Firefox? The pages that the READMEs link to, on a computer and as wide as a phone.
  *
  *   npm i --no-save --prefix scripts playwright && npx --prefix scripts playwright install --with-deps firefox
- *   node scripts/firefox_live.mjs                      # every page of scripts/live_pages.json
+ *   xvfb-run -a node scripts/firefox_live.mjs          # every page of scripts/live_pages.json
  *   node scripts/firefox_live.mjs https://…/workshop   # only these
  *
  * `scripts/safari_live.py` asks the same of Safari, with the same list. Here each page has to answer, say what it says,
@@ -14,13 +14,14 @@ import { firefox } from "playwright";
 const OUT = "out-firefox";
 const PAGES = JSON.parse(readFileSync(new URL("live_pages.json", import.meta.url), "utf8"));
 const SIZES = { computer: { width: 1280, height: 900 }, phone: { width: 390, height: 844 } };
-/** What a page may write in the console without being broken. */
-const HARMLESS = /THREE\.Clock|WebGL warning|downloadable font|Feature Policy|preload/i;
+/** What a page may write in the console without being broken. The icon of the site, Firefox asks for on its own. */
+const HARMLESS = /THREE\.Clock|WebGL warning|downloadable font|Feature Policy|preload|favicon\.ico/i;
 
 mkdirSync(OUT, { recursive: true });
 const wanted = process.argv.slice(2);
 const pages = wanted.length ? wanted : Object.keys(PAGES);
-// Without a graphics card Firefox gives no 3D, and the machines show their recording. Forced, it draws with the processor.
+// Without a graphics card Firefox gives no 3D, and the machines show their recording. Forced, and with a screen (xvfb-run
+// makes one up), it draws with the processor.
 const browser = await firefox.launch({ firefoxUserPrefs: { "webgl.force-enabled": true } });
 const lines = ["| Page | Window | Result |", "| --- | --- | --- |"];
 let bad = 0;
