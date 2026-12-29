@@ -219,7 +219,7 @@ Lee tablones públicos de empleo (Greenhouse, Lever, Ashby), puntúa cada oferta
 
 - **Siete criterios suman 100:** puesto, contrato, sitio, habilidades, sector, fechas, y si es en remoto o presencial. Después, el sitio pesa sobre el total.
 - **Hay cosas que la descartan.** Un idioma que no hablas, o unas prácticas presenciales a mitad de curso, y no pasa de 40.
-- **Cada nota dice por qué,** en una línea. Las reglas se prueban con ofertas reales y con inventadas, y puedes [probarlas](https://motionforge-gamma.vercel.app/taller/job-hunt-copilot#puntua) con una tuya.
+- **Cada nota dice por qué,** en una línea. Las reglas se han probado con 12.539 ofertas reales, y puedes [probarlas](https://motionforge-gamma.vercel.app/taller/job-hunt-copilot#puntua) con una tuya.
 - **Lo difícil es leer.** *Remote* puede no ser remoto desde aquí, y *French* puede ser solo un plus: [lo que una oferta dice y lo que quiere decir](https://github.com/carloslopezparga/job-hunt-copilot/blob/main/docs/CASE_STUDY.es.md).
 - **Los borradores solo usan datos que has escrito tú.** Un LLM puede darles otra forma, y un filtro tira cualquier texto que añada un número, un nombre o un enlace.
 
