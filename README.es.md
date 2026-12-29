@@ -15,7 +15,7 @@ Estudio Ingeniería Industrial en la ETSII-UPM (Madrid) y trabajo en PropHero co
 
 ## Ahora
 
-- **Trabajo.** Tech Operations Intern en PropHero desde noviembre de 2026: el enlace entre Operaciones y Tecnología. [Seis proyectos hasta ahora](#en-prophero), dos de ellos en producción.
+- **Trabajo.** Tech Operations Intern en PropHero desde noviembre de 2026: el enlace entre Operaciones y Tecnología. [Nueve proyectos hasta ahora](#en-prophero), tres de ellos en producción.
 - **Construyendo.** [CoolEvolve](https://github.com/carloslopezparga/coolevolve/blob/main/README.es.md), mi Trabajo de Fin de Grado: un agente que evoluciona código de control para refrigerar centros de datos.
 - **Carrera.** Grado en Ingeniería en Tecnologías Industriales, especialidad de Sistemas y Estructuras Inteligentes; termino en junio de 2028. Matrícula de Honor en Estadística y en Diseño de Experimentos y Regresión.
 - **Aprendiendo.** Los cursos CS50 de Harvard, de Python, SQL e IA.
@@ -41,14 +41,15 @@ El código es privado, así que aquí está lo que ha cambiado con cada proyecto
 
 | Proyecto | Qué ha cambiado |
 | --- | --- |
-| **Informe semanal de proyectos**<br>En producción | *Antes:* se escribía a mano cada semana.<br>*Ahora:* lee las notas del equipo, las resume con IA y sale solo cada lunes. Hasta entonces, una persona puede corregirlo o pararlo. También enseña qué está esperando reforma, y por qué. |
+| **Informe semanal de proyectos**<br>En producción | *Antes:* se escribía a mano cada semana.<br>*Ahora:* lee las notas del equipo, las resume con IA y sale solo cada lunes. Hasta entonces, una persona puede corregirlo o pararlo. |
+| **Cola de reformas**<br>En producción | *Antes:* entrar en otra plataforma para ver qué estaba parado.<br>*Ahora:* una pantalla dice qué proyectos esperan para entrar en obra, desde cuándo y qué le falta a cada uno. |
 | **Preparación de lanzamientos**<br>En producción | *Antes:* una hoja por equipo.<br>*Ahora:* un solo sitio, al día cada mañana: qué le falta a cada inmueble para salir a la venta y si va a llegar a su fecha. |
 | **Cuadro de ingresos**<br>En validación | *Antes:* dos hojas, una al lado de la otra.<br>*Ahora:* las facturas se cruzan una a una con Finanzas. Cada diferencia es un aviso para quien puede resolverla. |
 | **Ingresos según contrato**<br>En validación | *Antes:* abrir el contrato y rehacer la cuenta.<br>*Ahora:* las condiciones, escritas una vez como reglas, se aplican a cada venta, cada hora. |
-| **Resumen para dirección**<br>Listo, aún no se envía | *Antes:* un correo escrito a mano a partir de una hoja larga.<br>*Ahora:* unas reglas eligen lo importante, la IA lo redacta y cada cifra se comprueba contra la hoja. |
 | **Embudo de captación**<br>En validación | *Antes:* una hoja que había que saber leer.<br>*Ahora:* el embudo, el mapa y las dos últimas semanas de un vistazo, y qué contactos no tienen próximo paso. |
-
-**También en marcha:** las fechas de un documento para clientes, calculadas con los datos del propio proyecto; una lista de comprobación de lanzamiento que se lee del modelo financiero de cada proyecto; y un reparto de los costes de reforma con el que Finanzas puede facturar.
+| **Plazos para el cliente**<br>En validación | *Antes:* las fechas del documento para el cliente se ponían a mano.<br>*Ahora:* salen calculadas a partir de las de la obra, listas para copiar. |
+| **Resumen para dirección**<br>Listo, aún no se envía | *Antes:* un correo escrito a mano a partir de una hoja larga.<br>*Ahora:* unas reglas eligen lo importante, la IA lo redacta y cada cifra se comprueba contra la hoja. |
+| **De la hoja a la factura**<br>Prototipo | *Antes:* las cifras se copiaban a mano de una hoja a otra.<br>*Ahora:* la fila que se factura se rellena sola, y dos controles dicen si suma. |
 
 <details>
 <summary>Cómo funciona cada uno, con su máquina</summary>
@@ -72,6 +73,21 @@ Al pulsar una máquina, su proyecto se abre en 3D. Lo naranja entra; lo cian sal
 
 <a href="https://motionforge-gamma.vercel.app/taller/prophero#3">
 <picture>
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/waiting-dark.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/waiting-light.webp">
+  <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/waiting-dark.avif">
+  <source type="image/avif" srcset="assets/taller/waiting-light.avif">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/taller/waiting-dark.webp">
+  <img align="right" src="assets/taller/waiting-light.webp" width="400" alt="Tres bandejas en fila ante una barrera, bajo un reloj. Les caen papeles naranjas que se vuelven cian. A la primera ya no le falta ninguno: la barrera sube, la bandeja entra en la obra y las demás avanzan un puesto.">
+</picture>
+</a>
+
+**Cola de reformas.** Lee en directo la plataforma donde están los expedientes, sin poder cambiar nada en ella. De cada proyecto dice en qué fase está, cuánto lleva esperando, qué documentos le faltan y a quién le toca moverlo. Pasado un límite de días, la espera sale en rojo. Va también en el informe semanal. [Gira su máquina](assets/solids/waiting.stl).
+
+<br clear="all">
+
+<a href="https://motionforge-gamma.vercel.app/taller/prophero#4">
+<picture>
   <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/launch-dark.webp">
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/launch-light.webp">
   <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/launch-dark.avif">
@@ -81,11 +97,11 @@ Al pulsar una máquina, su proyecto se abre en 3D. Lo naranja entra; lo cian sal
 </picture>
 </a>
 
-**Preparación de lanzamientos.** Cada mañana lee la base de datos y la hoja de cada equipo, cuenta lo que falta, señala lo que va tarde y compara la fecha prometida con la real. Al pasar por encima de una cifra, dice cómo se ha calculado. [Gira su máquina](assets/solids/launch.stl).
+**Preparación de lanzamientos.** Cada mañana lee la base de datos y la hoja de cada equipo, cuenta lo que falta, señala lo que va tarde y compara la fecha prometida con la real. Al pasar por encima de una cifra, dice cómo se ha calculado. Lo siguiente: la lista de comprobación que está en el modelo financiero de cada proyecto. [Gira su máquina](assets/solids/launch.stl).
 
 <br clear="all">
 
-<a href="https://motionforge-gamma.vercel.app/taller/prophero#4">
+<a href="https://motionforge-gamma.vercel.app/taller/prophero#5">
 <picture>
   <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/match-dark.webp">
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/match-light.webp">
@@ -96,11 +112,11 @@ Al pulsar una máquina, su proyecto se abre en 3D. Lo naranja entra; lo cian sal
 </picture>
 </a>
 
-**Cuadro de ingresos.** Lee la hoja maestra cada hora y los cobros de Finanzas cada día, y los cruza factura a factura, no por totales. El aviso se cierra por sí solo en cuanto las dos coinciden. [Gira su máquina](assets/solids/match.stl).
+**Cuadro de ingresos.** Lee la hoja maestra cada hora y los cobros de Finanzas cada día, y los cruza factura a factura, no por totales. El aviso se cierra por sí solo en cuanto las dos coinciden. Con facturas inventadas, [puedes cuadrarlas tú](https://motionforge-gamma.vercel.app/taller/prophero#cuadra). [Gira su máquina](assets/solids/match.stl).
 
 <br clear="all">
 
-<a href="https://motionforge-gamma.vercel.app/taller/prophero#5">
+<a href="https://motionforge-gamma.vercel.app/taller/prophero#6">
 <picture>
   <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/terms-dark.webp">
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/terms-light.webp">
@@ -112,21 +128,6 @@ Al pulsar una máquina, su proyecto se abre en 3D. Lo naranja entra; lo cian sal
 </a>
 
 **Ingresos según contrato.** Cada condición es una regla que se aplica venta a venta. El resultado sale junto a las cifras de la base de datos y del equipo, y se ve de qué condición viene una diferencia. [Gira su máquina](assets/solids/terms.stl).
-
-<br clear="all">
-
-<a href="https://motionforge-gamma.vercel.app/taller/prophero#6">
-<picture>
-  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/brief-dark.webp">
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/brief-light.webp">
-  <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/brief-dark.avif">
-  <source type="image/avif" srcset="assets/taller/brief-light.avif">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/taller/brief-dark.webp">
-  <img align="right" src="assets/taller/brief-light.webp" width="400" alt="Tres líneas salen de una hoja larga en naranja y se posan en una página corta en cian. Una lupa las repasa de una en una y deja una marca de visto.">
-</picture>
-</a>
-
-**Resumen para dirección.** Compara la actualización nueva con la anterior y pone delante lo que tiene fecha cercana y dinero en juego. Una persona lo revisa en pantalla antes de que salga a ningún sitio. [Gira su máquina](assets/solids/brief.stl).
 
 <br clear="all">
 
@@ -142,6 +143,51 @@ Al pulsar una máquina, su proyecto se abre en 3D. Lo naranja entra; lo cian sal
 </a>
 
 **Embudo de captación.** Una definición por etapa, cuántos contactos hay en cada una, en total y por zonas, y un resumen de la quincena listo para pegar en un correo. No contacta con nadie. [Gira su máquina](assets/solids/funnel.stl).
+
+<br clear="all">
+
+<a href="https://motionforge-gamma.vercel.app/taller/prophero#8">
+<picture>
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/dates-dark.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/dates-light.webp">
+  <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/dates-dark.avif">
+  <source type="image/avif" srcset="assets/taller/dates-light.avif">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/taller/dates-dark.webp">
+  <img align="right" src="assets/taller/dates-light.webp" width="400" alt="Una casita sobre una regla de días y, detrás, tres señales: un papel, un rayo y una llave. Un puntero mueve la casa; las señales se ponen naranjas, van detrás y vuelven a cian cuando recuperan su distancia.">
+</picture>
+</a>
+
+**Plazos para el cliente.** Cada fecha se cuenta en días desde el final de la obra: el real, si ya ha acabado, y si no el previsto, y dice cuál es. Avisa si falta una fecha o si algo saldría antes de acabar la obra. Un botón copia el bloque entero. [Gira su máquina](assets/solids/dates.stl).
+
+<br clear="all">
+
+<a href="https://motionforge-gamma.vercel.app/taller/prophero#9">
+<picture>
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/brief-dark.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/brief-light.webp">
+  <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/brief-dark.avif">
+  <source type="image/avif" srcset="assets/taller/brief-light.avif">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/taller/brief-dark.webp">
+  <img align="right" src="assets/taller/brief-light.webp" width="400" alt="Tres líneas salen de una hoja larga en naranja y se posan en una página corta en cian. Una lupa las repasa de una en una y deja una marca de visto.">
+</picture>
+</a>
+
+**Resumen para dirección.** Compara la actualización nueva con la anterior y pone delante lo que tiene fecha cercana y dinero en juego. Una persona lo revisa en pantalla antes de que salga a ningún sitio. [Gira su máquina](assets/solids/brief.stl).
+
+<br clear="all">
+
+<a href="https://motionforge-gamma.vercel.app/taller/prophero#10">
+<picture>
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/invoice-dark.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/invoice-light.webp">
+  <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/invoice-dark.avif">
+  <source type="image/avif" srcset="assets/taller/invoice-light.avif">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/taller/invoice-dark.webp">
+  <img align="right" src="assets/taller/invoice-light.webp" width="400" alt="Los importes de una hoja se apilan en naranja junto a una torre cian, el total. Una regla apoyada en las dos sale torcida: falta uno, que estaba más abajo en la hoja. Al llegar encaja, la regla queda recta y la pila se vuelve cian.">
+</picture>
+</a>
+
+**De la hoja a la factura.** Primero, un estudio de qué hay en cada pestaña y de dónde sale cada columna. Después, un piloto con un proyecto: una fila que lee su hoja con fórmulas. La primera suma no daba: faltaban unos gastos pequeños, apuntados más abajo. Sin el control, nadie los habría echado en falta. [Gira su máquina](assets/solids/invoice.stl).
 
 <br clear="all">
 
@@ -238,7 +284,7 @@ Lee tablones públicos de empleo (Greenhouse, Lever, Ashby), puntúa cada oferta
 
 ### [Quant Vol Stack](https://github.com/carloslopezparga/quant-vol-stack/blob/main/README.es.md) &nbsp;·&nbsp; [en 3D](https://motionforge-gamma.vercel.app/taller/quant-vol-stack)
 
-Calcula el precio de los mercados Up/Down de 5 y 15 minutos de Polymarket con volatilidad HAR y una t de Student. Solo simula, sin dinero real. La escultura es el modelo ajustado: una lámina por horizonte, de 3 a 14 minutos. Puedes [ponerle precio tú](https://motionforge-gamma.vercel.app/taller/quant-vol-stack#precio) con la misma fórmula, o [abrir el panel](https://motionforge-gamma.vercel.app/demo/quant/panel.html) con datos inventados.
+Calcula el precio de los mercados Up/Down de 5 y 15 minutos de Polymarket con volatilidad HAR y una t de Student. Solo simula, sin dinero real. La escultura es el modelo ajustado: una lámina por horizonte, de 3 a 14 minutos. Puedes [ponerle precio tú](https://motionforge-gamma.vercel.app/taller/quant-vol-stack#precio) con la misma fórmula, o [abrir el panel](https://motionforge-gamma.vercel.app/demo/quant/panel.html?lang=es) con datos inventados.
 
 <sub>Python · HAR · t de Student · WebSockets</sub>
 

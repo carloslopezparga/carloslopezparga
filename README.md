@@ -15,7 +15,7 @@ Industrial Engineering student at ETSII-UPM (Madrid) and Tech Operations Intern 
 
 ## Right now
 
-- **Work.** Tech Operations Intern at PropHero since November 2026: the link between Operations and Tech. [Six projects so far](#at-prophero), two of them in production.
+- **Work.** Tech Operations Intern at PropHero since November 2026: the link between Operations and Tech. [Nine projects so far](#at-prophero), three of them in production.
 - **Building.** [CoolEvolve](https://github.com/carloslopezparga/coolevolve), my final-year project: an agent that evolves control code for data-centre cooling.
 - **Degree.** Industrial Technologies Engineering, Intelligent Systems and Structures track, graduating in June 2028. *Matrícula de Honor*, the top grade, in Statistics and in Design of Experiments and Regression.
 - **Learning.** Harvard's CS50 courses in Python, SQL and AI.
@@ -41,14 +41,15 @@ The code is private, so this is what changed with each project and where it stan
 
 | Project | What changed |
 | --- | --- |
-| **Weekly project report**<br>In production | *Before:* written by hand every week.<br>*Now:* it reads the team's notes, sums them up with AI and sends itself every Monday. A person can edit it or stop it first. It also shows what is waiting for renovation, and why. |
+| **Weekly project report**<br>In production | *Before:* written by hand every week.<br>*Now:* it reads the team's notes, sums them up with AI and sends itself every Monday. A person can edit it or stop it first. |
+| **Renovation queue**<br>In production | *Before:* open another platform to see what was stuck.<br>*Now:* one screen shows which projects are waiting for building work, for how long and what each one lacks. |
 | **Launch readiness**<br>In production | *Before:* a spreadsheet per team.<br>*Now:* one place, updated every morning: what each property still needs before it goes on sale, and whether it will make its date. |
 | **Revenue dashboard**<br>Being validated | *Before:* two spreadsheets, side by side.<br>*Now:* invoices matched one by one with Finance. Each difference becomes an alert for whoever can settle it. |
 | **Revenue by contract**<br>Being validated | *Before:* open the contract and redo the sum.<br>*Now:* the terms, written once as rules, applied to every sale, every hour. |
-| **Leadership brief**<br>Ready, not sending yet | *Before:* an email written by hand from a long sheet.<br>*Now:* rules pick what matters, AI writes it, and every figure is checked against the sheet. |
 | **Partner pipeline**<br>Being validated | *Before:* a sheet you had to know how to read.<br>*Now:* the funnel, the map and the last two weeks at a glance, and which contacts have no next step. |
-
-**Also in progress:** the dates of a client document, worked out from the project's own data; a launch checklist read from each project's financial model; and a split of renovation costs that Finance can invoice from.
+| **Client timeline**<br>Being validated | *Before:* the dates in a client's document were filled in by hand.<br>*Now:* they are worked out from those of the building work, ready to copy. |
+| **Leadership brief**<br>Ready, not sending yet | *Before:* an email written by hand from a long sheet.<br>*Now:* rules pick what matters, AI writes it, and every figure is checked against the sheet. |
+| **From sheet to invoice**<br>Prototype | *Before:* figures copied by hand from one sheet to another.<br>*Now:* the row that gets billed fills itself in, and two checks say whether it adds up. |
 
 <details>
 <summary>How each one works, with a machine for each</summary>
@@ -72,6 +73,21 @@ Press a machine and its project opens in 3D. Orange goes in, cyan comes out.
 
 <a href="https://motionforge-gamma.vercel.app/workshop/prophero#3">
 <picture>
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/waiting-dark.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/waiting-light.webp">
+  <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/waiting-dark.avif">
+  <source type="image/avif" srcset="assets/taller/waiting-light.avif">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/taller/waiting-dark.webp">
+  <img align="right" src="assets/taller/waiting-light.webp" width="400" alt="Three trays in line before a barrier, under a clock. Orange papers drop into them and turn cyan. The first one has them all: the barrier goes up, the tray goes into the building site and the rest move up one place.">
+</picture>
+</a>
+
+**Renovation queue.** It reads the platform where the project files are kept, in real time, and cannot change anything there. For each project it says which stage it is in, how long it has been waiting, which documents are missing and whose turn it is. Past a set number of days, the wait turns red. It also goes out in the weekly report. [Turn its machine around](assets/solids/waiting.stl).
+
+<br clear="all">
+
+<a href="https://motionforge-gamma.vercel.app/workshop/prophero#4">
+<picture>
   <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/launch-dark.webp">
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/launch-light.webp">
   <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/launch-dark.avif">
@@ -81,11 +97,11 @@ Press a machine and its project opens in 3D. Orange goes in, cyan comes out.
 </picture>
 </a>
 
-**Launch readiness.** Every morning it reads the database and each team's sheet, counts what is left, flags what is running late and compares the promised date with the real one. Hover over a figure and it says how it was worked out. [Turn its machine around](assets/solids/launch.stl).
+**Launch readiness.** Every morning it reads the database and each team's sheet, counts what is left, flags what is running late and compares the promised date with the real one. Hover over a figure and it says how it was worked out. Next: the checklist kept in each project's financial model. [Turn its machine around](assets/solids/launch.stl).
 
 <br clear="all">
 
-<a href="https://motionforge-gamma.vercel.app/workshop/prophero#4">
+<a href="https://motionforge-gamma.vercel.app/workshop/prophero#5">
 <picture>
   <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/match-dark.webp">
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/match-light.webp">
@@ -96,11 +112,11 @@ Press a machine and its project opens in 3D. Orange goes in, cyan comes out.
 </picture>
 </a>
 
-**Revenue dashboard.** It reads the master sheet every hour and Finance's collections every day, and matches them invoice by invoice, not by totals. An alert closes itself once both agree. [Turn its machine around](assets/solids/match.stl).
+**Revenue dashboard.** It reads the master sheet every hour and Finance's collections every day, and matches them invoice by invoice, not by totals. An alert closes itself once both agree. With made-up invoices, [you can match them yourself](https://motionforge-gamma.vercel.app/workshop/prophero#cuadra). [Turn its machine around](assets/solids/match.stl).
 
 <br clear="all">
 
-<a href="https://motionforge-gamma.vercel.app/workshop/prophero#5">
+<a href="https://motionforge-gamma.vercel.app/workshop/prophero#6">
 <picture>
   <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/terms-dark.webp">
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/terms-light.webp">
@@ -112,21 +128,6 @@ Press a machine and its project opens in 3D. Orange goes in, cyan comes out.
 </a>
 
 **Revenue by contract.** Each term is a rule, applied sale by sale. The result sits next to the figures of the database and of the team, and you see which term a difference comes from. [Turn its machine around](assets/solids/terms.stl).
-
-<br clear="all">
-
-<a href="https://motionforge-gamma.vercel.app/workshop/prophero#6">
-<picture>
-  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/brief-dark.webp">
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/brief-light.webp">
-  <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/brief-dark.avif">
-  <source type="image/avif" srcset="assets/taller/brief-light.avif">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/taller/brief-dark.webp">
-  <img align="right" src="assets/taller/brief-light.webp" width="400" alt="Three lines leave a long sheet in orange and settle on a short page in cyan. A magnifying glass goes over them one by one and leaves a tick.">
-</picture>
-</a>
-
-**Leadership brief.** It compares the new update with the last one and puts first what has a close date and money at stake. A person reviews it on screen before it goes anywhere. [Turn its machine around](assets/solids/brief.stl).
 
 <br clear="all">
 
@@ -142,6 +143,51 @@ Press a machine and its project opens in 3D. Orange goes in, cyan comes out.
 </a>
 
 **Partner pipeline.** One definition for each stage, how many contacts are in it, overall and by area, and a summary of the fortnight ready to paste into an email. It contacts nobody. [Turn its machine around](assets/solids/funnel.stl).
+
+<br clear="all">
+
+<a href="https://motionforge-gamma.vercel.app/workshop/prophero#8">
+<picture>
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/dates-dark.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/dates-light.webp">
+  <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/dates-dark.avif">
+  <source type="image/avif" srcset="assets/taller/dates-light.avif">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/taller/dates-dark.webp">
+  <img align="right" src="assets/taller/dates-light.webp" width="400" alt="A small house on a ruler of days and, after it, three signs: a paper, a bolt and a key. A pointer moves the house; the signs turn orange, go after it and turn cyan again once they are back at their distance.">
+</picture>
+</a>
+
+**Client timeline.** Each date is counted in days from the end of the building work: the real one if it is over and, if not, the planned one, and it says which. It warns if a date is missing, or if something would come before the work ends. One button copies the whole block. [Turn its machine around](assets/solids/dates.stl).
+
+<br clear="all">
+
+<a href="https://motionforge-gamma.vercel.app/workshop/prophero#9">
+<picture>
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/brief-dark.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/brief-light.webp">
+  <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/brief-dark.avif">
+  <source type="image/avif" srcset="assets/taller/brief-light.avif">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/taller/brief-dark.webp">
+  <img align="right" src="assets/taller/brief-light.webp" width="400" alt="Three lines leave a long sheet in orange and settle on a short page in cyan. A magnifying glass goes over them one by one and leaves a tick.">
+</picture>
+</a>
+
+**Leadership brief.** It compares the new update with the last one and puts first what has a close date and money at stake. A person reviews it on screen before it goes anywhere. [Turn its machine around](assets/solids/brief.stl).
+
+<br clear="all">
+
+<a href="https://motionforge-gamma.vercel.app/workshop/prophero#10">
+<picture>
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/taller/invoice-dark.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/taller/invoice-light.webp">
+  <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="assets/taller/invoice-dark.avif">
+  <source type="image/avif" srcset="assets/taller/invoice-light.avif">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/taller/invoice-dark.webp">
+  <img align="right" src="assets/taller/invoice-light.webp" width="400" alt="The amounts of a sheet pile up in orange next to a cyan tower, the total. A rule laid across both comes out tilted: one is missing, further down the sheet. It flies over and fits, the rule sits level and the pile turns cyan.">
+</picture>
+</a>
+
+**From sheet to invoice.** First, a study of what each tab holds and where each column comes from. Then a pilot with one project: a row that reads its sheet through formulas. The first sum was off: some small costs, noted further down, were missing. Without the check, nobody would have noticed. [Turn its machine around](assets/solids/invoice.stl).
 
 <br clear="all">
 
@@ -238,7 +284,7 @@ Reads public job boards (Greenhouse, Lever, Ashby), scores every posting against
 
 ### [Quant Vol Stack](https://github.com/carloslopezparga/quant-vol-stack) &nbsp;·&nbsp; [in 3D](https://motionforge-gamma.vercel.app/workshop/quant-vol-stack)
 
-Prices Polymarket's 5- and 15-minute Up/Down markets with HAR volatility and a Student-t. Paper trading only. The sculpture is the fitted model: one sheet per horizon, from 3 to 14 minutes. You can [price one yourself](https://motionforge-gamma.vercel.app/workshop/quant-vol-stack#precio) with the same formula, or [open the dashboard](https://motionforge-gamma.vercel.app/demo/quant/panel.html) with made-up data.
+Prices Polymarket's 5- and 15-minute Up/Down markets with HAR volatility and a Student-t. Paper trading only. The sculpture is the fitted model: one sheet per horizon, from 3 to 14 minutes. You can [price one yourself](https://motionforge-gamma.vercel.app/workshop/quant-vol-stack#precio) with the same formula, or [open the dashboard](https://motionforge-gamma.vercel.app/demo/quant/panel.html?lang=en) with made-up data.
 
 <sub>Python · HAR · Student-t · WebSockets</sub>
 
