@@ -225,7 +225,7 @@ And each has a story of a few minutes: [the controller that raised the bill](htt
 
 ### [CoolEvolve](https://github.com/carloslopezparga/coolevolve) &nbsp;·&nbsp; [in 3D](https://motionforge-gamma.vercel.app/workshop/coolevolve)
 
-An AI agent that writes, tests and evolves controllers as readable code. First mission: cooling data centres. Final-year project. The engine works, and in simulation [the winner of its first run](https://github.com/carloslopezparga/coolevolve/blob/main/engine/README.md#the-first-run) saves 32.8% of the cooling electricity in 18 lines of Python. You can [evolve a toy one](https://motionforge-gamma.vercel.app/workshop/coolevolve#evoluciona) in your browser.
+An AI agent that writes, tests and evolves controllers as readable code. First mission: cooling data centres. Final-year project. The engine works, and in simulation [the winner of its first run](https://github.com/carloslopezparga/coolevolve/blob/main/engine/README.md#the-first-run) saves 32.8% of the cooling electricity in 18 lines of Python. In your browser you can [watch it decide](https://motionforge-gamma.vercel.app/workshop/coolevolve#ganador), line by line, or [evolve a toy one](https://motionforge-gamma.vercel.app/workshop/coolevolve#evoluciona).
 
 <sub>Python · LLMs · Sinergym + EnergyPlus</sub>
 
