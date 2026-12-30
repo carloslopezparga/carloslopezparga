@@ -225,7 +225,7 @@ Y cada uno tiene una historia de pocos minutos: [el controlador que subía la fa
 
 ### [CoolEvolve](https://github.com/carloslopezparga/coolevolve/blob/main/README.es.md) &nbsp;·&nbsp; [en 3D](https://motionforge-gamma.vercel.app/taller/coolevolve)
 
-Un agente de IA que escribe, prueba y evoluciona controladores en código que se puede leer. Primera misión: refrigerar centros de datos. Es mi Trabajo de Fin de Grado. El motor funciona, y en simulación [el ganador de su primera tanda](https://github.com/carloslopezparga/coolevolve/blob/main/engine/README.es.md#la-primera-tanda) ahorra un 32,8 % de la electricidad de frío en 18 líneas de Python. En el navegador puedes [evolucionar uno de juguete](https://motionforge-gamma.vercel.app/taller/coolevolve#evoluciona).
+Un agente de IA que escribe, prueba y evoluciona controladores en código que se puede leer. Primera misión: refrigerar centros de datos. Es mi Trabajo de Fin de Grado. El motor funciona, y en simulación [el ganador de su primera tanda](https://github.com/carloslopezparga/coolevolve/blob/main/engine/README.es.md#la-primera-tanda) ahorra un 32,8 % de la electricidad de frío en 18 líneas de Python. En el navegador puedes [mirar cómo decide](https://motionforge-gamma.vercel.app/taller/coolevolve#ganador), línea a línea, o [evolucionar uno de juguete](https://motionforge-gamma.vercel.app/taller/coolevolve#evoluciona).
 
 <sub>Python · LLMs · Sinergym + EnergyPlus</sub>
 
